@@ -184,4 +184,3 @@
 .animate-reveal-delayed { animation: reveal 850ms 120ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-reveal, .animate-reveal-delayed { animation: none; } * { transition-duration: 0.01ms !important; } .hero-cinematic-playing .hero-phone-rig, .hero-cinematic-playing .hero-phone-memory, .hero-cinematic-playing .hero-nfc-moment { animation: none; } .hero-cinematic-playing .hero-phone-video { animation: hero-screen-on 9s linear both; } .hero-phone-hint { animation: none; } }
 @media (min-width: 640px) { .site-container { width: min(100% - 3rem, 1280px); } }
-@media (min-width: 1024px) { .hero-cinematic { height: calc(92svh - 8rem); max-height: 780px; } }
