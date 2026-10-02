@@ -1,0 +1,100 @@
+export type FrameFinish = "oak" | "black" | "white" | "walnut";
+
+export type FrameModel = {
+  id: FrameFinish;
+  name: string;
+  shortName: string;
+  description: string;
+  swatchClass: string;
+  frameClass: string;
+  matClass: string;
+  photo: {
+    inset: string;
+    ratio: string;
+    transform: string;
+    objectPosition: string;
+  };
+  layers: {
+    frameAsset?: string;
+    maskAsset?: string;
+    shadowAsset?: string;
+    reflectionAsset?: string;
+  };
+};
+
+export const STORE_CONFIG = {
+  brand: "Memory Frame",
+  price: {
+    amount: 89,
+    currency: "EUR",
+    display: "89 €",
+    note: "Personnalisation incluse",
+  },
+  preview: {
+    sessionTtlMinutes: 20,
+    engineUrlEnv: "MEMORY_FRAME_APP_URL",
+    endpointEnv: "MEMORY_FRAME_PREVIEW_ENDPOINT",
+  },
+} as const;
+
+export const FRAME_MODELS: FrameModel[] = [
+  {
+    id: "oak",
+    name: "Chêne naturel",
+    shortName: "Chêne",
+    description: "Clair, chaleureux et intemporel",
+    swatchClass: "bg-frame-oak",
+    frameClass: "frame-oak",
+    matClass: "bg-mat-warm",
+    photo: { inset: "15%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
+    layers: {},
+  },
+  {
+    id: "black",
+    name: "Noir mat",
+    shortName: "Noir mat",
+    description: "Graphique, sobre et contemporain",
+    swatchClass: "bg-frame-black",
+    frameClass: "frame-black",
+    matClass: "bg-mat-cool",
+    photo: { inset: "14.5%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
+    layers: {},
+  },
+  {
+    id: "white",
+    name: "Blanc",
+    shortName: "Blanc",
+    description: "Lumineux, doux et délicat",
+    swatchClass: "bg-frame-white",
+    frameClass: "frame-white",
+    matClass: "bg-mat-white",
+    photo: { inset: "15%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
+    layers: {},
+  },
+  {
+    id: "walnut",
+    name: "Noyer",
+    shortName: "Noyer",
+    description: "Profond, élégant et singulier",
+    swatchClass: "bg-frame-walnut",
+    frameClass: "frame-walnut",
+    matClass: "bg-mat-warm",
+    photo: { inset: "15.5%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
+    layers: {},
+  },
+];
+
+export const FAQ_ITEMS = [
+  { question: "Comment fonctionne le cadre NFC ?", answer: "Approchez simplement un smartphone compatible de la zone discrète du cadre. Une notification apparaît et ouvre l’expérience souvenir dans le navigateur." },
+  { question: "Faut-il télécharger une application ?", answer: "Non. L’expérience s’ouvre directement dans le navigateur du smartphone, sans application ni création de compte pour vos proches." },
+  { question: "Quels téléphones sont compatibles ?", answer: "La grande majorité des smartphones récents iPhone et Android sont compatibles NFC. Un QR code discret peut aussi assurer l’accès si nécessaire." },
+  { question: "Puis-je personnaliser le souvenir après l’achat ?", answer: "Oui. Le contenu pourra évoluer après la réception du cadre, sans changer la photo imprimée ni le cadre physique." },
+  { question: "Combien de temps mon souvenir reste-t-il disponible ?", answer: "Votre expérience est conçue pour durer. Les modalités précises de disponibilité seront indiquées avant votre commande." },
+  { question: "Puis-je ajouter une vidéo et de la musique ?", answer: "Oui. Une expérience Memory Frame peut réunir photos, vidéo, musique et message personnel dans un même récit." },
+];
+
+export const ADMIN_MODULES = {
+  content: ["Prix", "Modèles", "Images", "Textes", "FAQ", "Stock", "Ordre des sections"],
+  analytics: ["Visiteurs", "Pages vues", "Sources", "Appareils", "Conversion", "Commandes", "Chiffre d’affaires"],
+  status: "empty" as const,
+};

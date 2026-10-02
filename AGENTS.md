@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep storefront content, product pricing, frame models, and compositing parameters data-driven so a future CMS can replace static configuration cleanly.
+- Route all Memory Frame preview integration through a server function; browser code never receives private endpoint configuration.
