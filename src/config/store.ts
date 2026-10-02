@@ -1,6 +1,23 @@
+import sceneBlack from "@/assets/scene-black.jpg";
+import sceneOak from "@/assets/scene-oak.jpg";
+import sceneWalnut from "@/assets/scene-walnut.jpg";
+import sceneWhite from "@/assets/scene-white.jpg";
+
 export type FrameFinish = "oak" | "black" | "white" | "walnut";
 
+/** In-situ scene: room photo with an empty photo opening; corners in % (tl, tr, br, bl). */
+export type FrameScene = {
+  image: string;
+  width: number;
+  height: number;
+  photoQuad: readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
+  objectPosition: string;
+};
+
+const SMALL_QUAD = [[34.4, 28.25], [69.65, 28.25], [69.65, 65.7], [34.4, 65.7]] as const;
+
 export type FrameModel = {
+  scene: FrameScene;
   id: FrameFinish;
   name: string;
   shortName: string;
