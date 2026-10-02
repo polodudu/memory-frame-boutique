@@ -1,12 +1,14 @@
-import { Nfc, Play, RotateCcw } from "lucide-react";
+import { Nfc, Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import demoCouple from "@/assets/demo-couple.jpg";
-import heroImage from "@/assets/memory-frame-hero.jpg";
-import { Button } from "@/components/ui/button";
+import demoCouple from "@/assets/memory-photo.jpg";
+import { FrameScene } from "@/components/frame-scene";
+import { FRAME_MODELS } from "@/config/store";
 import { cn } from "@/lib/utils";
 
-const CINEMATIC_DURATION_MS = 6600;
+/** Self-contained storefront cinematic: idle → approach → detect → play → return. */
+const CINEMATIC_DURATION_MS = 9000;
+const heroScene = FRAME_MODELS[0]!.scene;
 
 export function HeroCinematic() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,62 +25,50 @@ export function HeroCinematic() {
   };
 
   return (
-    <div
-      className={cn("hero-cinematic animate-reveal-delayed", isPlaying && "hero-cinematic-playing")}
-      aria-label="Cadre Memory Frame et téléphone interactif"
-    >
-      <img
-        src={heroImage}
-        alt="Cadre Memory Frame en chêne dans un intérieur chaleureux"
-        width={1280}
-        height={1600}
-        fetchPriority="high"
-        className="hero-cinematic-background"
-      />
-      <div className="hero-cinematic-light" aria-hidden="true" />
-
-      <div className="hero-nfc-moment" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-
-      <Button
-        type="button"
-        variant="ghost"
-        className="hero-phone-trigger"
-        onClick={play}
-        disabled={isPlaying}
-        aria-label={isPlaying ? "Le souvenir s’ouvre" : "Toucher le téléphone pour découvrir le souvenir"}
+    <div className={cn("hero-cinematic animate-reveal-delayed", isPlaying && "hero-cinematic-playing")}>
+      <FrameScene
+        scene={heroScene}
+        photoUrl={demoCouple}
+        photoAlt="Couple enlacé, photo encadrée"
+        sceneAlt="Cadre Memory Frame en chêne posé sur une console dans un salon lumineux"
+        priority
+        className="hero-cinematic-scene"
       >
-        <span className="hero-phone-shadow" aria-hidden="true" />
-        <span className="hero-phone" aria-hidden="true">
-          <span className="hero-phone-side hero-phone-side-top" />
-          <span className="hero-phone-side hero-phone-side-bottom" />
-          <span className="hero-phone-speaker" />
-          <span className="hero-phone-screen">
-            <img src={demoCouple} alt="" className="hero-phone-memory" />
-            <span className="hero-phone-idle">
-              <span className="hero-phone-play"><Play /></span>
-              <span className="hero-phone-kicker">Un geste suffit</span>
-              <span className="hero-phone-title">Touchez pour revivre</span>
-            </span>
-            <span className="hero-phone-video">
-              <span className="hero-video-label">Notre histoire</span>
-              <span className="hero-video-controls">
-                <span className="hero-video-pause"><i /><i /></span>
-                <span className="hero-video-track"><span /></span>
-                <span className="hero-video-time">0:04</span>
+        <div className="hero-nfc-moment" aria-hidden="true"><span /><span /><span /></div>
+
+        <button
+          type="button"
+          className="hero-phone-trigger"
+          onClick={play}
+          disabled={isPlaying}
+          aria-label={isPlaying ? "Le souvenir s’ouvre" : "Toucher le téléphone pour découvrir le souvenir"}
+        >
+          <span className="hero-phone-rig" aria-hidden="true">
+            <span className="hero-phone-shadow" />
+            <span className="hero-phone">
+              <span className="hero-phone-screen">
+                <span className="hero-phone-video">
+                  <img src={demoCouple} alt="" className="hero-phone-memory" />
+                  <span className="hero-video-ui">
+                    <span className="hero-video-label">Notre histoire</span>
+                    <span className="hero-video-controls">
+                      <Pause />
+                      <span className="hero-video-track"><span /></span>
+                      <span className="hero-video-time">0:28</span>
+                    </span>
+                  </span>
+                </span>
+                <span className="hero-phone-glare" />
               </span>
+              <span className="hero-phone-island" />
             </span>
           </span>
-          <span className="hero-phone-home" />
+        </button>
+
+        <span className={cn("hero-phone-hint", isPlaying && "hero-phone-hint-hidden")} aria-hidden="true">
+          <Nfc /> Toucher le téléphone
         </span>
-        <span className="hero-phone-hint">
-          {isPlaying ? <RotateCcw /> : <Nfc />}
-          <span>{isPlaying ? "Le souvenir s’ouvre…" : "Toucher pour découvrir"}</span>
-        </span>
-      </Button>
+      </FrameScene>
     </div>
   );
 }

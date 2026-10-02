@@ -19,7 +19,7 @@ import { useState } from "react";
 
 import experienceImage from "@/assets/memory-digital-experience.jpg";
 import occasionsImage from "@/assets/memory-occasions.jpg";
-import demoCouple from "@/assets/demo-couple.jpg";
+import demoCouple from "@/assets/memory-photo.jpg";
 import { FrameComposer } from "@/components/frame-composer";
 import { HeroCinematic } from "@/components/hero-cinematic";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";

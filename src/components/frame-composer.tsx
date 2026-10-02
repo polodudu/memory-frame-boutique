@@ -2,40 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, ImagePlus, LoaderCircle, LockKeyhole, Sparkles } from "lucide-react";
 
+import { FrameScene } from "@/components/frame-scene";
 import { Button } from "@/components/ui/button";
 import { FRAME_MODELS, type FrameModel } from "@/config/store";
 import { createPreviewSession } from "@/lib/preview.functions";
 import { cn } from "@/lib/utils";
 
 type FrameComposerProps = { defaultPhoto: string };
-
-function FrameMockup({ model, photoUrl }: { model: FrameModel; photoUrl?: string }) {
-  return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[390px] drop-shadow-frame" aria-label={`Aperçu du cadre ${model.name}`}>
-      <div className={cn("absolute inset-0 frame-shell", model.frameClass)} aria-hidden="true" />
-      <div className={cn("absolute frame-mat", model.matClass)} style={{ inset: model.photo.inset }}>
-        <div className="absolute inset-[9%] overflow-hidden bg-photo-empty shadow-photo-inner">
-          {photoUrl ? (
-            <img
-              src={photoUrl}
-              alt="Votre photo intégrée dans le cadre"
-              className="h-full w-full object-cover"
-              style={{ objectPosition: model.photo.objectPosition, transform: model.photo.transform }}
-            />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
-              <ImagePlus className="h-7 w-7" strokeWidth={1.3} />
-              <span className="font-serif text-lg text-foreground">Votre souvenir prendra place ici</span>
-            </div>
-          )}
-          <div className="pointer-events-none absolute inset-0 photo-glass" aria-hidden="true" />
-        </div>
-      </div>
-      <div className="pointer-events-none absolute inset-0 frame-bevel" aria-hidden="true" />
-      <div className="pointer-events-none absolute bottom-[4%] right-[4%] top-[5%] w-[3%] frame-side" aria-hidden="true" />
-    </div>
-  );
-}
 
 export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
   const [selectedId, setSelectedId] = useState<FrameModel["id"]>("oak");
@@ -45,18 +18,7 @@ export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const createSession = useServerFn(createPreviewSession);
-  const fallbackFrame: FrameModel = {
-    id: "oak",
-    name: "Chêne naturel",
-    shortName: "Chêne",
-    description: "Clair, chaleureux et intemporel",
-    swatchClass: "bg-frame-oak",
-    frameClass: "frame-oak",
-    matClass: "bg-mat-warm",
-    photo: { inset: "15%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
-    layers: {},
-  };
-  const selected: FrameModel = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? fallbackFrame;
+  const selected: FrameModel = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? FRAME_MODELS[0]!;
 
   useEffect(() => () => {
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
@@ -158,7 +120,14 @@ export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
           <div className="mb-5 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-muted-foreground">
             <span>Aperçu en direct</span><span>{selected.name}</span>
           </div>
-          <FrameMockup model={selected} photoUrl={photoUrl || defaultPhoto} />
+          <FrameScene
+            key={selected.id}
+            scene={selected.scene}
+            photoUrl={photoUrl || defaultPhoto}
+            photoAlt="Votre photo intégrée dans le cadre"
+            sceneAlt={`Cadre ${selected.name} posé sur une console en pierre dans un salon lumineux`}
+            className="animate-fade-in"
+          />
           {!photoUrl && <p className="mt-5 text-center text-xs text-muted-foreground">Photo de démonstration · importez la vôtre pour personnaliser</p>}
         </div>
       </div>
