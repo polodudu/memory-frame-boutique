@@ -119,8 +119,80 @@
 .mini-mat { height: 100%; padding: 9%; box-shadow: inset 0 0 8px color-mix(in oklab, var(--foreground) 14%, transparent); }
 .mini-mat img { height: 100%; width: 100%; object-fit: cover; object-position: 65% center; box-shadow: inset 0 0 5px color-mix(in oklab, var(--foreground) 20%, transparent); }
 
+.hero-cinematic {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  isolation: isolate;
+  background: var(--color-secondary);
+  perspective: 1200px;
+}
+.hero-cinematic-background { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+.hero-cinematic-light { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 48%, color-mix(in oklab, var(--cream) 17%, transparent) 68%, transparent 88%); opacity: 0; pointer-events: none; }
+.hero-phone-trigger { position: absolute; z-index: 4; right: 2%; bottom: 3.5%; display: block; height: auto; width: 31%; min-width: 112px; max-width: 220px; padding: 0 0 2.35rem; border-radius: 0; color: var(--color-primary-foreground); transform-origin: 50% 88%; transition: filter 300ms ease; }
+.hero-phone-trigger:hover { background: transparent; filter: brightness(1.04); }
+.hero-phone-trigger:disabled { pointer-events: none; opacity: 1; }
+.hero-phone-shadow { position: absolute; z-index: -1; right: 5%; bottom: 2.15rem; height: 12%; width: 92%; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 48%, transparent); filter: blur(12px); opacity: 0.5; transform: translateY(50%) scaleX(1.05); }
+.hero-phone { position: relative; display: block; aspect-ratio: 9 / 18.5; width: 100%; overflow: hidden; border: 3px solid color-mix(in oklab, var(--foreground) 86%, var(--accent)); border-radius: 1.65rem; background: var(--color-primary); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--background) 12%, transparent), 0 18px 30px color-mix(in oklab, var(--foreground) 34%, transparent), -7px 6px 14px color-mix(in oklab, var(--foreground) 18%, transparent); }
+.hero-phone-screen { position: absolute; inset: 3.5% 5%; display: block; overflow: hidden; border-radius: 1.25rem; background: var(--color-primary); }
+.hero-phone-memory { height: 100%; width: 100%; object-fit: cover; object-position: 51% center; filter: brightness(0.5) saturate(0.82); transform: scale(1.08); }
+.hero-phone-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 42%, color-mix(in oklab, var(--foreground) 62%, transparent)); pointer-events: none; }
+.hero-phone-speaker { position: absolute; z-index: 3; left: 50%; top: 2.3%; height: 0.28rem; width: 29%; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 90%, transparent); transform: translateX(-50%); }
+.hero-phone-home { position: absolute; z-index: 3; bottom: 1.5%; left: 50%; height: 0.18rem; width: 30%; border-radius: 999px; background: color-mix(in oklab, var(--primary-foreground) 75%, transparent); transform: translateX(-50%); }
+.hero-phone-side { position: absolute; left: -4px; z-index: 4; width: 3px; border-radius: 2px 0 0 2px; background: var(--color-accent); }
+.hero-phone-side-top { top: 24%; height: 11%; }
+.hero-phone-side-bottom { top: 39%; height: 17%; }
+.hero-phone-idle, .hero-phone-video { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.hero-phone-play { display: grid; height: 2.8rem; width: 2.8rem; place-items: center; border: 1px solid color-mix(in oklab, var(--primary-foreground) 72%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--foreground) 35%, transparent); backdrop-filter: blur(5px); }
+.hero-phone-play svg { height: 1rem; width: 1rem; fill: currentColor; }
+.hero-phone-kicker { margin-top: 0.8rem; font-size: 0.43rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.13em; opacity: 0.72; }
+.hero-phone-title { margin-top: 0.25rem; font-family: var(--font-serif); font-size: clamp(0.7rem, 1.35vw, 1rem); font-weight: 400; }
+.hero-phone-video { justify-content: flex-end; padding: 12%; opacity: 0; }
+.hero-video-label { align-self: flex-start; font-family: var(--font-serif); font-size: clamp(0.7rem, 1.3vw, 0.95rem); }
+.hero-video-controls { display: flex; width: 100%; align-items: center; gap: 0.35rem; margin-top: 0.45rem; }
+.hero-video-pause { display: flex; gap: 2px; }
+.hero-video-pause i { display: block; height: 0.55rem; width: 1.5px; background: currentColor; }
+.hero-video-track { height: 2px; flex: 1; overflow: hidden; background: color-mix(in oklab, var(--primary-foreground) 35%, transparent); }
+.hero-video-track span { display: block; height: 100%; width: 8%; background: var(--color-primary-foreground); }
+.hero-video-time { font-size: 0.42rem; }
+.hero-phone-hint { position: absolute; right: 50%; bottom: 0; display: flex; width: max-content; max-width: 150%; align-items: center; gap: 0.35rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 16%, transparent); background: color-mix(in oklab, var(--primary) 88%, transparent); padding: 0.45rem 0.65rem; font-family: var(--font-serif); font-size: clamp(0.68rem, 1.25vw, 0.88rem); box-shadow: var(--shadow-soft); backdrop-filter: blur(8px); transform: translateX(50%); }
+.hero-phone-hint svg { height: 0.8rem; width: 0.8rem; color: var(--color-accent-light); }
+.hero-nfc-moment { position: absolute; z-index: 3; left: 64%; top: 48%; height: 5rem; width: 5rem; opacity: 0; pointer-events: none; }
+.hero-nfc-moment span { position: absolute; inset: 50%; border: 1px solid color-mix(in oklab, var(--accent-light) 74%, transparent); border-radius: 999px; transform: translate(-50%, -50%); }
+.hero-nfc-moment span:nth-child(2) { animation-delay: 150ms; }
+.hero-nfc-moment span:nth-child(3) { animation-delay: 300ms; }
+
+.hero-cinematic-playing .hero-phone-trigger { animation: hero-phone-journey 6.6s cubic-bezier(0.45, 0, 0.2, 1) both; }
+.hero-cinematic-playing .hero-phone-shadow { animation: hero-phone-shadow-journey 6.6s ease-in-out both; }
+.hero-cinematic-playing .hero-phone-memory { animation: hero-memory-film 6.6s ease-in-out both; }
+.hero-cinematic-playing .hero-phone-idle { animation: hero-idle-content 6.6s ease both; }
+.hero-cinematic-playing .hero-phone-video { animation: hero-video-content 6.6s ease both; }
+.hero-cinematic-playing .hero-video-track span { animation: hero-video-progress 2.1s 3.65s linear both; }
+.hero-cinematic-playing .hero-nfc-moment { animation: hero-nfc-appearance 6.6s ease both; }
+.hero-cinematic-playing .hero-nfc-moment span { animation: hero-nfc-wave 900ms ease-out 2.8s both; }
+.hero-cinematic-playing .hero-cinematic-light { animation: hero-light-sweep 6.6s ease both; }
+
+@keyframes hero-phone-journey {
+  0%, 8% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(-1deg) scale(0.94); }
+  15% { transform: translate3d(-2%, -1%, 0) rotateX(1deg) rotateY(-2deg) rotateZ(-2deg) scale(0.98); }
+  48% { transform: translate3d(-74%, -48%, 95px) rotateX(5deg) rotateY(-14deg) rotateZ(-8deg) scale(1.14); }
+  59%, 72% { transform: translate3d(-78%, -51%, 110px) rotateX(4deg) rotateY(-11deg) rotateZ(-6deg) scale(1.17); }
+  92%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(-1deg) scale(0.94); }
+}
+@keyframes hero-phone-shadow-journey { 0%, 10%, 100% { opacity: 0.5; transform: translateY(50%) scaleX(1.05); } 48%, 72% { opacity: 0.2; transform: translate(48%, 310%) scaleX(1.45); filter: blur(16px); } }
+@keyframes hero-memory-film { 0%, 48%, 100% { filter: brightness(0.5) saturate(0.82); transform: scale(1.08); } 60% { filter: brightness(0.95) saturate(0.95); transform: scale(1.08); } 84% { filter: brightness(0.95) saturate(0.95); transform: scale(1.17) translate3d(-2%, -1%, 0); } }
+@keyframes hero-idle-content { 0%, 49%, 92%, 100% { opacity: 1; } 57%, 84% { opacity: 0; } }
+@keyframes hero-video-content { 0%, 54%, 92%, 100% { opacity: 0; } 62%, 84% { opacity: 1; } }
+@keyframes hero-video-progress { from { width: 8%; } to { width: 64%; } }
+@keyframes hero-nfc-appearance { 0%, 40%, 61%, 100% { opacity: 0; } 45%, 55% { opacity: 0.88; } }
+@keyframes hero-nfc-wave { 0% { height: 0; width: 0; opacity: 0; } 28% { opacity: 0.8; } 100% { height: 5rem; width: 5rem; opacity: 0; } }
+@keyframes hero-light-sweep { 0%, 37%, 75%, 100% { opacity: 0; transform: translateX(-30%); } 51%, 63% { opacity: 1; transform: translateX(12%); } }
+
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .animate-reveal { animation: reveal 700ms ease-out both; }
 .animate-reveal-delayed { animation: reveal 850ms 120ms ease-out both; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-reveal, .animate-reveal-delayed { animation: none; } * { transition-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-reveal, .animate-reveal-delayed { animation: none; } * { transition-duration: 0.01ms !important; } .hero-cinematic-playing .hero-phone-trigger { animation: none; } .hero-cinematic-playing .hero-phone-idle { opacity: 0; } .hero-cinematic-playing .hero-phone-video { opacity: 1; } .hero-cinematic-playing .hero-phone-memory { filter: brightness(0.95) saturate(0.95); } }
 @media (min-width: 640px) { .site-container { width: min(100% - 3rem, 1280px); } }
+@media (min-width: 640px) { .hero-cinematic { min-height: 600px; } .hero-phone-trigger { right: 3%; width: 28%; } }
+@media (min-width: 1024px) { .hero-cinematic { height: calc(92svh - 8rem); max-height: 780px; } }
