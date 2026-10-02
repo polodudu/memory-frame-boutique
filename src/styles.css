@@ -119,13 +119,13 @@
 .mini-mat { height: 100%; padding: 9%; box-shadow: inset 0 0 8px color-mix(in oklab, var(--foreground) 14%, transparent); }
 .mini-mat img { height: 100%; width: 100%; object-fit: cover; object-position: 65% center; box-shadow: inset 0 0 5px color-mix(in oklab, var(--foreground) 20%, transparent); }
 
-.frame-scene { position: relative; width: 100%; overflow: hidden; isolation: isolate; background: var(--color-secondary); }
+.frame-scene { position: relative; width: 100%; overflow: clip; isolation: isolate; background: var(--color-secondary); }
 .frame-scene-room { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
 .frame-scene-photo { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; transition: opacity 300ms ease; }
 .frame-scene-shade { position: absolute; inset: 0; box-shadow: inset 0 2px 3px color-mix(in oklab, var(--foreground) 32%, transparent), inset 2px 0 3px color-mix(in oklab, var(--foreground) 14%, transparent); }
 .frame-scene-glass { position: absolute; inset: 0; background: linear-gradient(115deg, color-mix(in oklab, var(--cream) 22%, transparent) 0%, transparent 34%, transparent 62%, color-mix(in oklab, var(--cream) 12%, transparent) 78%, transparent 92%), linear-gradient(to bottom, color-mix(in oklab, var(--accent-light) 8%, transparent), transparent 40%); mix-blend-mode: screen; }
 
-.hero-cinematic { position: relative; width: 100%; max-width: calc(780px * 1200 / 1504); margin-inline: auto; overflow: hidden; border-radius: var(--radius-sm); }
+.hero-cinematic { position: relative; width: 100%; max-width: calc(780px * 1200 / 1504); margin-inline: auto; overflow: clip; border-radius: var(--radius-sm); }
 .hero-cinematic-scene { perspective: 1100px; }
 .hero-phone-trigger { position: absolute; z-index: 4; left: 74%; top: 73%; width: 29%; aspect-ratio: 9 / 19; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hero-phone-trigger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 1.4rem; }
@@ -167,8 +167,8 @@
   9% { transform: translate3d(-22%, -22%, 30px) rotateZ(-20deg) rotateX(18deg) rotateY(-26deg) scale(1.04); animation-timing-function: cubic-bezier(0.3, 0, 0.25, 1); }
   18% { transform: translate3d(-58%, -58%, 60px) rotateZ(-27deg) rotateX(24deg) rotateY(-30deg) scale(1.08); animation-timing-function: ease-in-out; }
   28% { transform: translate3d(-60%, -60%, 64px) rotateZ(-26deg) rotateX(22deg) rotateY(-29deg) scale(1.08); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
-  38% { transform: translate3d(-92%, -82%, 120px) rotateZ(-3deg) rotateX(2deg) rotateY(-4deg) scale(1.42); animation-timing-function: ease-in-out; }
-  80% { transform: translate3d(-94%, -84%, 124px) rotateZ(-2deg) rotateX(1deg) rotateY(-3deg) scale(1.44); animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1); }
+  38% { transform: translate3d(-78%, -70%, 90px) rotateZ(-3deg) rotateX(2deg) rotateY(-4deg) scale(1.22); animation-timing-function: ease-in-out; }
+  80% { transform: translate3d(-80%, -72%, 94px) rotateZ(-2deg) rotateX(1deg) rotateY(-3deg) scale(1.24); animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1); }
   100% { transform: translate3d(0,0,0) rotateZ(-9deg) rotateX(8deg) rotateY(-14deg) scale(1); }
 }
 @keyframes hero-shadow-journey { 0%, 100% { opacity: 0.55; } 18%, 28% { opacity: 0.25; } 38%, 80% { opacity: 0.18; } }
