@@ -11,3 +11,4 @@
 
 - Keep storefront content, product pricing, frame models, and compositing parameters data-driven so a future CMS can replace static configuration cleanly.
 - Route all Memory Frame preview integration through a server function; browser code never receives private endpoint configuration.
+- Keep the storefront hero cinematic self-contained and independent from Memory Frame Connect so its presentation can evolve safely.

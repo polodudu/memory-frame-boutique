@@ -17,11 +17,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import heroImage from "@/assets/memory-frame-hero.jpg";
 import experienceImage from "@/assets/memory-digital-experience.jpg";
 import occasionsImage from "@/assets/memory-occasions.jpg";
 import demoCouple from "@/assets/demo-couple.jpg";
 import { FrameComposer } from "@/components/frame-composer";
+import { HeroCinematic } from "@/components/hero-cinematic";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { FAQ_ITEMS, FRAME_MODELS, STORE_CONFIG } from "@/config/store";
@@ -105,13 +105,7 @@ function Index() {
             </div>
             <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="h-4 w-4" /> Sans application · Compatible avec les smartphones récents</p>
           </div>
-          <div className="relative min-h-[470px] overflow-hidden rounded-sm sm:min-h-[600px] lg:h-[calc(92svh-8rem)] lg:max-h-[780px] animate-reveal-delayed">
-            <img src={heroImage} alt="Cadre Memory Frame en chêne dans un intérieur chaleureux" width={1280} height={1600} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute bottom-5 right-5 flex items-center gap-3 border border-primary-foreground/20 bg-primary/88 px-4 py-3 text-primary-foreground shadow-soft backdrop-blur-md sm:bottom-8 sm:right-8">
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-primary-foreground/30"><Nfc className="h-4 w-4" /></span>
-              <span><span className="block text-xs uppercase tracking-[0.14em] opacity-70">Un geste suffit</span><span className="font-serif text-lg">Approchez votre téléphone</span></span>
-            </div>
-          </div>
+          <HeroCinematic />
         </div>
       </section>
 
