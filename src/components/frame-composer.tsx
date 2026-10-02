@@ -45,7 +45,18 @@ export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const createSession = useServerFn(createPreviewSession);
-  const selected = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? FRAME_MODELS[0];
+  const fallbackFrame: FrameModel = {
+    id: "oak",
+    name: "Chêne naturel",
+    shortName: "Chêne",
+    description: "Clair, chaleureux et intemporel",
+    swatchClass: "bg-frame-oak",
+    frameClass: "frame-oak",
+    matClass: "bg-mat-warm",
+    photo: { inset: "15%", ratio: "4 / 5", transform: "perspective(900px) rotateY(-1deg)", objectPosition: "50% 45%" },
+    layers: {},
+  };
+  const selected: FrameModel = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? fallbackFrame;
 
   useEffect(() => () => {
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);

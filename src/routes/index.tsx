@@ -64,7 +64,7 @@ const occasions = [
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [orderModel, setOrderModel] = useState(FRAME_MODELS[0].id);
+  const [orderModel, setOrderModel] = useState<(typeof FRAME_MODELS)[number]["id"]>("oak");
   const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
