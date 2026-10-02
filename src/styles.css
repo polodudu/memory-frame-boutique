@@ -123,4 +123,4 @@
 .animate-reveal { animation: reveal 700ms ease-out both; }
 .animate-reveal-delayed { animation: reveal 850ms 120ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-reveal, .animate-reveal-delayed { animation: none; } * { transition-duration: 0.01ms !important; } }
-@media (min-width: 640px) { @utility site-container { width: min(100% - 3rem, 1280px); } }
+@media (min-width: 640px) { .site-container { width: min(100% - 3rem, 1280px); } }

@@ -20,6 +20,7 @@ import { useState } from "react";
 import heroImage from "@/assets/memory-frame-hero.jpg";
 import experienceImage from "@/assets/memory-digital-experience.jpg";
 import occasionsImage from "@/assets/memory-occasions.jpg";
+import demoCouple from "@/assets/demo-couple.jpg";
 import { FrameComposer } from "@/components/frame-composer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -131,7 +132,7 @@ function Index() {
             <h2 className="section-title mt-4">Créez votre cadre<br />en quelques clics</h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground">Importez votre photo et visualisez immédiatement le rendu avant de découvrir l’expérience.</p>
           </div>
-          <FrameComposer defaultPhoto={heroImage} />
+          <FrameComposer defaultPhoto={demoCouple} />
         </div>
       </section>
 
@@ -190,7 +191,7 @@ function Index() {
           <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {FRAME_MODELS.map((frame) => (
               <article key={frame.id} className="product-card">
-                <div className="flex aspect-[4/5] items-center justify-center bg-secondary p-6 sm:p-10"><div className={`mini-frame ${frame.frameClass}`}><div className={`mini-mat ${frame.matClass}`}><img src={heroImage} alt={`Cadre ${frame.name}`} loading="lazy" width={1280} height={1600} /></div></div></div>
+                <div className="flex aspect-[4/5] items-center justify-center bg-secondary p-6 sm:p-10"><div className={`mini-frame ${frame.frameClass}`}><div className={`mini-mat ${frame.matClass}`}><img src={demoCouple} alt={`Cadre ${frame.name}`} loading="lazy" width={1280} height={1600} /></div></div></div>
                 <div className="p-5"><h3 className="font-serif text-xl">{frame.name}</h3><p className="mt-1 text-xs text-muted-foreground">{frame.description}</p></div>
               </article>
             ))}
