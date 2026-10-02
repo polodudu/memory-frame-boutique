@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import heroImage from "@/assets/memory-frame-hero.jpg";
 import experienceImage from "@/assets/memory-digital-experience.jpg";
 import occasionsImage from "@/assets/memory-occasions.jpg";
 import demoCouple from "@/assets/demo-couple.jpg";

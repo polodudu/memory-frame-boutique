@@ -10,7 +10,7 @@ const CINEMATIC_DURATION_MS = 6600;
 
 export function HeroCinematic() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const resetTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => {
     if (resetTimer.current) window.clearTimeout(resetTimer.current);
