@@ -57,6 +57,7 @@ export const STORE_CONFIG = {
 export const FRAME_MODELS: FrameModel[] = [
   {
     id: "oak",
+    scene: { image: sceneOak, width: 1200, height: 1504, photoQuad: [[34.35, 28.45], [69.6, 28.45], [69.6, 65.6], [34.35, 65.6]], objectPosition: "50% 40%" },
     name: "Chêne naturel",
     shortName: "Chêne",
     description: "Clair, chaleureux et intemporel",
@@ -68,6 +69,7 @@ export const FRAME_MODELS: FrameModel[] = [
   },
   {
     id: "black",
+    scene: { image: sceneBlack, width: 928, height: 1152, photoQuad: SMALL_QUAD, objectPosition: "50% 40%" },
     name: "Noir mat",
     shortName: "Noir mat",
     description: "Graphique, sobre et contemporain",
@@ -79,6 +81,7 @@ export const FRAME_MODELS: FrameModel[] = [
   },
   {
     id: "white",
+    scene: { image: sceneWhite, width: 928, height: 1152, photoQuad: SMALL_QUAD, objectPosition: "50% 40%" },
     name: "Blanc",
     shortName: "Blanc",
     description: "Lumineux, doux et délicat",
@@ -90,6 +93,7 @@ export const FRAME_MODELS: FrameModel[] = [
   },
   {
     id: "walnut",
+    scene: { image: sceneWalnut, width: 928, height: 1152, photoQuad: SMALL_QUAD, objectPosition: "50% 40%" },
     name: "Noyer",
     shortName: "Noyer",
     description: "Profond, élégant et singulier",
