@@ -156,7 +156,7 @@
 .hero-video-track { height: 2px; flex: 1; overflow: hidden; background: color-mix(in oklab, var(--primary-foreground) 35%, transparent); }
 .hero-video-track span { display: block; height: 100%; width: 8%; background: var(--color-primary-foreground); }
 .hero-video-time { font-size: 0.42rem; }
-.hero-phone-hint { position: absolute; right: 50%; bottom: 0; display: flex; width: max-content; max-width: 150%; align-items: center; gap: 0.35rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 16%, transparent); background: color-mix(in oklab, var(--primary) 88%, transparent); padding: 0.45rem 0.65rem; font-family: var(--font-serif); font-size: clamp(0.68rem, 1.25vw, 0.88rem); box-shadow: var(--shadow-soft); backdrop-filter: blur(8px); transform: translateX(50%); }
+.hero-phone-hint { position: absolute; right: 0; bottom: 0; display: flex; width: max-content; max-width: 170%; align-items: center; gap: 0.35rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 16%, transparent); background: color-mix(in oklab, var(--primary) 88%, transparent); padding: 0.45rem 0.65rem; font-family: var(--font-serif); font-size: clamp(0.68rem, 1.25vw, 0.88rem); box-shadow: var(--shadow-soft); backdrop-filter: blur(8px); }
 .hero-phone-hint svg { height: 0.8rem; width: 0.8rem; color: var(--color-accent-light); }
 .hero-nfc-moment { position: absolute; z-index: 3; left: 64%; top: 48%; height: 5rem; width: 5rem; opacity: 0; pointer-events: none; }
 .hero-nfc-moment span { position: absolute; inset: 50%; border: 1px solid color-mix(in oklab, var(--accent-light) 74%, transparent); border-radius: 999px; transform: translate(-50%, -50%); }
