@@ -1,7 +1,7 @@
 import { Nfc, Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import demoCouple from "@/assets/demo-couple.jpg";
+import demoCouple from "@/assets/memory-photo.jpg";
 import { FrameScene } from "@/components/frame-scene";
 import { FRAME_MODELS } from "@/config/store";
 import { cn } from "@/lib/utils";
