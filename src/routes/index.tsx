@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShoppingBag } from "lucide-react";
-import { useCart, useHydrated } from "@/lib/cart";
+import { CartLink } from "@/components/cart-link";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { storefrontQuery, text } from "@/lib/storefront";
 import { FrameComposer } from "@/components/frame-composer";
@@ -15,7 +14,7 @@ export const Route = createFileRoute("/")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  validateSearch: (search: Record<string, unknown>): { edit?: string } => (typeof search.edit === "string" && search.edit ? { edit: search.edit } : {}),
+  validateSearch: (search: Record<string, unknown>): { edit?: string } => (typeof search["edit"] === "string" && search["edit"] ? { edit: search["edit"] } : {}),
   loader: ({ context }) => context.queryClient.ensureQueryData(storefrontQuery),
   errorComponent: () => <main className="purchase-page site-container py-16 text-sm">La boutique est momentanément indisponible. Merci de réessayer dans un instant.</main>,
   notFoundComponent: () => <main className="purchase-page site-container py-16 text-sm">Page introuvable.</main>,
@@ -38,9 +37,3 @@ function PurchasePage() {
   </main>;
 }
 
-export function CartLink() {
-  const lines = useCart();
-  const hydrated = useHydrated();
-  const count = hydrated ? lines.length : 0;
-  return <Link to="/panier" className="cart-link" aria-label={`Panier, ${count} cadre${count > 1 ? "s" : ""}`}><ShoppingBag className="h-4 w-4" />{count > 0 && <span className="cart-link-count">{count}</span>}</Link>;
-}

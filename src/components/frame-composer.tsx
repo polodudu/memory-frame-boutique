@@ -26,7 +26,7 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
   const [fileName, setFileName] = useState<string>();
   const [error, setError] = useState<string>();
   const [playRequest, setPlayRequest] = useState(0);
-  const [added, setAdded] = useState<{ modelName: string; priceCents: number; photoUrl?: string }>();
+  const [added, setAdded] = useState<{ modelName: string; priceCents: number; photoUrl?: string | undefined }>();
   const [cartOpen, setCartOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const uploadRequest = useRef(0);

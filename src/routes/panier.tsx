@@ -9,7 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { removeCartLine, useCart, useHydrated, usePhotoUrl, type CartLine } from "@/lib/cart";
 import { quoteCart } from "@/lib/cart.functions";
 import { formatPriceCents, storefrontQuery, text, type StoreModel } from "@/lib/storefront";
-import { CartLink } from "@/routes/index";
+import { CartLink } from "@/components/cart-link";
 import demoPhoto from "@/assets/memory-photo.jpg";
 
 export const Route = createFileRoute("/panier")({
