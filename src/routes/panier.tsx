@@ -90,7 +90,7 @@ function CartPage() {
   </main>;
 }
 
-function CartRow({ line, index, model, demo, productName }: { line: CartLine; index: number; model?: StoreModel; demo: string; productName: string }) {
+function CartRow({ line, index, model, demo, productName }: { line: CartLine; index: number; model?: StoreModel | undefined; demo: string; productName: string }) {
   const photo = usePhotoUrl(line.photoId);
   const navigate = useNavigate();
   return <li className="cart-line" data-testid="cart-line">

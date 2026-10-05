@@ -11,7 +11,7 @@ import { getPreviewScene } from "@/config/frame-preview";
 import { getPhotoOrientation, type PhotoOrientation } from "@/lib/photo-orientation";
 
 
-export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto: string; data: Storefront; editLineId?: string }) {
+export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto: string; data: Storefront; editLineId?: string | undefined }) {
   const navigate = useNavigate();
   const cartLines = useCart();
   const [photoFile, setPhotoFile] = useState<Blob>();
