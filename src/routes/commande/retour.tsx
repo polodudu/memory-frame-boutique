@@ -9,7 +9,7 @@ import { formatPriceCents } from "@/lib/storefront";
 
 export const Route = createFileRoute("/commande/retour")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
-    session_id: typeof search["session_id"] === "string" ? search["session_id"] : undefined,
+    ...(typeof search["session_id"] === "string" ? { session_id: search["session_id"] } : {}),
   }),
   head: () => ({ meta: [
     { title: "Confirmation de commande — Memory Frame" },
