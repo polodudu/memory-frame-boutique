@@ -21,7 +21,7 @@ export async function signMediaPaths(paths: string[]): Promise<Record<string, st
   if (!paths.length) return {};
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data } = await supabaseAdmin.storage.from("shop-media").createSignedUrls(paths, 60 * 60 * 24 * 7);
-  return Object.fromEntries((data ?? []).filter(d => d.signedUrl && d.path).map(d => [d.path as string, d.signedUrl]));
+  return Object.fromEntries((data ?? []).filter(d => d.signedUrl && d.path).map(d => [d.path as string, d.signedUrl as string]));
 }
 
 /**

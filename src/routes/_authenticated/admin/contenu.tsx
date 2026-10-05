@@ -27,7 +27,7 @@ function ContentPage() {
     setSaving(true);
     for (const row of changed) {
       const { error } = await supabase.from("site_content").update({ value: values[row.key]! }).eq("key", row.key);
-      if (error) { setSaving(false); return toast.error(`${row.label} : ${error.message}`); }
+      if (error) { setSaving(false); { toast.error(`${row.label} : ${error.message}`); return; } }
     }
     setSaving(false);
     toast.success("Textes publiés sur la boutique.");
@@ -52,7 +52,7 @@ function FaqEditor() {
   const qc = useQueryClient();
   const add = async () => {
     const { error } = await supabase.from("faq_items").insert({ question: "Nouvelle question", answer: "Réponse", sort_order: (data.at(-1)?.sort_order ?? 0) + 1, active: false });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     refreshCms(qc);
   };
   return <section className="mt-10">
@@ -68,13 +68,13 @@ function FaqRow({ item }: { item: { id: string; question: string; answer: string
   const dirty = d.question !== item.question || d.answer !== item.answer || d.active !== item.active || d.sort_order !== item.sort_order;
   const save = async () => {
     const { error } = await supabase.from("faq_items").update({ question: d.question, answer: d.answer, active: d.active, sort_order: d.sort_order }).eq("id", item.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Question enregistrée.");
     refreshCms(qc);
   };
   const remove = async () => {
     const { error } = await supabase.from("faq_items").delete().eq("id", item.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Question supprimée.");
     refreshCms(qc);
   };

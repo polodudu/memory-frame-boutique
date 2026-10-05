@@ -25,7 +25,7 @@ function ProductsPage() {
 
   const toggle = async (m: Model) => {
     const { error } = await supabase.from("frame_models").update({ active: !m.active }).eq("id", m.id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`${m.name} ${m.active ? "désactivé" : "activé"}.`);
     refreshCms(qc);
   };
@@ -62,13 +62,13 @@ function ModelForm({ draft, onDone }: { draft: Draft; onDone: () => void }) {
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     const price = Number(d.price.replace(",", "."));
-    if (!d.name.trim()) return toast.error("Le nom est obligatoire.");
-    if (!Number.isFinite(price) || price < 1 || price > 10000) return toast.error("Prix invalide (entre 1 € et 10 000 €).");
+    if (!d.name.trim()) { toast.error("Le nom est obligatoire."); return; }
+    if (!Number.isFinite(price) || price < 1 || price > 10000) { toast.error("Prix invalide (entre 1 € et 10 000 €)."); return; }
     const row = { name: d.name.trim(), price_cents: Math.round(price * 100), visual: d.visual, active: d.active, sort_order: Number.parseInt(d.sort_order, 10) || 0 };
     setSaving(true);
     const { error } = d.id ? await supabase.from("frame_models").update(row).eq("id", d.id) : await supabase.from("frame_models").insert(row);
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Modèle enregistré — la boutique est à jour.");
     await refreshCms(qc);
     onDone();

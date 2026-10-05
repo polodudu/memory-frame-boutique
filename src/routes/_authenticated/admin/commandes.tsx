@@ -15,7 +15,7 @@ function OrdersPage() {
   const qc = useQueryClient();
   const setStatus = async (id: string, status: Status) => {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Statut mis à jour.");
     qc.invalidateQueries({ queryKey: ["admin", "orders"] });
   };

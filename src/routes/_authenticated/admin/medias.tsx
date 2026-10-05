@@ -42,7 +42,7 @@ function MediaCard({ media }: { media: { key: string; label: string; description
   };
   const remove = async () => {
     const { error } = await supabase.from("media_assets").update({ storage_path: null }).eq("key", media.key);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await removeShopMedia(media.storage_path);
     toast.success("Média supprimé.");
     refreshCms(qc);
