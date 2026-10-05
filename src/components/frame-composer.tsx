@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { getCartLine, loadPhoto, saveCartLine, storePhoto, useCart } from "@/lib/cart";
 import { ArrowRight, Check, ImagePlus, LockKeyhole, Play, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { HeroCinematic } from "@/components/hero-cinematic";
 import { Button } from "@/components/ui/button";
@@ -8,9 +10,14 @@ import { cn } from "@/lib/utils";
 import { getPreviewScene } from "@/config/frame-preview";
 import { getPhotoOrientation, type PhotoOrientation } from "@/lib/photo-orientation";
 
-type CartItem = { modelId: string; modelName: string; priceCents: number; photoUrl: string | undefined };
 
-export function FrameComposer({ defaultPhoto, data }: { defaultPhoto: string; data: Storefront }) {
+export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto: string; data: Storefront; editLineId?: string }) {
+  const navigate = useNavigate();
+  const cartLines = useCart();
+  const [photoFile, setPhotoFile] = useState<Blob>();
+  const [storedPhotoId, setStoredPhotoId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string>();
+  const [saving, setSaving] = useState(false);
   const models = data.models;
   const t = (key: string) => text(data.content, key);
   const [selectedId, setSelectedId] = useState<string | undefined>(models[0]?.id);
@@ -19,7 +26,7 @@ export function FrameComposer({ defaultPhoto, data }: { defaultPhoto: string; da
   const [fileName, setFileName] = useState<string>();
   const [error, setError] = useState<string>();
   const [playRequest, setPlayRequest] = useState(0);
-  const [cart, setCart] = useState<CartItem>();
+  const [added, setAdded] = useState<{ modelName: string; priceCents: number; photoUrl?: string }>();
   const [cartOpen, setCartOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const uploadRequest = useRef(0);
@@ -27,6 +34,18 @@ export function FrameComposer({ defaultPhoto, data }: { defaultPhoto: string; da
 
   useEffect(() => () => { if (photoUrl) URL.revokeObjectURL(photoUrl); }, [photoUrl]);
   useEffect(() => () => { uploadRequest.current += 1; }, []);
+  useEffect(() => {
+    if (!editLineId) return;
+    const line = getCartLine(editLineId);
+    if (!line) return;
+    setEditing(line.lineId);
+    if (models.some(m => m.id === line.modelId)) setSelectedId(line.modelId);
+    setOrientation(line.orientation);
+    if (line.photoId) loadPhoto(line.photoId).then(blob => {
+      if (!blob) return;
+      setPhotoUrl(URL.createObjectURL(blob)); setStoredPhotoId(line.photoId); setFileName(line.photoName ?? undefined);
+    }).catch(() => undefined);
+  }, [editLineId]);
 
   const handleFile = (file?: File) => {
     if (!file) return;
@@ -38,16 +57,30 @@ export function FrameComposer({ defaultPhoto, data }: { defaultPhoto: string; da
     image.onload = () => {
       if (request !== uploadRequest.current) { URL.revokeObjectURL(url); return; }
       setOrientation(getPhotoOrientation(image.naturalWidth, image.naturalHeight));
-      setPhotoUrl(url); setFileName(file.name); setError(undefined); setCart(undefined);
+      setPhotoUrl(url); setPhotoFile(file); setStoredPhotoId(null); setFileName(file.name); setError(undefined);
     };
     image.onerror = () => { URL.revokeObjectURL(url); if (request === uploadRequest.current) setError("Cette image ne peut pas être lue. Essayez une autre photo."); };
     image.src = url;
   };
-  const removePhoto = () => { uploadRequest.current += 1; setPhotoUrl(undefined); setOrientation("landscape"); setFileName(undefined); setError(undefined); setCart(undefined); };
+  const removePhoto = () => { uploadRequest.current += 1; setPhotoUrl(undefined); setPhotoFile(undefined); setStoredPhotoId(null); setOrientation("landscape"); setFileName(undefined); setError(undefined); };
+  const startNew = () => { removePhoto(); setEditing(undefined); setCartOpen(false); setSelectedId(models[0]?.id); navigate({ to: "/", search: {}, replace: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
   if (!selected) return <div className="site-container purchase-layout"><p className="text-sm text-muted-foreground">Aucun modèle n’est disponible pour le moment.</p></div>;
   const price = selected.priceCents;
-  const selectModel = (id: string) => { setSelectedId(id); setCart(undefined); };
-  const addToCart = () => { setCart({ modelId: selected.id, modelName: selected.name, priceCents: price, photoUrl }); setCartOpen(true); };
+  const selectModel = (id: string) => { setSelectedId(id); };
+  const addToCart = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      // Each line owns its photo copy, so a new configuration never overwrites another line.
+      const photoId = storedPhotoId && editing ? storedPhotoId : photoFile ? await storePhoto(photoFile) : null;
+      saveCartLine({ modelId: selected.id, modelName: selected.name, priceCentsSnapshot: price, currency: selected.currency, photoId, photoName: fileName ?? null, orientation }, editing);
+      if (editing) { navigate({ to: "/panier" }); return; }
+      setStoredPhotoId(photoId);
+      setAdded({ modelName: selected.name, priceCents: price, photoUrl });
+      setCartOpen(true);
+    } catch { setError("Impossible d’ajouter ce cadre au panier. Réessayez."); }
+    finally { setSaving(false); }
+  };
 
   return <div className="site-container purchase-layout">
     <section className="purchase-visual min-w-0" aria-label="Aperçu de votre cadre">
@@ -87,17 +120,20 @@ export function FrameComposer({ defaultPhoto, data }: { defaultPhoto: string; da
         <div className="purchase-reassurance"><span><Truck />{t("reassurance_delivery")}</span><span><LockKeyhole />{t("reassurance_privacy")}</span></div>
         <div className="purchase-buy-bar" aria-label="Résumé de votre sélection">
           <div className="min-w-0"><p className="text-xs text-muted-foreground">{t("price_note")}</p><p className="purchase-price" data-testid="total-price" aria-live="polite">{formatPriceCents(price, selected.currency)}</p></div>
-          <Button variant="premium" size="lg" onClick={addToCart}><ShoppingBag className="h-4 w-4" />{t("add_to_cart")}<ArrowRight className="purchase-buy-arrow h-4 w-4" /></Button>
+          <Button variant="premium" size="lg" onClick={addToCart} disabled={saving}><ShoppingBag className="h-4 w-4" />{editing ? "Mettre à jour le panier" : t("add_to_cart")}<ArrowRight className="purchase-buy-arrow h-4 w-4" /></Button>
         </div>
         <p className="purchase-availability">{t("availability")} Aucun paiement aujourd’hui.</p>
       </div>
     </section>
     <Dialog open={cartOpen} onOpenChange={setCartOpen}>
       <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-md">
-        <DialogTitle className="font-serif text-3xl">Votre sélection est prête.</DialogTitle>
-        <DialogDescription>Ce panier est temporaire. Les commandes et le paiement ne sont pas encore ouverts.</DialogDescription>
-        {cart && <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-y border-border py-4"><img src={cart.photoUrl || defaultPhoto} alt="Photo de votre sélection" className="h-16 w-12 rounded-sm object-cover" /><div className="min-w-0"><p className="text-sm">{t("product_name")}</p><p className="text-xs text-muted-foreground">{cart.modelName} · {formatPriceCents(cart.priceCents)}</p><p className="mt-1 text-xs text-muted-foreground">{cart.photoUrl ? "Votre photo personnalisée" : "Photo à personnaliser"}</p></div></div>}
-        <Button variant="premium" onClick={() => setCartOpen(false)}>Continuer la personnalisation</Button>
+        <DialogTitle className="font-serif text-3xl">Ajouté à votre panier.</DialogTitle>
+        <DialogDescription>Chaque Memory Frame est unique : créez-en un autre avec une nouvelle photo, il sera ajouté séparément.</DialogDescription>
+        {added && <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-y border-border py-4"><img src={added.photoUrl || defaultPhoto} alt="Photo de votre cadre" className="h-16 w-12 rounded-sm object-cover" /><div className="min-w-0"><p className="text-sm">{t("product_name")}</p><p className="text-xs text-muted-foreground">{added.modelName} · {formatPriceCents(added.priceCents)}</p><p className="mt-1 text-xs text-muted-foreground">{added.photoUrl ? "Votre photo personnalisée" : "Photo à personnaliser"}</p></div></div>}
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button variant="outline" onClick={startNew}>Créer un autre Memory Frame</Button>
+          <Button variant="premium" asChild><Link to="/panier">Voir mon panier ({cartLines.length})</Link></Button>
+        </div>
       </DialogContent>
     </Dialog>
   </div>;
