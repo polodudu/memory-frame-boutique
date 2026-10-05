@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommandeRouteImport } from './routes/commande'
 import { Route as PanierRouteImport } from './routes/panier'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as CommandeRetourRouteImport } from './routes/commande/retour'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCommandesRouteImport } from './routes/_authenticated/admin/commandes'
 import { Route as AuthenticatedAdminContenuRouteImport } from './routes/_authenticated/admin/contenu'
@@ -50,6 +51,11 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CommandeRetourRoute = CommandeRetourRouteImport.update({
+  id: '/retour',
+  path: '/retour',
+  getParentRoute: () => CommandeRoute,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
@@ -90,9 +96,10 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
+  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/commande/retour': typeof CommandeRetourRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -103,8 +110,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
+  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
+  '/commande/retour': typeof CommandeRetourRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -117,9 +125,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
+  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/commande/retour': typeof CommandeRetourRoute
   '/_authenticated/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/_authenticated/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/_authenticated/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/commande'
     | '/panier'
     | '/admin'
+    | '/commande/retour'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/commande'
     | '/panier'
+    | '/commande/retour'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/commande'
     | '/panier'
     | '/_authenticated/admin'
+    | '/commande/retour'
     | '/_authenticated/admin/commandes'
     | '/_authenticated/admin/contenu'
     | '/_authenticated/admin/medias'
@@ -173,7 +185,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  CommandeRoute: typeof CommandeRoute
+  CommandeRoute: typeof CommandeRouteWithChildren
   PanierRoute: typeof PanierRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -221,6 +233,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/commande/retour': {
+      id: '/commande/retour'
+      path: '/retour'
+      fullPath: '/commande/retour'
+      preLoaderRoute: typeof CommandeRetourRouteImport
+      parentRoute: typeof CommandeRoute
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -300,11 +319,23 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CommandeRouteChildren {
+  CommandeRetourRoute: typeof CommandeRetourRoute
+}
+
+const CommandeRouteChildren: CommandeRouteChildren = {
+  CommandeRetourRoute: CommandeRetourRoute,
+}
+
+const CommandeRouteWithChildren = CommandeRoute._addFileChildren(
+  CommandeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  CommandeRoute: CommandeRoute,
+  CommandeRoute: CommandeRouteWithChildren,
   PanierRoute: PanierRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }

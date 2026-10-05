@@ -3,12 +3,15 @@ import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft, ArrowRight, LockKeyhole, Truck } from "lucide-react";
+import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { useCart, useHydrated, usePhotoUrl, type CartLine } from "@/lib/cart";
-import { prepareCheckout, quoteCart } from "@/lib/cart.functions";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { useCart, useHydrated, usePhotoUrl, loadPhoto, type CartLine } from "@/lib/cart";
+import { quoteCart } from "@/lib/cart.functions";
+import { createOrderCheckout, uploadOrderPhoto } from "@/lib/payments.functions";
+import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 import { COUNTRIES, validateCustomer, useStoredCustomer, type CustomerField } from "@/lib/checkout";
 import { formatPriceCents, storefrontQuery, text } from "@/lib/storefront";
 import demoPhoto from "@/assets/memory-photo.jpg";
@@ -48,9 +51,11 @@ function CheckoutPage() {
   const [customer, setCustomer] = useStoredCustomer();
   const [touched, setTouched] = useState<Partial<Record<CustomerField, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; totalCents?: number; message?: string }>();
+  const [formError, setFormError] = useState<string>();
+  const [clientSecret, setClientSecret] = useState<string>();
   const quote = useServerFn(quoteCart);
-  const prepare = useServerFn(prepareCheckout);
+  const startCheckout = useServerFn(createOrderCheckout);
+  const uploadPhoto = useServerFn(uploadOrderPhoto);
   const lineKeys = lines.map(l => ({ lineId: l.lineId, modelId: l.modelId }));
 
   useEffect(() => { if (hydrated && !lines.length) navigate({ to: "/panier", replace: true }); }, [hydrated, lines.length, navigate]);
@@ -73,27 +78,61 @@ function CheckoutPage() {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setTouched(Object.fromEntries(FIELDS.map(f => [f.key, true])));
+    setFormError(undefined);
     if (!canContinue) return;
     setSubmitting(true);
     try {
-      const res = await prepare({ data: { customer, lines: lineKeys } });
-      if (!res.ok) { await quoteQuery.refetch(); setResult({ ok: false, message: "Un modèle de votre panier n’est plus disponible. Retournez au panier pour le modifier." }); return; }
-      setResult({ ok: true, totalCents: res.checkout.totalCents });
-    } catch { setResult({ ok: false, message: "Vos informations n’ont pas pu être vérifiées. Contrôlez les champs et réessayez." }); }
+      const checkoutId = crypto.randomUUID();
+      // Upload each line's photo so a paid order keeps it server-side.
+      const withPhotos = await Promise.all(lines.map(async line => {
+        if (!line.photoId) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
+        const blob = await loadPhoto(line.photoId);
+        if (!blob) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
+        const form = new FormData();
+        form.append("checkoutId", checkoutId);
+        form.append("lineId", line.lineId);
+        form.append("file", blob, line.photoName ?? "photo.jpg");
+        const uploaded = await uploadPhoto({ data: form });
+        return { lineId: line.lineId, modelId: line.modelId, photoPath: uploaded.path };
+      }));
+      const res = await startCheckout({ data: {
+        customer,
+        lines: withPhotos,
+        checkoutId,
+        returnUrl: `${window.location.origin}/commande/retour?session_id={CHECKOUT_SESSION_ID}`,
+        environment: getStripeEnvironment(),
+      } });
+      if ("error" in res) { await quoteQuery.refetch(); setFormError(res.error); return; }
+      if (!res.clientSecret) { setFormError("Le paiement n’a pas pu être préparé. Réessayez dans un instant."); return; }
+      setClientSecret(res.clientSecret);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      setFormError(e instanceof Error && e.message ? e.message : "Vos informations n’ont pas pu être vérifiées. Contrôlez les champs et réessayez.");
+    }
     finally { setSubmitting(false); }
   };
 
   if (!hydrated || !lines.length) return <main className="purchase-page"><div className="site-container cart-empty" aria-busy="true" /></main>;
 
   return <main className="purchase-page">
+    <PaymentTestModeBanner />
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
       <Link to="/" className="brand-mark min-w-0">Memory Frame<span className="purchase-brand-dot">.</span></Link>
       <Link to="/panier" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour au panier</Link>
     </header>
     <div className="site-container cart-page">
       <div className="cart-head">
-        <div><ol className="checkout-steps" aria-label="Progression"><li>Panier</li><li aria-current="step">Informations</li><li>Paiement</li></ol><h1 className="cart-title">Finaliser ma commande</h1></div>
+        <div><ol className="checkout-steps" aria-label="Progression"><li>Panier</li><li aria-current={clientSecret ? undefined : "step"}>Informations</li><li aria-current={clientSecret ? "step" : undefined}>Paiement</li></ol><h1 className="cart-title">Finaliser ma commande</h1></div>
       </div>
+      {clientSecret ? (
+        <div className="checkout-payment" data-testid="payment-step">
+          <p className="purchase-control-label">Paiement sécurisé</p>
+          <p className="mb-4 text-sm text-muted-foreground">Vos informations sont enregistrées pour cette commande. Réglez ci-dessous sur la plateforme de paiement sécurisée ; la commande n’est créée qu’après confirmation du paiement.</p>
+          <EmbeddedCheckoutProvider stripe={getStripe()} options={{ fetchClientSecret: async () => clientSecret }}>
+            <EmbeddedCheckout />
+          </EmbeddedCheckoutProvider>
+        </div>
+      ) : (
       <div className="cart-layout">
         <form className="checkout-form" onSubmit={submit} noValidate>
           <p className="purchase-control-label">Vos coordonnées de livraison</p>
@@ -112,9 +151,10 @@ function CheckoutPage() {
               <select id="co-country" autoComplete="country" className="checkout-select" value={customer.country} onChange={e => update("country", e.target.value)}>{COUNTRIES.map(c => <option key={c.code} value={c.code}>{c.label}</option>)}</select>
             </div>
           </div>
-          <Button type="submit" variant="premium" size="lg" className="checkout-submit" disabled={!canContinue}>Continuer vers le paiement<ArrowRight className="h-4 w-4" /></Button>
+          <Button type="submit" variant="premium" size="lg" className="checkout-submit" disabled={!canContinue}>{submitting ? "Préparation du paiement…" : "Continuer vers le paiement"}<ArrowRight className="h-4 w-4" /></Button>
           {!formValid && <p className="text-xs text-muted-foreground">Complétez les champs obligatoires pour continuer.</p>}
-          <p className="checkout-secure"><LockKeyhole className="h-3.5 w-3.5" />Le paiement se fera à l’étape suivante, sur une page de paiement sécurisée dédiée. Aucun paiement n’est demandé ici.</p>
+          {formError && <p role="alert" className="checkout-error">{formError}</p>}
+          <p className="checkout-secure"><LockKeyhole className="h-3.5 w-3.5" />Le paiement se fera à l’étape suivante, sur une plateforme de paiement sécurisée. Aucun paiement n’est demandé ici.</p>
         </form>
         <aside className="cart-summary" aria-label="Récapitulatif">
           <p className="purchase-control-label">Récapitulatif</p>
@@ -126,14 +166,8 @@ function CheckoutPage() {
           <div className="purchase-reassurance"><span><Truck />{text(data.content, "reassurance_delivery")}</span><span><LockKeyhole />{text(data.content, "reassurance_privacy")}</span></div>
         </aside>
       </div>
+      )}
     </div>
-    <Dialog open={!!result} onOpenChange={open => { if (!open) setResult(undefined); }}>
-      <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-md">
-        <DialogTitle className="font-serif text-3xl">{result?.ok ? "Informations validées." : "Commande à vérifier"}</DialogTitle>
-        <DialogDescription>{result?.ok ? `Total vérifié : ${formatPriceCents(result.totalCents ?? 0)}. L’étape de paiement sera la prochaine : elle ouvrira très bientôt. Vos informations et votre panier restent enregistrés.` : result?.message}</DialogDescription>
-        {result?.ok ? <Button variant="premium" onClick={() => setResult(undefined)}>Compris</Button> : <Button variant="premium" asChild><Link to="/panier">Retour au panier</Link></Button>}
-      </DialogContent>
-    </Dialog>
   </main>;
 }
 
