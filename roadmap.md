@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Regrouper les choix textuels et la photo sous l’aperçu, supprimer le titre et réserver le prix à la barre d’achat
-- [ ] Vérifier desktop/mobile, remplacement/suppression photo, synchronisation et animation inchangée
+- [x] Regrouper les choix textuels et la photo sous l’aperçu, supprimer le titre et réserver le prix à la barre d’achat
+- [x] Vérifier desktop/mobile, remplacement/suppression photo, synchronisation et animation inchangée
 
 - [x] Définir l’identité visuelle premium et les contenus configurables
 - [x] Construire la landing page e-commerce complète
