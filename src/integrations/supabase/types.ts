@@ -120,8 +120,13 @@ export type Database = {
           customer_phone: string | null
           frame_model_id: string | null
           id: string
+          memory_id: string | null
+          memory_personalization_url: string | null
+          memory_public_url: string | null
+          memory_status: string
           model_name: string
           order_number: string
+          personalization_status: string
           photo_path: string | null
           shipping_address: string | null
           status: Database["public"]["Enums"]["order_status"]
@@ -138,8 +143,13 @@ export type Database = {
           customer_phone?: string | null
           frame_model_id?: string | null
           id?: string
+          memory_id?: string | null
+          memory_personalization_url?: string | null
+          memory_public_url?: string | null
+          memory_status?: string
           model_name: string
           order_number?: string
+          personalization_status?: string
           photo_path?: string | null
           shipping_address?: string | null
           status?: Database["public"]["Enums"]["order_status"]
@@ -156,8 +166,13 @@ export type Database = {
           customer_phone?: string | null
           frame_model_id?: string | null
           id?: string
+          memory_id?: string | null
+          memory_personalization_url?: string | null
+          memory_public_url?: string | null
+          memory_status?: string
           model_name?: string
           order_number?: string
+          personalization_status?: string
           photo_path?: string | null
           shipping_address?: string | null
           status?: Database["public"]["Enums"]["order_status"]
