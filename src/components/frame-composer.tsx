@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ImagePlus, LockKeyhole, Play, ShoppingBag, Trash2, Truck } from "lucide-react";
+import { ArrowRight, Check, ImagePlus, LockKeyhole, Play, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { HeroCinematic } from "@/components/hero-cinematic";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -54,7 +54,7 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
         <div className="purchase-model-control min-w-0">
           <p id="model-label" className="purchase-control-label">Modèle du cadre</p>
           <div className="purchase-models" role="group" aria-labelledby="model-label">
-            {FRAME_MODELS.map(model => <Button key={model.id} variant="outline" aria-label={`Choisir ${model.name}`} aria-pressed={selected.id === model.id} onClick={() => selectModel(model.id)} className={cn("purchase-model", selected.id === model.id && "purchase-model-selected")}>{model.name}</Button>)}
+            {FRAME_MODELS.map(model => <Button key={model.id} variant="outline" aria-label={`Choisir ${model.name}`} aria-pressed={selected.id === model.id} onClick={() => selectModel(model.id)} className={cn("purchase-model", selected.id === model.id && "purchase-model-selected")}>{selected.id === model.id && <Check aria-hidden="true" />}{model.name}</Button>)}
           </div>
         </div>
         <div className="purchase-photo-control min-w-0">
