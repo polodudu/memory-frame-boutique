@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Gift, ImagePlus, LockKeyhole, Package, Play, ShoppingBag, Truck } from "lucide-react";
 import { HeroCinematic } from "@/components/hero-cinematic";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FAQ_ITEMS, FRAME_MODELS, STORE_CONFIG, formatFramePrice, getFramePrice, type FrameFinish } from "@/config/store";
@@ -63,8 +64,11 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
       <h1 id="purchase-title" className="purchase-title">Créez un souvenir unique</h1>
       <p className="purchase-intro">Importez votre photo, choisissez votre modèle et imaginez votre souvenir chez vous.</p>
       <div className="purchase-finish">
-        <p className="purchase-step"><span>1</span>Choisissez votre modèle</p>
-        {modelChoices("panel")}
+        <label htmlFor="purchase-finish" className="purchase-step"><span>1</span>Votre modèle</label>
+        <Select value={selected.id} onValueChange={value => { const model = FRAME_MODELS.find(item => item.id === value); if (model) selectModel(model.id); }}>
+          <SelectTrigger id="purchase-finish" className="mt-2 w-full" aria-label="Votre modèle"><SelectValue /></SelectTrigger>
+          <SelectContent>{FRAME_MODELS.map(model => <SelectItem key={model.id} value={model.id}>{model.name} · {formatFramePrice(getFramePrice(model))}</SelectItem>)}</SelectContent>
+        </Select>
       </div>
       <div className="purchase-upload">
         <p className="purchase-step"><span>2</span>Importez votre photo</p>
