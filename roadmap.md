@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Adapter le cadre sans passe-partout en paysage par défaut et détecter l’orientation à l’import
+- [ ] Vérifier photo bord à bord, modèles et cinématique inchangée sur desktop/mobile
+
 - [x] Regrouper les choix textuels et la photo sous l’aperçu, supprimer le titre et réserver le prix à la barre d’achat
 - [x] Vérifier desktop/mobile, remplacement/suppression photo, synchronisation et animation inchangée
 
