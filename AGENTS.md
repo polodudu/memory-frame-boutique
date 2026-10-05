@@ -17,3 +17,10 @@
 - Reuse the unchanged HeroCinematic animation sequence for the main purchase preview; external replay triggers may start it but must not duplicate or alter its choreography.
 - Keep product photography and optional video in one media configuration with explicit illustration labels until real product media is supplied.
 - Compose orientation-aware previews from one fixed room, photographed transparent frame rails, and a full-bleed photo; keep geometry in configuration and leave HeroCinematic choreography untouched so orientation never resets the animation.
+
+## CMS
+- Shop models, prices, texts, FAQ, media slots and orders live in the database; the public page reads them only via the public `getStorefront` server function. Why: one source of truth editable from /admin.
+- Prices are stored as integer cents with database CHECK limits; checkout must resolve the amount server-side via `getCheckoutPrice(modelId)`, never trust a browser price. Why: Stripe-ready and tamper-proof.
+- Admin writes go through RLS gated by `has_role(auth.uid(),'admin')` in `user_roles`; the first signed-in account may claim admin only while none exists. Why: no public admin capability.
+- Animation scenes and frame rails stay bundled assets; models only pick one of the four existing visuals. Why: CMS can't break the validated cinematic preview.
+- Shop media sits in a private bucket and is served through short-lived signed URLs. Why: workspace blocks public buckets.
