@@ -24,3 +24,4 @@
 - Admin writes go through RLS gated by `has_role(auth.uid(),'admin')` in `user_roles`; the first signed-in account may claim admin only while none exists. Why: no public admin capability.
 - Animation scenes and frame rails stay bundled assets; models only pick one of the four existing visuals. Why: CMS can't break the validated cinematic preview.
 - Shop media sits in a private bucket and is served through short-lived signed URLs. Why: workspace blocks public buckets.
+- Cart lines are independent configurations (no quantity) stored in browser storage: metadata in localStorage, photo blobs in IndexedDB. Displayed prices come from the live storefront data and checkout re-quotes via `quoteCart`. Why: each line becomes its own order item later; browser prices are never trusted.
