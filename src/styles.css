@@ -93,11 +93,11 @@
 @utility section-space { padding-block: clamp(5rem, 10vw, 9rem); }
 @utility section-title { font-family: var(--font-serif); font-size: clamp(2.65rem, 5.5vw, 5.2rem); line-height: 0.98; font-weight: 400; }
 @utility text-hero { font-size: clamp(4rem, 8vw, 7.7rem); }
-.storefront .text-hero { font-size: 4rem; line-height: 0.98; }
+.storefront .text-hero { font-size: 3.5rem; line-height: 0.98; }
 .storefront .section-title { font-size: 2.3rem; line-height: 1.08; }
 .store-section { padding-block: 2.75rem; scroll-margin-top: 1rem; }
-.storefront-hero { display: grid; gap: 1.75rem; padding-block: 1.5rem 2rem; }
-.storefront-hero .hero-cinematic { width: min(100%, 340px); }
+.storefront-hero { display: grid; gap: 1.25rem; padding-block: 1.25rem 1.5rem; }
+.storefront-hero .hero-cinematic { width: min(100%, 260px); }
 .composer-layout { display: grid; gap: 1.5rem; }
 .composer-controls { min-width: 0; }
 .composer-preview { width: min(100%, 410px); margin-inline: auto; }
@@ -106,6 +106,7 @@
 .souvenir-layout, .product-layout, .order-layout, .faq-layout { display: grid; gap: 1.75rem; }
 .order-summary { min-width: 0; }
 @media (min-width: 640px) {
+  .storefront-hero .hero-cinematic { width: min(100%, 340px); }
   .storefront .text-hero { font-size: 4.75rem; }
   .storefront .section-title { font-size: 2.75rem; }
   .store-section { padding-block: 3.5rem; }

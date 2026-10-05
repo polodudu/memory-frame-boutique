@@ -32,7 +32,6 @@ const navigation = [["Personnaliser", "#creation"], ["Le cadre", "#produit"], ["
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<FrameFinish>("oak");
-  const selected = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? FRAME_MODELS[0];
   const scrollTo = (id: string) => {
     setMenuOpen(false);
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
