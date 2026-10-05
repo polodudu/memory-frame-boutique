@@ -97,7 +97,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
   });
 
 export type OrderStatusResult =
-  | { status: "paid"; orderNumbers: string[]; totalCents: number; currency: string; email: string }
+  | { status: "paid"; totalCents: number; currency: string; email: string; frames: { orderNumber: string; modelName: string; amountCents: number; personalizationUrl: string | null }[] }
   | { status: "open" | "processing" }
   | { error: string };
 
@@ -118,17 +118,36 @@ export const getOrderStatus = createServerFn({ method: "POST" })
       await fulfillSession(session);
 
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: orders } = await supabaseAdmin
+      let { data: orders } = await supabaseAdmin
         .from("orders")
-        .select("order_number, amount_cents, currency")
+        .select("id, order_number, model_name, amount_cents, currency, memory_id, memory_personalization_url")
         .eq("stripe_checkout_session_id", session.id);
       if (!orders?.length) return { status: "processing" };
+
+      // Best-effort retry for frames whose memory is not provisioned yet
+      // (temporary Connect outage or secret configured after the payment).
+      const pending = orders.filter(o => !o.memory_id);
+      if (pending.length) {
+        const { provisionOrderMemory } = await import("@/lib/connect-provisioning.server");
+        await Promise.all(pending.map(o => provisionOrderMemory(o.id).catch(() => ({ ok: false }))));
+        const refreshed = await supabaseAdmin
+          .from("orders")
+          .select("id, order_number, model_name, amount_cents, currency, memory_id, memory_personalization_url")
+          .eq("stripe_checkout_session_id", session.id);
+        orders = refreshed.data ?? orders;
+      }
+
       return {
         status: "paid",
-        orderNumbers: orders.map(o => o.order_number),
         totalCents: orders.reduce((s, o) => s + o.amount_cents, 0),
         currency: orders[0]?.currency ?? "EUR",
         email: session.customer_email ?? session.metadata?.["customer_email"] ?? "",
+        frames: orders.map(o => ({
+          orderNumber: o.order_number,
+          modelName: o.model_name,
+          amountCents: o.amount_cents,
+          personalizationUrl: o.memory_personalization_url,
+        })),
       };
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
