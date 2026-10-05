@@ -25,3 +25,4 @@
 - Animation scenes and frame rails stay bundled assets; models only pick one of the four existing visuals. Why: CMS can't break the validated cinematic preview.
 - Shop media sits in a private bucket and is served through short-lived signed URLs. Why: workspace blocks public buckets.
 - Cart lines are independent configurations (no quantity) stored in browser storage: metadata in localStorage, photo blobs in IndexedDB. Displayed prices come from the live storefront data and checkout re-quotes via `quoteCart`. Why: each line becomes its own order item later; browser prices are never trusted.
+- Checkout (/commande) keeps customer details in sessionStorage, validates them with one shared zod schema in browser and server, and `prepareCheckout` returns the server-validated payload (customer + re-quoted lines) for the future Stripe step; no order row is created before payment. Why: no unpaid orders, no trusted browser prices.

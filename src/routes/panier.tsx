@@ -1,13 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
 import { ArrowLeft, ArrowRight, LockKeyhole, Pencil, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { removeCartLine, useCart, useHydrated, usePhotoUrl, type CartLine } from "@/lib/cart";
-import { quoteCart } from "@/lib/cart.functions";
 import { formatPriceCents, storefrontQuery, text, type StoreModel } from "@/lib/storefront";
 import { CartLink } from "@/components/cart-link";
 import demoPhoto from "@/assets/memory-photo.jpg";
@@ -32,23 +28,12 @@ function CartPage() {
   const { data } = useSuspenseQuery(storefrontQuery);
   const lines = useCart();
   const hydrated = useHydrated();
-  const quote = useServerFn(quoteCart);
-  const [checking, setChecking] = useState(false);
-  const [nextStep, setNextStep] = useState<{ ok: boolean; totalCents: number }>();
+  const navigate = useNavigate();
   const demo = data.media["demo_photo"]?.url ?? demoPhoto;
   // Display prices always come from the current product source, never the stored snapshot.
   const modelFor = (line: CartLine) => data.models.find(m => m.id === line.modelId);
   const subtotal = lines.reduce((sum, line) => sum + (modelFor(line)?.priceCents ?? 0), 0);
   const unavailable = lines.some(line => !modelFor(line));
-
-  const checkout = async () => {
-    setChecking(true);
-    try {
-      const result = await quote({ data: { lines: lines.map(l => ({ lineId: l.lineId, modelId: l.modelId })) } });
-      setNextStep({ ok: result.allAvailable, totalCents: result.totalCents });
-    } catch { setNextStep({ ok: false, totalCents: subtotal }); }
-    finally { setChecking(false); }
-  };
 
   return <main className="purchase-page">
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
@@ -75,18 +60,11 @@ function CartPage() {
           <div className="cart-summary-row text-muted-foreground"><span>Livraison</span><span>{text(data.content, "reassurance_delivery")}</span></div>
           <div className="cart-summary-total"><span>Total</span><span className="tabular-nums" data-testid="cart-total">{formatPriceCents(subtotal)}</span></div>
           {unavailable && <p role="alert" className="text-xs text-destructive">Un modèle n’est plus disponible : modifiez ou supprimez la ligne concernée.</p>}
-          <Button variant="premium" size="lg" className="w-full" disabled={checking || unavailable} onClick={checkout}>Passer commande<ArrowRight className="h-4 w-4" /></Button>
+          <Button variant="premium" size="lg" className="w-full" disabled={unavailable} onClick={() => navigate({ to: "/commande" })}>Passer commande<ArrowRight className="h-4 w-4" /></Button>
           <div className="purchase-reassurance"><span><Truck />{text(data.content, "reassurance_delivery")}</span><span><LockKeyhole />{text(data.content, "reassurance_privacy")}</span></div>
         </aside>
       </div>}
     </div>
-    <Dialog open={!!nextStep} onOpenChange={open => { if (!open) setNextStep(undefined); }}>
-      <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-md">
-        <DialogTitle className="font-serif text-3xl">{nextStep?.ok ? "Votre panier est prêt." : "Panier à vérifier"}</DialogTitle>
-        <DialogDescription>{nextStep?.ok ? `Prix vérifiés : ${formatPriceCents(nextStep.totalCents)}. La commande et le paiement en ligne ouvriront très prochainement ; votre panier reste enregistré sur cet appareil.` : "Un ou plusieurs modèles ne sont plus disponibles. Modifiez votre panier avant de continuer."}</DialogDescription>
-        <Button variant="premium" onClick={() => setNextStep(undefined)}>Compris</Button>
-      </DialogContent>
-    </Dialog>
   </main>;
 }
 
