@@ -1,32 +1,32 @@
 import { useEffect, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, Check, ImagePlus, LoaderCircle, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowRight, Check, ImagePlus, LockKeyhole } from "lucide-react";
 
 import { FrameScene } from "@/components/frame-scene";
 import { Button } from "@/components/ui/button";
-import { FRAME_MODELS, type FrameModel } from "@/config/store";
-import { createPreviewSession } from "@/lib/preview.functions";
+import { FRAME_MODELS, type FrameFinish } from "@/config/store";
 import { cn } from "@/lib/utils";
 
-type FrameComposerProps = { defaultPhoto: string };
+type FrameComposerProps = {
+  defaultPhoto: string;
+  selectedId: FrameFinish;
+  onSelect: (id: FrameFinish) => void;
+  onContinue: () => void;
+};
 
-export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
-  const [selectedId, setSelectedId] = useState<FrameModel["id"]>("oak");
+export function FrameComposer({ defaultPhoto, selectedId, onSelect, onContinue }: FrameComposerProps) {
   const [photoUrl, setPhotoUrl] = useState<string>();
-  const [fileMeta, setFileMeta] = useState<{ name: string; type: "image/jpeg" | "image/png" }>();
+  const [fileName, setFileName] = useState<string>();
   const [error, setError] = useState<string>();
-  const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const createSession = useServerFn(createPreviewSession);
-  const selected: FrameModel = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? FRAME_MODELS[0]!;
+  const selected = FRAME_MODELS.find((frame) => frame.id === selectedId) ?? FRAME_MODELS[0];
 
   useEffect(() => () => {
-    if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
   }, [photoUrl]);
 
   const handleFile = (file?: File) => {
     if (!file) return;
-    if (!(["image/jpeg", "image/png"] as string[]).includes(file.type)) {
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
       setError("Choisissez une photo au format JPG ou PNG.");
       return;
     }
@@ -34,102 +34,50 @@ export function FrameComposer({ defaultPhoto }: FrameComposerProps) {
       setError("Cette photo dépasse 12 Mo. Choisissez une image plus légère.");
       return;
     }
-    if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
     setPhotoUrl(URL.createObjectURL(file));
-    setFileMeta({ name: file.name, type: file.type as "image/jpeg" | "image/png" });
+    setFileName(file.name);
     setError(undefined);
   };
 
-  const openDemo = async () => {
-    setLoading(true);
-    try {
-      const session = await createSession({ data: { frameId: selected.id, fileName: fileMeta?.name, fileType: fileMeta?.type } });
-      if (session.mode === "local") {
-        document.querySelector("#demo-souvenir")?.scrollIntoView({ behavior: "smooth" });
-        window.history.replaceState(null, "", "#demo-souvenir");
-      } else {
-        window.open(session.url, "_blank", "noopener,noreferrer");
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  if (!selected) return null;
 
   return (
-    <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(420px,1.12fr)] lg:gap-20">
-      <div className="order-2 lg:order-1">
-        <div className="mb-9">
-          <span className="step-label">01</span>
-          <h3 className="mt-3 font-serif text-2xl">Choisissez votre cadre</h3>
-          <div className="mt-5 grid grid-cols-2 gap-3">
+    <div className="composer-layout">
+      <div className="composer-controls">
+        <fieldset>
+          <legend className="mb-3 text-sm font-medium">Votre finition</legend>
+          <div className="grid grid-cols-2 gap-2">
             {FRAME_MODELS.map((model) => (
-              <button
-                key={model.id}
-                type="button"
-                onClick={() => setSelectedId(model.id)}
-                aria-pressed={selected.id === model.id}
-                className={cn("model-choice", selected.id === model.id && "model-choice-active")}
-              >
-                <span className={cn("h-7 w-7 shrink-0 rounded-full border border-border shadow-sm", model.swatchClass)} />
-                <span className="min-w-0 text-left">
-                  <span className="block font-medium text-foreground">{model.shortName}</span>
-                  <span className="hidden text-xs text-muted-foreground sm:block">{model.description}</span>
-                </span>
-                {selected.id === model.id && <Check className="ml-auto h-4 w-4 shrink-0 text-accent" />}
-              </button>
+              <Button key={model.id} variant="outline" onClick={() => onSelect(model.id)} aria-pressed={selected.id === model.id}
+                className={cn("model-choice h-auto justify-start whitespace-normal rounded-sm shadow-none hover:bg-secondary hover:text-foreground", selected.id === model.id && "model-choice-active")}>
+                <span className={cn("h-6 w-6 shrink-0 rounded-full border border-border", model.swatchClass)} />
+                <span>{model.shortName}</span>
+                {selected.id === model.id && <Check className="ml-auto text-accent" />}
+              </Button>
             ))}
           </div>
-        </div>
-
-        <div className="border-t border-border pt-8">
-          <span className="step-label">02</span>
-          <h3 className="mt-3 font-serif text-2xl">Ajoutez votre photo</h3>
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/jpeg,image/png"
-            className="sr-only"
-            onChange={(event) => handleFile(event.target.files?.[0])}
-          />
-          <button type="button" className="upload-zone mt-5" onClick={() => inputRef.current?.click()}>
-            <ImagePlus className="h-5 w-5" />
-            <span>{fileMeta ? "Changer de photo" : "Importer une photo"}</span>
-            <span className="text-xs text-muted-foreground">JPG ou PNG · 12 Mo max.</span>
-          </button>
-          {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
-          {photoUrl && (
-            <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-              <LockKeyhole className="h-3.5 w-3.5" /> Aperçu temporaire — votre photo n’est pas enregistrée.
-            </p>
-          )}
-        </div>
-
-        <div className="mt-8 border-t border-border pt-8">
-          <span className="step-label">03</span>
-          <h3 className="mt-3 font-serif text-2xl">Découvrez le rendu</h3>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Le recadrage est automatique. Votre photo s’intègre naturellement au passe-partout.</p>
-          <Button variant="premium" size="lg" className="mt-6 w-full sm:w-auto" onClick={openDemo} disabled={loading}>
-            {loading ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
-            Voir l’expérience de démonstration <ArrowRight />
+        </fieldset>
+        <div className="mt-6 border-t border-border pt-5">
+          <label htmlFor="frame-photo" className="text-sm font-medium">Votre photo</label>
+          <input id="frame-photo" ref={inputRef} type="file" accept="image/jpeg,image/png" className="sr-only"
+            onChange={(event) => { handleFile(event.target.files?.[0]); event.target.value = ""; }} />
+          <Button variant="outline" className="upload-zone mt-3 h-auto flex-wrap rounded-sm whitespace-normal shadow-none hover:text-foreground" onClick={() => inputRef.current?.click()}>
+            <ImagePlus /><span>{fileName ? "Changer de photo" : "Importer une photo"}</span>
+            <span className="w-full text-xs text-muted-foreground">JPG ou PNG · 12 Mo max.</span>
           </Button>
+          {fileName && <p className="mt-2 truncate text-xs text-muted-foreground" title={fileName}>{fileName}</p>}
+          {error && <p className="mt-2 text-sm text-destructive" role="alert">{error}</p>}
+          <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-muted-foreground"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0" />Aperçu temporaire — votre photo n’est pas enregistrée.</p>
         </div>
       </div>
-
-      <div className="order-1 lg:sticky lg:top-28 lg:order-2">
-        <div className="preview-stage">
-          <div className="mb-5 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            <span>Aperçu en direct</span><span>{selected.name}</span>
-          </div>
-          <FrameScene
-            key={selected.id}
-            scene={selected.scene}
-            photoUrl={photoUrl || defaultPhoto}
-            photoAlt="Votre photo intégrée dans le cadre"
-            sceneAlt={`Cadre ${selected.name} posé sur une console en pierre dans un salon lumineux`}
-            className="animate-fade-in"
-          />
-          {!photoUrl && <p className="mt-5 text-center text-xs text-muted-foreground">Photo de démonstration · importez la vôtre pour personnaliser</p>}
-        </div>
+      <div className="composer-preview">
+        <div className="mb-3 flex items-center justify-between gap-3 text-xs text-muted-foreground"><span>Aperçu en direct</span><span>{selected.name}</span></div>
+        <FrameScene scene={selected.scene} photoUrl={photoUrl || defaultPhoto} photoAlt={photoUrl ? "Votre photo intégrée dans le cadre" : "Photo de démonstration dans le cadre"}
+          sceneAlt={`Cadre ${selected.name} posé sur une console en pierre dans un salon lumineux`} />
+        {!photoUrl && <p className="mt-2 text-center text-xs text-muted-foreground">Photo de démonstration</p>}
+      </div>
+      <div className="composer-continue">
+        <Button variant="premium" size="xl" className="w-full" onClick={onContinue}>Créer mon cadre <ArrowRight /></Button>
       </div>
     </div>
   );
