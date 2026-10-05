@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(storefrontQuery),
-  errorComponent: ({ error }) => <main className="purchase-page site-container py-16 text-sm">La boutique est momentanément indisponible. {error instanceof Error ? error.message : ""}</main>,
+  errorComponent: () => <main className="purchase-page site-container py-16 text-sm">La boutique est momentanément indisponible. Merci de réessayer dans un instant.</main>,
   notFoundComponent: () => <main className="purchase-page site-container py-16 text-sm">Page introuvable.</main>,
   component: PurchasePage,
 });
