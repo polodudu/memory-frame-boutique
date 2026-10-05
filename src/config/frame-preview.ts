@@ -23,7 +23,7 @@ export function getPreviewScene(finish: FrameFinish, orientation: PhotoOrientati
   const originalPlacement = portrait
     ? { left: 27, top: 21.5, width: 50, height: 49.87 }
     : { left: 17, top: 37.97, width: 68, height: 43.4 };
-  const scale = 0.88;
+  const scale = 0.8096;
   const placement = {
     left: originalPlacement.left + originalPlacement.width * (1 - scale) / 2,
     top: originalPlacement.top + originalPlacement.height * (1 - scale) / 2,
