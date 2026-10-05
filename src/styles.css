@@ -228,6 +228,9 @@
 .purchase-layout { display: grid; gap: 1.75rem; padding-block: 1.25rem; }
 .purchase-preview { position: relative; overflow: hidden; aspect-ratio: 1.35; container-type: inline-size; border-radius: var(--radius-sm); background: var(--secondary); }
 .purchase-preview .hero-cinematic { width: calc(100cqw / 1.35 * 1200 / 1504); max-width: none; border-radius: 0; }
+.purchase-room-extension { position: absolute; top: 0; width: 22%; height: 100%; object-fit: cover; }
+.purchase-room-extension-left { left: 0; object-position: left; }
+.purchase-room-extension-right { right: 0; object-position: right; }
 .purchase-preview-label { position: absolute; top: 1rem; left: 1rem; font-size: 0.65rem; color: var(--foreground); padding: 0.4rem 0.65rem; background: color-mix(in oklab, var(--cream) 85%, transparent); border-radius: var(--radius-sm); }
 .purchase-experience { position: absolute; z-index: 8; left: 1rem; bottom: 1rem; height: 36px; font-size: 0.75rem; box-shadow: var(--shadow-soft); }
 .purchase-models { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0.6rem; margin-top: 0.65rem; }

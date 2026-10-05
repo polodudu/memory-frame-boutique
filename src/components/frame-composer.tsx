@@ -40,6 +40,8 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
   return <div className="site-container purchase-layout">
     <section className="purchase-visual min-w-0" aria-label="Aperçu de votre cadre">
       <div className="purchase-preview">
+        <img src={selected.scene.image} alt="" aria-hidden="true" className="purchase-room-extension purchase-room-extension-left" />
+        <img src={selected.scene.image} alt="" aria-hidden="true" className="purchase-room-extension purchase-room-extension-right" />
         <HeroCinematic scene={selected.scene} photoUrl={photoUrl || defaultPhoto} playRequest={playRequest} />
         <span className="purchase-preview-label">{photoUrl ? "Votre photo en situation" : "Imaginez votre souvenir ici"}</span>
         <Button variant="cream" className="purchase-experience" onClick={() => setPlayRequest(value => value + 1)}><Play className="h-3.5 w-3.5" />Voir l’expérience</Button>
