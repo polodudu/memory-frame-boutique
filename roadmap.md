@@ -16,3 +16,4 @@
 - [x] Synchroniser modèle, photo, prix et panier temporaire sans paiement fictif
 - [x] Vérifier l’animation existante, l’import et les vues desktop/mobile
 - [x] Inverser la composition desktop et ajouter le résumé d’achat fixe sur mobile
+- [ ] Rétablir l’aperçu à gauche (58 %) et l’achat à droite (42 %), avec miniatures sous l’aperçu et contrôle à 1440×900 / 1280×800
