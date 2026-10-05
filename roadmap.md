@@ -15,3 +15,4 @@
 - [x] Refondre la boutique en aperçu paysage et panneau d’achat compact
 - [x] Synchroniser modèle, photo, prix et panier temporaire sans paiement fictif
 - [x] Vérifier l’animation existante, l’import et les vues desktop/mobile
+- [x] Inverser la composition desktop et ajouter le résumé d’achat fixe sur mobile
