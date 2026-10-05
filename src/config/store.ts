@@ -47,6 +47,7 @@ export const STORE_CONFIG = {
     inclusions: "Cadre, photo imprimée et accès à votre espace souvenir.",
     dimensions: null as string | null,
     availability: "Commandes prochainement disponibles.",
+    delivery: "Livraison en 3-5 jours ouvrés",
   },
   price: {
     amount: 89,
