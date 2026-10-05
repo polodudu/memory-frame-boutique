@@ -70,7 +70,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
         line_items: items.map(l => ({
           price_data: {
             currency: l.currency.toLowerCase(),
-            product_data: { name: `Memory Frame — ${l.modelName}` },
+            product_data: { name: `Memory Frame — ${l.modelName}`, tax_code: "txcd_99999999" },
             unit_amount: l.amountCents,
           },
           quantity: 1,
