@@ -232,6 +232,7 @@
 .purchase-preview-label { position: absolute; top: 1rem; left: 1rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; color: var(--foreground); padding: 0.4rem 0.65rem; background: color-mix(in oklab, var(--cream) 85%, transparent); border-radius: var(--radius-sm); }
 .purchase-preview-label svg { width: 13px; height: 13px; }
 .purchase-experience { position: absolute; z-index: 8; left: 1rem; bottom: 1rem; height: 36px; font-size: 0.75rem; box-shadow: var(--shadow-soft); }
+.purchase-preview .hero-phone-hint { display: none; }
 .purchase-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0.8rem; margin-top: 0.85rem; padding-block: 0.8rem; border-block: 1px solid var(--border); }
 .purchase-control-label { font-size: 0.72rem; font-weight: 500; margin-bottom: 0.55rem; }
 .purchase-models { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0.25rem; }
