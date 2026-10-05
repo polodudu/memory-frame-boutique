@@ -5,12 +5,15 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { FRAME_MODELS, STORE_CONFIG, formatFramePrice, getFramePrice, type FrameFinish } from "@/config/store";
 import { cn } from "@/lib/utils";
+import { getPreviewScene } from "@/config/frame-preview";
+import { getPhotoOrientation, type PhotoOrientation } from "@/lib/photo-orientation";
 
 type CartItem = { finish: FrameFinish; photoUrl: string | undefined };
 
 export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
   const [selectedId, setSelectedId] = useState<FrameFinish>("oak");
   const [photoUrl, setPhotoUrl] = useState<string>();
+  const [orientation, setOrientation] = useState<PhotoOrientation>("landscape");
   const [fileName, setFileName] = useState<string>();
   const [error, setError] = useState<string>();
   const [playRequest, setPlayRequest] = useState(0);
@@ -32,12 +35,13 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
     const image = new Image();
     image.onload = () => {
       if (request !== uploadRequest.current) { URL.revokeObjectURL(url); return; }
+      setOrientation(getPhotoOrientation(image.naturalWidth, image.naturalHeight));
       setPhotoUrl(url); setFileName(file.name); setError(undefined); setCart(undefined);
     };
     image.onerror = () => { URL.revokeObjectURL(url); if (request === uploadRequest.current) setError("Cette image ne peut pas être lue. Essayez une autre photo."); };
     image.src = url;
   };
-  const removePhoto = () => { uploadRequest.current += 1; setPhotoUrl(undefined); setFileName(undefined); setError(undefined); setCart(undefined); };
+  const removePhoto = () => { uploadRequest.current += 1; setPhotoUrl(undefined); setOrientation("landscape"); setFileName(undefined); setError(undefined); setCart(undefined); };
   if (!selected) return null;
   const price = getFramePrice(selected);
   const selectModel = (id: FrameFinish) => { setSelectedId(id); setCart(undefined); };
@@ -46,7 +50,7 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
   return <div className="site-container purchase-layout">
     <section className="purchase-visual min-w-0" aria-label="Aperçu de votre cadre">
       <div className="purchase-preview">
-        <HeroCinematic scene={selected.scene} photoUrl={photoUrl || defaultPhoto} playRequest={playRequest} />
+        <HeroCinematic scene={getPreviewScene(selected.id, orientation)} photoUrl={photoUrl || defaultPhoto} playRequest={playRequest} />
         <span className="purchase-preview-label"><Truck aria-hidden="true" />{STORE_CONFIG.product.delivery}</span>
         <Button variant="outline" className="purchase-experience bg-background text-foreground" onClick={() => setPlayRequest(value => value + 1)}><Play className="h-3.5 w-3.5" />Voir l’expérience</Button>
       </div>

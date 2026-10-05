@@ -16,3 +16,4 @@
 - Group model and temporary photo controls beneath the dynamic preview and render the price only in a single responsive purchase bar to avoid duplicated pricing and controls.
 - Reuse the unchanged HeroCinematic animation sequence for the main purchase preview; external replay triggers may start it but must not duplicate or alter its choreography.
 - Keep product photography and optional video in one media configuration with explicit illustration labels until real product media is supplied.
+- Compose orientation-aware previews from one fixed room, photographed transparent frame rails, and a full-bleed photo; keep geometry in configuration and leave HeroCinematic choreography untouched so orientation never resets the animation.

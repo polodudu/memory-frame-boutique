@@ -13,6 +13,8 @@ export type FrameScene = {
   height: number;
   photoQuad: readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
   objectPosition: string;
+  frameOverlay?: { image: string; left: number; top: number; width: number; height: number };
+  orientation?: "landscape" | "portrait" | "square";
 };
 
 const SMALL_QUAD = [[34.4, 28.25], [69.65, 28.25], [69.65, 65.7], [34.4, 65.7]] as const;
