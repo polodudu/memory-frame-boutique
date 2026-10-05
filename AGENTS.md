@@ -13,5 +13,6 @@
 - Route all Memory Frame preview integration through a server function; browser code never receives private endpoint configuration.
 - Keep the storefront hero cinematic self-contained and independent from Memory Frame Connect so its presentation can evolve safely.
 - Keep finish, temporary photo and cart selection in the purchase configurator; derive all displayed prices from one model-aware pricing helper so preview and purchase always agree.
+- Group model and temporary photo controls beneath the dynamic preview and render the price only in a single responsive purchase bar to avoid duplicated pricing and controls.
 - Reuse the unchanged HeroCinematic animation sequence for the main purchase preview; external replay triggers may start it but must not duplicate or alter its choreography.
 - Keep product photography and optional video in one media configuration with explicit illustration labels until real product media is supplied.

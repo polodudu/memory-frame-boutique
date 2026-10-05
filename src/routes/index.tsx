@@ -5,8 +5,8 @@ import demoPhoto from "@/assets/memory-photo.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Memory Frame Boutique — Votre cadre personnalisé" },
-    { name: "description", content: "Créez un souvenir unique. Choisissez votre finition, importez votre photo et découvrez votre Memory Frame dans un intérieur chaleureux." },
-    { property: "og:title", content: "Memory Frame — Créez un souvenir unique" },
+    { name: "description", content: "Personnalisez votre Memory Frame : quatre finitions, votre photo et un aperçu dans un intérieur chaleureux. Livraison en 3-5 jours ouvrés." },
+    { property: "og:title", content: "Memory Frame Boutique — Votre cadre personnalisé" },
     { property: "og:description", content: "Votre photo, un cadre élégant et toute votre histoire. Personnalisez votre Memory Frame avec un aperçu réaliste." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
