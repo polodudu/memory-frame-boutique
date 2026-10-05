@@ -93,6 +93,39 @@
 @utility section-space { padding-block: clamp(5rem, 10vw, 9rem); }
 @utility section-title { font-family: var(--font-serif); font-size: clamp(2.65rem, 5.5vw, 5.2rem); line-height: 0.98; font-weight: 400; }
 @utility text-hero { font-size: clamp(4rem, 8vw, 7.7rem); }
+.storefront .text-hero { font-size: 4rem; line-height: 0.98; }
+.storefront .section-title { font-size: 2.3rem; line-height: 1.08; }
+.store-section { padding-block: 2.75rem; scroll-margin-top: 1rem; }
+.storefront-hero { display: grid; gap: 1.75rem; padding-block: 1.5rem 2rem; }
+.storefront-hero .hero-cinematic { width: min(100%, 340px); }
+.composer-layout { display: grid; gap: 1.5rem; }
+.composer-controls { min-width: 0; }
+.composer-preview { width: min(100%, 410px); margin-inline: auto; }
+.composer-continue { min-width: 0; }
+.storefront .model-choice { min-height: 3.5rem; padding: 0.65rem; }
+.souvenir-layout, .product-layout, .order-layout, .faq-layout { display: grid; gap: 1.75rem; }
+.order-summary { min-width: 0; }
+@media (min-width: 640px) {
+  .storefront .text-hero { font-size: 4.75rem; }
+  .storefront .section-title { font-size: 2.75rem; }
+  .store-section { padding-block: 3.5rem; }
+  .composer-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: 2rem; }
+  .composer-preview { grid-column: 2; grid-row: 1 / 3; }
+  .composer-continue { align-self: start; }
+  .product-layout { grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+}
+@media (min-width: 900px) {
+  .storefront-hero { grid-template-columns: 1fr 1fr; align-items: center; padding-block: 2rem 2.5rem; gap: 3rem; }
+  .storefront-hero .hero-cinematic { width: min(100%, 410px); }
+  .storefront .text-hero { font-size: 5.75rem; }
+  .storefront .section-title { font-size: 3.25rem; }
+  .composer-layout { max-width: 1040px; margin-inline: auto; column-gap: 4rem; }
+  .souvenir-layout { grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 4rem; }
+  .product-layout { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 4rem; }
+  .product-layout figure { max-width: 490px; }
+  .order-layout { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; }
+  .faq-layout { grid-template-columns: 0.7fr 1.3fr; gap: 4rem; }
+}
 @utility eyebrow { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-accent); }
 @utility eyebrow-light { color: var(--color-accent-light); }
 @utility brand-mark { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; letter-spacing: 0; }

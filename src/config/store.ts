@@ -2,6 +2,7 @@ import sceneBlack from "@/assets/scene-black.jpg";
 import sceneOak from "@/assets/scene-oak.jpg";
 import sceneWalnut from "@/assets/scene-walnut.jpg";
 import sceneWhite from "@/assets/scene-white.jpg";
+import productImage from "@/assets/memory-digital-experience.jpg";
 
 export type FrameFinish = "oak" | "black" | "white" | "walnut";
 
@@ -41,6 +42,11 @@ export type FrameModel = {
 
 export const STORE_CONFIG = {
   brand: "Memory Frame",
+  product: {
+    inclusions: "Cadre, photo imprimée et accès à votre espace souvenir.",
+    dimensions: null as string | null,
+    availability: "Commandes prochainement disponibles.",
+  },
   price: {
     amount: 89,
     currency: "EUR",
@@ -105,13 +111,27 @@ export const FRAME_MODELS: FrameModel[] = [
   },
 ];
 
+/** Replace illustrative media with actual product photography and a 10–20 second film. */
+export const PRODUCT_MEDIA: {
+  image: { src: string; alt: string; caption: string };
+  video: { src: string; type: string } | null;
+  details: string[];
+} = {
+  image: {
+    src: productImage,
+    alt: "Visuel illustratif d’un cadre Memory Frame et d’un smartphone dans un intérieur chaleureux",
+    caption: "Visuel d’illustration — photographie du produit à venir.",
+  },
+  video: null,
+  details: ["Quatre finitions : chêne, noir mat, blanc et noyer.", "Votre photo imprimée, mise en valeur par un passe-partout.", "Un accès discret au souvenir, sans écran sur le cadre."],
+};
+
 export const FAQ_ITEMS = [
   { question: "Comment fonctionne le cadre NFC ?", answer: "Approchez simplement un smartphone compatible de la zone discrète du cadre. Une notification apparaît et ouvre l’expérience souvenir dans le navigateur." },
   { question: "Faut-il télécharger une application ?", answer: "Non. L’expérience s’ouvre directement dans le navigateur du smartphone, sans application ni création de compte pour vos proches." },
   { question: "Quels téléphones sont compatibles ?", answer: "La grande majorité des smartphones récents iPhone et Android sont compatibles NFC. Un QR code discret peut aussi assurer l’accès si nécessaire." },
   { question: "Puis-je personnaliser le souvenir après l’achat ?", answer: "Oui. Le contenu pourra évoluer après la réception du cadre, sans changer la photo imprimée ni le cadre physique." },
-  { question: "Combien de temps mon souvenir reste-t-il disponible ?", answer: "Votre expérience est conçue pour durer. Les modalités précises de disponibilité seront indiquées avant votre commande." },
-  { question: "Puis-je ajouter une vidéo et de la musique ?", answer: "Oui. Une expérience Memory Frame peut réunir photos, vidéo, musique et message personnel dans un même récit." },
+  { question: "Que peut contenir mon souvenir ?", answer: "Des photos, une vidéo, une musique et un message personnel, réunis dans un même récit." },
 ];
 
 export const ADMIN_MODULES = {
