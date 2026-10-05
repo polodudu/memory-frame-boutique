@@ -15,11 +15,14 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommandeRouteImport } from './routes/commande'
 import { Route as PanierRouteImport } from './routes/panier'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as CommandeIndexRouteImport } from './routes/commande/index'
+import { Route as CommandeRetourRouteImport } from './routes/commande/retour'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCommandesRouteImport } from './routes/_authenticated/admin/commandes'
 import { Route as AuthenticatedAdminContenuRouteImport } from './routes/_authenticated/admin/contenu'
 import { Route as AuthenticatedAdminMediasRouteImport } from './routes/_authenticated/admin/medias'
 import { Route as AuthenticatedAdminProduitsRouteImport } from './routes/_authenticated/admin/produits'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +53,16 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CommandeIndexRoute = CommandeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommandeRoute,
+} as any)
+const CommandeRetourRoute = CommandeRetourRouteImport.update({
+  id: '/retour',
+  path: '/retour',
+  getParentRoute: () => CommandeRoute,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -79,43 +92,57 @@ const AuthenticatedAdminProduitsRoute =
     path: '/produits',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
+  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/commande/retour': typeof CommandeRetourRoute
+  '/commande/': typeof CommandeIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
   '/panier': typeof PanierRoute
+  '/commande/retour': typeof CommandeRetourRoute
+  '/commande': typeof CommandeIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRoute
+  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/commande/retour': typeof CommandeRetourRoute
+  '/commande/': typeof CommandeIndexRoute
   '/_authenticated/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/_authenticated/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/_authenticated/admin/medias': typeof AuthenticatedAdminMediasRoute
   '/_authenticated/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,22 +152,27 @@ export interface FileRouteTypes {
     | '/commande'
     | '/panier'
     | '/admin'
+    | '/commande/retour'
+    | '/commande/'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
     | '/admin/produits'
     | '/admin/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
-    | '/commande'
     | '/panier'
+    | '/commande/retour'
+    | '/commande'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
     | '/admin/produits'
     | '/admin'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -149,19 +181,23 @@ export interface FileRouteTypes {
     | '/commande'
     | '/panier'
     | '/_authenticated/admin'
+    | '/commande/retour'
+    | '/commande/'
     | '/_authenticated/admin/commandes'
     | '/_authenticated/admin/contenu'
     | '/_authenticated/admin/medias'
     | '/_authenticated/admin/produits'
     | '/_authenticated/admin/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
-  CommandeRoute: typeof CommandeRoute
+  CommandeRoute: typeof CommandeRouteWithChildren
   PanierRoute: typeof PanierRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -208,6 +244,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/commande/': {
+      id: '/commande/'
+      path: '/'
+      fullPath: '/commande/'
+      preLoaderRoute: typeof CommandeIndexRouteImport
+      parentRoute: typeof CommandeRoute
+    }
+    '/commande/retour': {
+      id: '/commande/retour'
+      path: '/retour'
+      fullPath: '/commande/retour'
+      preLoaderRoute: typeof CommandeRetourRouteImport
+      parentRoute: typeof CommandeRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -242,6 +292,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/produits'
       preLoaderRoute: typeof AuthenticatedAdminProduitsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -279,12 +336,27 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CommandeRouteChildren {
+  CommandeRetourRoute: typeof CommandeRetourRoute
+  CommandeIndexRoute: typeof CommandeIndexRoute
+}
+
+const CommandeRouteChildren: CommandeRouteChildren = {
+  CommandeRetourRoute: CommandeRetourRoute,
+  CommandeIndexRoute: CommandeIndexRoute,
+}
+
+const CommandeRouteWithChildren = CommandeRoute._addFileChildren(
+  CommandeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
-  CommandeRoute: CommandeRoute,
+  CommandeRoute: CommandeRouteWithChildren,
   PanierRoute: PanierRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

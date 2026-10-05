@@ -117,11 +117,13 @@ export type Database = {
           currency: string
           customer_email: string | null
           customer_name: string | null
+          customer_phone: string | null
           frame_model_id: string | null
           id: string
           model_name: string
           order_number: string
           photo_path: string | null
+          shipping_address: string | null
           status: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id: string | null
           stripe_payment_intent_id: string | null
@@ -133,11 +135,13 @@ export type Database = {
           currency?: string
           customer_email?: string | null
           customer_name?: string | null
+          customer_phone?: string | null
           frame_model_id?: string | null
           id?: string
           model_name: string
           order_number?: string
           photo_path?: string | null
+          shipping_address?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id?: string | null
           stripe_payment_intent_id?: string | null
@@ -149,11 +153,13 @@ export type Database = {
           currency?: string
           customer_email?: string | null
           customer_name?: string | null
+          customer_phone?: string | null
           frame_model_id?: string | null
           id?: string
           model_name?: string
           order_number?: string
           photo_path?: string | null
+          shipping_address?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id?: string | null
           stripe_payment_intent_id?: string | null
