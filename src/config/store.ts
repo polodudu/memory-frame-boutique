@@ -18,6 +18,7 @@ export type FrameScene = {
 const SMALL_QUAD = [[34.4, 28.25], [69.65, 28.25], [69.65, 65.7], [34.4, 65.7]] as const;
 
 export type FrameModel = {
+  price?: number;
   scene: FrameScene;
   id: FrameFinish;
   name: string;
@@ -110,6 +111,15 @@ export const FRAME_MODELS: FrameModel[] = [
     layers: {},
   },
 ];
+
+/** All finishes currently share the configured price; optional overrides support future pricing. */
+export function getFramePrice(model: FrameModel) {
+  return model.price ?? STORE_CONFIG.price.amount;
+}
+
+export function formatFramePrice(amount: number) {
+  return new Intl.NumberFormat("fr-FR", { style: "currency", currency: STORE_CONFIG.price.currency, maximumFractionDigits: 0 }).format(amount);
+}
 
 /** Replace illustrative media with actual product photography and a 10–20 second film. */
 export const PRODUCT_MEDIA: {

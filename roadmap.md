@@ -12,3 +12,6 @@
 - [x] Retirer la démonstration du configurateur et conserver la sélection jusqu’à la commande
 - [x] Préparer les médias produit remplaçables et limiter la FAQ à cinq questions
 - [x] Vérifier le parcours et la cinématique sur ordinateur et mobile tactile
+- [ ] Refondre la boutique en aperçu paysage et panneau d’achat compact
+- [ ] Synchroniser modèle, photo, prix et panier temporaire sans paiement fictif
+- [ ] Vérifier l’animation existante, l’import et les vues desktop/mobile
