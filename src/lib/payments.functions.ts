@@ -111,12 +111,18 @@ export const getOrderStatus = createServerFn({ method: "POST" })
       if (session.payment_status === "unpaid" && session.status === "open") return { status: "open" };
       if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return { status: "processing" };
 
+      // Payment confirmed server-side via Stripe: fulfill now (idempotent).
+      // The webhook does the same on deployed URLs; this also covers local
+      // preview where the registered webhook cannot reach the dev server.
+      const { fulfillSession } = await import("@/lib/orders.server");
+      await fulfillSession(session);
+
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: orders } = await supabaseAdmin
         .from("orders")
         .select("order_number, amount_cents, currency")
         .eq("stripe_checkout_session_id", session.id);
-      if (!orders?.length) return { status: "processing" }; // webhook may lag a few seconds
+      if (!orders?.length) return { status: "processing" };
       return {
         status: "paid",
         orderNumbers: orders.map(o => o.order_number),
