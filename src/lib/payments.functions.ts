@@ -1,0 +1,130 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { customerSchema } from "@/lib/checkout";
+import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+
+const envSchema = z.enum(["sandbox", "live"]);
+const linesSchema = z.array(z.object({
+  lineId: z.string().min(1).max(64),
+  modelId: z.string().min(1).max(64),
+  photoPath: z.string().max(200).nullable(),
+})).min(1).max(20);
+
+type CheckoutResult = { clientSecret: string } | { error: string };
+
+/**
+ * Uploads one cart-line photo (FormData: file + checkoutId + lineId) to the
+ * private order-photos bucket so paid orders keep their photo server-side.
+ */
+export const uploadOrderPhoto = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => {
+    if (!(data instanceof FormData)) throw new Error("FormData attendu");
+    return data;
+  })
+  .handler(async ({ data }) => {
+    const file = data.get("file");
+    const checkoutId = String(data.get("checkoutId") ?? "");
+    const lineId = String(data.get("lineId") ?? "");
+    if (!(file instanceof Blob) || file.size === 0 || file.size > 15 * 1024 * 1024) throw new Error("Photo invalide");
+    if (!/^[a-zA-Z0-9_-]{8,64}$/.test(checkoutId) || !/^[a-zA-Z0-9_-]{8,64}$/.test(lineId)) throw new Error("Identifiant invalide");
+    const ext = file.type === "image/png" ? "png" : "jpg";
+    const path = `${checkoutId}/${lineId}.${ext}`;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.storage.from("order-photos").upload(path, file, { contentType: file.type, upsert: true });
+    if (error) throw new Error("L’envoi de la photo a échoué");
+    return { path };
+  });
+
+/**
+ * Validates customer + re-quotes every line from the product source (browser
+ * prices are never trusted), then creates an embedded Stripe checkout session.
+ * No order row is created here — orders are written by the webhook only after
+ * the payment is confirmed.
+ */
+export const createOrderCheckout = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({
+    customer: customerSchema,
+    lines: linesSchema,
+    checkoutId: z.string().regex(/^[a-zA-Z0-9_-]{8,64}$/),
+    returnUrl: z.string().url().max(500),
+    environment: envSchema,
+  }).parse(data))
+  .handler(async ({ data }): Promise<CheckoutResult> => {
+    try {
+      const { getCheckoutPrice } = await import("@/lib/storefront.server");
+      const priced = await Promise.all(data.lines.map(async line => {
+        try { return { ...line, ...(await getCheckoutPrice(line.modelId)) }; }
+        catch { return null; }
+      }));
+      if (priced.some(l => !l)) return { error: "Un modèle de votre panier n’est plus disponible. Retournez au panier pour le modifier." };
+      const items = priced as NonNullable<(typeof priced)[number]>[];
+
+      const stripe = createStripeClient(data.environment);
+      const c = data.customer;
+      const shippingAddress = [c.address1, c.address2, `${c.postalCode} ${c.city}`, c.country].filter(Boolean).join(", ");
+      // Stripe metadata values are capped at 500 chars — keep payloads compact.
+      const linesMeta = JSON.stringify(items.map(l => ({ m: l.modelId, n: l.modelName, a: l.amountCents, p: l.photoPath })));
+      if (linesMeta.length > 490) return { error: "Votre panier contient trop de cadres pour une seule commande." };
+
+      const session = await stripe.checkout.sessions.create({
+        line_items: items.map(l => ({
+          price_data: {
+            currency: l.currency.toLowerCase(),
+            product_data: { name: `Memory Frame — ${l.modelName}` },
+            unit_amount: l.amountCents,
+          },
+          quantity: 1,
+        })),
+        mode: "payment",
+        ui_mode: "embedded_page",
+        return_url: data.returnUrl,
+        customer_email: c.email,
+        automatic_tax: { enabled: true },
+        payment_intent_data: { description: "Memory Frame personnalisé" },
+        metadata: {
+          checkout_id: data.checkoutId,
+          customer_name: `${c.firstName} ${c.lastName}`.slice(0, 200),
+          customer_email: c.email.slice(0, 200),
+          customer_phone: c.phone.slice(0, 40),
+          shipping_address: shippingAddress.slice(0, 490),
+          lines_json: linesMeta,
+        },
+      });
+      return { clientSecret: session.client_secret ?? "" };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
+
+export type OrderStatusResult =
+  | { status: "paid"; orderNumbers: string[]; totalCents: number; currency: string; email: string }
+  | { status: "open" | "processing" }
+  | { error: string };
+
+/** Return-page status: reads the Stripe session, then the orders the webhook wrote. */
+export const getOrderStatus = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ sessionId: z.string().regex(/^cs_[a-zA-Z0-9_]+$/), environment: envSchema }).parse(data))
+  .handler(async ({ data }): Promise<OrderStatusResult> => {
+    try {
+      const stripe = createStripeClient(data.environment);
+      const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+      if (session.payment_status === "unpaid" && session.status === "open") return { status: "open" };
+      if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return { status: "processing" };
+
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: orders } = await supabaseAdmin
+        .from("orders")
+        .select("order_number, amount_cents, currency")
+        .eq("stripe_checkout_session_id", session.id);
+      if (!orders?.length) return { status: "processing" }; // webhook may lag a few seconds
+      return {
+        status: "paid",
+        orderNumbers: orders.map(o => o.order_number),
+        totalCents: orders.reduce((s, o) => s + o.amount_cents, 0),
+        currency: orders[0]?.currency ?? "EUR",
+        email: session.customer_email ?? session.metadata?.customer_email ?? "",
+      };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
