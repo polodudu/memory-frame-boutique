@@ -42,7 +42,7 @@ export function FrameComposer({ defaultPhoto }: { defaultPhoto: string }) {
       <div className="purchase-preview">
         <HeroCinematic scene={selected.scene} photoUrl={photoUrl || defaultPhoto} playRequest={playRequest} />
         <span className="purchase-preview-label">{photoUrl ? "Votre photo en situation" : "Imaginez votre souvenir ici"}</span>
-        <Button variant="cream" className="purchase-experience" onClick={() => setPlayRequest(value => value + 1)}><Play className="h-3.5 w-3.5" />Voir l’expérience</Button>
+        <Button variant="outline" className="purchase-experience bg-background text-foreground" onClick={() => setPlayRequest(value => value + 1)}><Play className="h-3.5 w-3.5" />Voir l’expérience</Button>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3 text-xs text-muted-foreground"><span>Choisissez votre finition</span><span>4 modèles · personnalisation incluse</span></div>
       <div className="purchase-models" role="group" aria-label="Modèles disponibles">

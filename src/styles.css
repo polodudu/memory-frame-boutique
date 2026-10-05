@@ -264,4 +264,12 @@
   .purchase-title { font-size: 2.8rem; }
   .purchase-finish { margin-top: 1rem; }
   .purchase-upload { padding-block: 0.8rem; }
+  .purchase-preview { aspect-ratio: 1.65; }
+  .purchase-preview .hero-cinematic { width: calc(100cqw / 1.65 * 1200 / 1504); }
+  .purchase-panel > .purchase-title { font-size: 2.5rem; }
+  .purchase-panel > p.mt-3 { margin-top: 0.5rem; line-height: 1.4; }
+  .purchase-finish { margin-top: 0.75rem; }
+  .purchase-upload { margin-top: 0.75rem; padding-block: 0.65rem; }
+  .purchase-total { margin-top: 0.65rem; }
+  .purchase-reassurance { padding-block: 0.65rem; }
 }
