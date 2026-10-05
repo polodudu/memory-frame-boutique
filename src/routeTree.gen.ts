@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommandeRouteImport } from './routes/commande'
 import { Route as PanierRouteImport } from './routes/panier'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as CommandeIndexRouteImport } from './routes/commande/index'
 import { Route as CommandeRetourRouteImport } from './routes/commande/retour'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminCommandesRouteImport } from './routes/_authenticated/admin/commandes'
@@ -51,6 +52,11 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CommandeIndexRoute = CommandeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommandeRoute,
 } as any)
 const CommandeRetourRoute = CommandeRetourRouteImport.update({
   id: '/retour',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/panier': typeof PanierRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/commande/retour': typeof CommandeRetourRoute
+  '/commande/': typeof CommandeIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -110,9 +117,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/commande': typeof CommandeRouteWithChildren
   '/panier': typeof PanierRoute
   '/commande/retour': typeof CommandeRetourRoute
+  '/commande': typeof CommandeIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -129,6 +136,7 @@ export interface FileRoutesById {
   '/panier': typeof PanierRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/commande/retour': typeof CommandeRetourRoute
+  '/commande/': typeof CommandeIndexRoute
   '/_authenticated/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/_authenticated/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/_authenticated/admin/medias': typeof AuthenticatedAdminMediasRoute
@@ -145,6 +153,7 @@ export interface FileRouteTypes {
     | '/panier'
     | '/admin'
     | '/commande/retour'
+    | '/commande/'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
@@ -155,9 +164,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
-    | '/commande'
     | '/panier'
     | '/commande/retour'
+    | '/commande'
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/panier'
     | '/_authenticated/admin'
     | '/commande/retour'
+    | '/commande/'
     | '/_authenticated/admin/commandes'
     | '/_authenticated/admin/contenu'
     | '/_authenticated/admin/medias'
@@ -233,6 +243,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/commande/': {
+      id: '/commande/'
+      path: '/'
+      fullPath: '/commande/'
+      preLoaderRoute: typeof CommandeIndexRouteImport
+      parentRoute: typeof CommandeRoute
     }
     '/commande/retour': {
       id: '/commande/retour'
@@ -321,10 +338,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface CommandeRouteChildren {
   CommandeRetourRoute: typeof CommandeRetourRoute
+  CommandeIndexRoute: typeof CommandeIndexRoute
 }
 
 const CommandeRouteChildren: CommandeRouteChildren = {
   CommandeRetourRoute: CommandeRetourRoute,
+  CommandeIndexRoute: CommandeIndexRoute,
 }
 
 const CommandeRouteWithChildren = CommandeRoute._addFileChildren(
