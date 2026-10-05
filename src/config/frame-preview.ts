@@ -20,9 +20,16 @@ const rails = {
 /** Fixed room and standing position; only the photographed frame and photo change. */
 export function getPreviewScene(finish: FrameFinish, orientation: PhotoOrientation): FrameScene {
   const portrait = orientation === "portrait";
-  const placement = portrait
+  const originalPlacement = portrait
     ? { left: 27, top: 21.5, width: 50, height: 49.87 }
     : { left: 17, top: 37.97, width: 68, height: 43.4 };
+  const scale = 0.88;
+  const placement = {
+    left: originalPlacement.left + originalPlacement.width * (1 - scale) / 2,
+    top: originalPlacement.top + originalPlacement.height * (1 - scale) / 2,
+    width: originalPlacement.width * scale,
+    height: originalPlacement.height * scale,
+  };
   const opening = portrait
     ? { left: 5.6, top: 4.3, right: 94.8, bottom: 95.8 }
     : { left: 4.2, top: 5.2, right: 95.7, bottom: 94.4 };
