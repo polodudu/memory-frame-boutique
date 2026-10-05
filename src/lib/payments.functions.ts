@@ -122,7 +122,7 @@ export const getOrderStatus = createServerFn({ method: "POST" })
         orderNumbers: orders.map(o => o.order_number),
         totalCents: orders.reduce((s, o) => s + o.amount_cents, 0),
         currency: orders[0]?.currency ?? "EUR",
-        email: session.customer_email ?? session.metadata?.customer_email ?? "",
+        email: session.customer_email ?? session.metadata?.["customer_email"] ?? "",
       };
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
