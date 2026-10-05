@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from "react";
 
 import demoCouple from "@/assets/memory-photo.jpg";
 import { FrameScene } from "@/components/frame-scene";
-import { FRAME_MODELS } from "@/config/store";
+import { FRAME_MODELS, type FrameScene as FrameSceneConfig } from "@/config/store";
 import { cn } from "@/lib/utils";
 
 /** Self-contained storefront cinematic: idle → approach → detect → play → return. */
 const CINEMATIC_DURATION_MS = 9000;
-const heroScene = FRAME_MODELS[0]!.scene;
+const heroScene = FRAME_MODELS[0]?.scene;
 
-export function HeroCinematic() {
+export function HeroCinematic({ scene = heroScene, photoUrl = demoCouple, playRequest = 0 }: { scene?: FrameSceneConfig; photoUrl?: string; playRequest?: number }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const resetTimer = useRef<number | undefined>(undefined);
 
@@ -24,12 +24,18 @@ export function HeroCinematic() {
     resetTimer.current = window.setTimeout(() => setIsPlaying(false), CINEMATIC_DURATION_MS);
   };
 
+  useEffect(() => {
+    if (playRequest > 0) play();
+  }, [playRequest]);
+
+  if (!scene) return null;
+
   return (
     <div className={cn("hero-cinematic animate-reveal-delayed", isPlaying && "hero-cinematic-playing")}>
       <FrameScene
-        scene={heroScene}
-        photoUrl={demoCouple}
-        photoAlt="Couple enlacé, photo encadrée"
+        scene={scene}
+        photoUrl={photoUrl}
+        photoAlt="Photo intégrée dans votre Memory Frame"
         sceneAlt="Cadre Memory Frame en chêne posé sur une console dans un salon lumineux"
         priority
         className="hero-cinematic-scene"
