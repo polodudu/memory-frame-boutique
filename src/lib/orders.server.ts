@@ -1,3 +1,5 @@
+import { provisionOrderMemory } from "@/lib/connect-provisioning.server";
+
 type OrderLine = { m: string; n: string; a: number; p: string | null };
 
 /**
@@ -47,6 +49,16 @@ export async function fulfillSession(session: {
     stripe_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
   }));
 
-  const { error } = await supabaseAdmin.from("orders").insert(rows);
-  if (error) console.error("Failed to insert orders for session", session.id, error.message);
+  const { data: inserted, error } = await supabaseAdmin.from("orders").insert(rows).select("id");
+  if (error) {
+    console.error("Failed to insert orders for session", session.id, error.message);
+    return;
+  }
+
+  // Payment is confirmed and orders exist: provision one memory per frame.
+  // Failures are isolated per line and retried later — the order is never lost.
+  for (const row of inserted ?? []) {
+    try { await provisionOrderMemory(row.id); }
+    catch (e) { console.error("Provisioning trigger failed for order row", row.id, e instanceof Error ? e.message : "error"); }
+  }
 }
