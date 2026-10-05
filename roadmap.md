@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Reculer encore le cadre de 8 % dans l’aperçu et vérifier ordinateur/mobile, animation inchangée
+
+
 - [x] Adapter le cadre sans passe-partout en paysage par défaut et détecter l’orientation à l’import
 - [x] Vérifier photo bord à bord, modèles et cinématique inchangée sur desktop/mobile
 
