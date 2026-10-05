@@ -235,9 +235,11 @@
 .purchase-controls { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0.8rem; margin-top: 0.85rem; padding-block: 0.8rem; border-block: 1px solid var(--border); }
 .purchase-control-label { font-size: 0.72rem; font-weight: 500; margin-bottom: 0.55rem; }
 .purchase-models { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0.25rem; }
-.purchase-model { padding: 0.25rem; min-width: 0; height: 36px; font-size: 0.65rem; line-height: 1.2; white-space: normal; border-color: transparent; background: transparent; box-shadow: none; }
+.purchase-model { gap: 0.3rem; padding: 0.25rem 0.45rem; min-width: 0; height: 36px; font-size: 0.65rem; line-height: 1.2; white-space: normal; border: 1px solid var(--border); background: color-mix(in oklab, var(--secondary) 55%, var(--cream)); border-radius: var(--radius-sm); box-shadow: none; }
+.purchase-model svg { width: 11px; height: 11px; }
+.purchase-model:hover { background: var(--secondary); border-color: var(--accent); }
 .purchase-model-selected { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }
-.purchase-model-selected:hover { color: var(--primary-foreground); background: var(--primary); }
+.purchase-model-selected:hover { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }
 .purchase-photo-control { padding-left: 0.8rem; border-left: 1px solid var(--border); }
 .purchase-upload-row { display: flex; align-items: center; gap: 0.35rem; min-height: 36px; }
 .purchase-upload-row > button { font-size: 0.68rem; height: 36px; padding-inline: 0.55rem; }
