@@ -88,14 +88,26 @@ function ReturnPage() {
         <p className="purchase-control-label flex items-center gap-2"><CheckCircle2 className="h-4 w-4" />Paiement confirmé</p>
         <h1 className="cart-title">Merci pour votre commande.</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          {result.orderNumbers.length > 1 ? "Vos commandes" : "Votre commande"}{" "}
-          <strong className="text-foreground">{result.orderNumbers.join(", ")}</strong>{" "}
-          {result.orderNumbers.length > 1 ? "sont enregistrées" : "est enregistrée"} pour un total de{" "}
+          {result.frames.length > 1 ? "Vos commandes" : "Votre commande"}{" "}
+          <strong className="text-foreground">{result.frames.map(f => f.orderNumber).join(", ")}</strong>{" "}
+          {result.frames.length > 1 ? "sont enregistrées" : "est enregistrée"} pour un total de{" "}
           <strong className="text-foreground">{formatPriceCents(result.totalCents, result.currency)}</strong>.
           {result.email ? ` Un e-mail de confirmation sera envoyé à ${result.email}.` : ""}
         </p>
-        <p className="mt-3 text-sm text-muted-foreground">L’étape de personnalisation de votre souvenir arrivera très prochainement.</p>
-        <Button variant="premium" asChild className="mt-6"><Link to="/">Retour à la boutique</Link></Button>
+        <div className="mt-6 space-y-4">
+          {result.frames.map(f => (
+            <div key={f.orderNumber} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-foreground">{f.modelName}</p>
+                <p className="text-xs text-muted-foreground">{f.orderNumber} · {formatPriceCents(f.amountCents, result.currency)}</p>
+              </div>
+              {f.personalizationUrl
+                ? <Button variant="premium" size="sm" asChild><a href={f.personalizationUrl} target="_blank" rel="noopener noreferrer">Personnaliser mon souvenir</a></Button>
+                : <span className="text-xs text-muted-foreground">Lien de personnalisation en préparation…</span>}
+            </div>
+          ))}
+        </div>
+        <Button variant="outline" asChild className="mt-6"><Link to="/">Retour à la boutique</Link></Button>
       </>}
     </div>
   </main>;
