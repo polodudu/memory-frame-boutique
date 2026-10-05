@@ -9,7 +9,7 @@ import { formatPriceCents } from "@/lib/storefront";
 
 export const Route = createFileRoute("/commande/retour")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
-    session_id: typeof search.session_id === "string" ? search.session_id : undefined,
+    session_id: typeof search["session_id"] === "string" ? search["session_id"] : undefined,
   }),
   head: () => ({ meta: [
     { title: "Confirmation de commande — Memory Frame" },
@@ -40,12 +40,12 @@ function ReturnPage() {
         const res = await fetchStatus({ data: { sessionId, environment: getStripeEnvironment() } });
         if (!alive) return;
         setResult(res);
-        if (res.status === "paid") {
+        if ("status" in res && res.status === "paid") {
           // Payment confirmed: the cart becomes orders, clear it once.
           try { localStorage.removeItem(CART_KEY); } catch { /* ignore */ }
           return;
         }
-        if (res.status === "processing" && attempts < 10) {
+        if ("status" in res && res.status === "processing" && attempts < 10) {
           timer = setTimeout(() => setAttempts(a => a + 1), 2000);
         }
       } catch {
