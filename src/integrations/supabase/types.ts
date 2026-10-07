@@ -110,6 +110,33 @@ export type Database = {
         }
         Relationships: []
       }
+      order_confirmation_emails: {
+        Row: {
+          created_at: string
+          last_error: string | null
+          sent_at: string | null
+          status: string
+          stripe_checkout_session_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          last_error?: string | null
+          sent_at?: string | null
+          status?: string
+          stripe_checkout_session_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          last_error?: string | null
+          sent_at?: string | null
+          status?: string
+          stripe_checkout_session_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           amount_cents: number
