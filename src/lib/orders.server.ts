@@ -61,4 +61,7 @@ export async function fulfillSession(session: {
     try { await provisionOrderMemory(row.id); }
     catch (e) { console.error("Provisioning trigger failed for order row", row.id, e instanceof Error ? e.message : "error"); }
   }
+
+  const { sendOrderConfirmation } = await import("@/lib/order-email.server");
+  await sendOrderConfirmation(session.id);
 }
