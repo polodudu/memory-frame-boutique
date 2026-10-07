@@ -46,7 +46,7 @@ const OrderConfirmationEmail = ({ orderNumber, customerName, total, shippingAddr
 
 export const template = {
   component: OrderConfirmationEmail,
-  subject: (d: Record<string, any>) => `Votre commande HEMORIA est confirmée — ${d.orderNumber ?? ''}`.trim(),
+  subject: (d: Record<string, any>) => `Votre commande HEMORIA est confirmée — ${d['orderNumber'] ?? ''}`.trim(),
   displayName: 'Confirmation de commande',
   previewData: {
     orderNumber: 'MF-1001', customerName: 'Camille', total: '178,00 €',
