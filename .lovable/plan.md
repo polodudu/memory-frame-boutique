@@ -1,30 +1,29 @@
-# Email de confirmation HEMORIA
-
-## Statut actuel du domaine
-`notify.hemoria.fr` est **en attente de vérification** (DNS IONOS pas encore détectés : TXT `_lovable-email`, NS `notify` → ns3/ns4.lovable.cloud). Le code peut être préparé dès maintenant ; **aucun email ne partira tant que le domaine n'est pas vérifié**. Les tests d'envoi réels (1 à 5) ne pourront être faits qu'après la vérification. D'ici là, chaque tentative est enregistrée comme « Échec — domaine non vérifié » et pourra être renvoyée depuis l'admin.
+# Email de confirmation de commande HEMORIA
 
 ## Ce qui sera fait
-1. **Système d'email** : service d'emails intégré à Lovable, expéditeur `HEMORIA <noreply@notify.hemoria.fr>`. Aucune clé à fournir.
-2. **Modèle d'email** (sobre, chaleureux, lisible sur mobile et ordinateur) :
-   - Objet : « Votre commande HEMORIA est confirmée — {numéro} »
-   - Nom HEMORIA, confirmation de la commande et du paiement, numéro(s), total, adresse de livraison, délai de 3 à 5 jours ouvrés.
-   - Une carte par cadre : modèle, prix, bouton « Personnaliser mon souvenir » avec le lien privé exact de cette ligne.
-   - Une phrase invitant à personnaliser son souvenir dès maintenant.
-3. **Déclenchement** : uniquement côté serveur, après un paiement Stripe confirmé et la création des commandes, une fois les souvenirs créés dans Memory Frame Connect (pour que les liens soient présents). Si un lien manque encore, l'envoi attend que le souvenir soit créé (nouvelle tentative automatique ou via l'admin).
-4. **Une commande = un seul email** : la commande (session de paiement) est verrouillée en base avant l'envoi. Un refresh de la page, un événement Stripe rejoué ou une nouvelle tentative technique ne renvoient rien. Lovable reçoit aussi une clé anti-doublon unique par commande.
-5. **Admin → Commandes** : nouvelle colonne « Email » : Non envoyé / Envoyé / Échec, avec date du dernier envoi et message d'erreur. Bouton « Renvoyer l'email » visible seulement en cas d'échec ou de non-envoi, réservé aux admins.
+1. **Email** envoyé depuis `HEMORIA <noreply@notify.hemoria.fr>` à l'adresse de la commande, via le service d'emails intégré à Lovable (aucune clé à fournir).
+2. **Objet** : « Votre commande HEMORIA est confirmée — {numéro} »
+3. **Contenu** (sobre, chaleureux, lisible sur mobile et ordinateur) :
+   - confirmation de la commande ;
+   - numéro de commande et montant total ;
+   - chaque Memory Frame avec son modèle, son prix et un bouton « Personnaliser mon souvenir » vers son propre lien privé ;
+   - adresse de livraison ;
+   - « Livraison en 3 à 5 jours ouvrés » ;
+   - une phrase indiquant que chaque Memory Frame possède son propre espace de personnalisation.
+4. **Déclenchement** : uniquement côté serveur, après la confirmation du paiement Stripe et la création des commandes, quand les liens de personnalisation sont disponibles. Si un lien manque encore, l'envoi a lieu dès que le souvenir est créé (à la vérification suivante ou lors d'une relance de création du souvenir).
+5. **Un seul email par commande** : la commande est verrouillée en base avant l'envoi. Un refresh, un webhook Stripe répété ou une nouvelle tentative ne renvoient rien.
 
-Rien d'autre ne change : design, configurateur, panier, checkout, Stripe et Connect restent tels quels (seul un appel d'envoi est ajouté après la création des commandes). Rien n'est publié.
+Rien d'autre ne change : design, configurateur, panier, checkout, Stripe, Connect et admin restent tels quels. Rien n'est publié.
 
-## Tests prévus
-- Tests automatiques : verrou anti-doublon (2 appels → 1 seul envoi), un cadre → un lien, deux cadres → deux liens associés aux bonnes lignes.
-- Paiement test 1 cadre et 2 cadres, rejeu, refresh de la page de confirmation : vérification via les journaux d'envoi (une seule entrée par commande).
-- Aperçu de l'email mobile/ordinateur, build et console propres.
-- Les envois réels seront confirmés dès que le domaine sera vérifié.
+Le domaine notify.hemoria.fr est encore en attente de vérification : tant qu'il n'est pas vérifié, l'envoi est refusé et la commande reste marquée « à envoyer », donc l'email partira lors de la vérification suivante une fois le domaine actif.
+
+## Tests
+- Paiement test 1 cadre puis 2 cadres : un seul envoi par commande, bons liens par cadre.
+- Refresh de la page de confirmation et rejeu du traitement : aucun second envoi.
+- Aperçu de l'email, build et console propres.
 
 ## Détails techniques
-- `email_domain--scaffold_transactional_email_templates`, puis `src/lib/email-templates/order-confirmation.tsx` enregistré dans le registre.
-- Migration : table `order_confirmation_emails` (`stripe_checkout_session_id` PK, `status` non_envoye|envoi|envoye|echec, `sent_at`, `last_error`, `attempts`, `updated_at`) ; RLS : lecture admin via `has_role`, écritures uniquement serveur.
-- `src/lib/order-email.server.ts` : `sendOrderConfirmation(sessionId)` — verrou par `insert ... on conflict do nothing` / mise à jour conditionnelle `status in (non_envoye, echec)` → `envoi`, vérifie que toutes les lignes ont un lien, appelle `sendTemplateEmail('order-confirmation', email, { idempotencyKey: 'order-confirmation-' + sessionId })`, enregistre envoyé/échec (suppression destinataire = échec explicite).
-- Appelé à la fin de `fulfillSession` et après les retries de provisionnement (`getOrderStatus`, `retryProvisioning`) ; action admin `resendOrderConfirmation` protégée par rôle admin.
-- Admin `commandes.tsx` : colonne Email + bouton, lecture de la nouvelle table.
+- Mise en place des modèles d'email, puis `src/lib/email-templates/order-confirmation.tsx` ajouté au registre.
+- Migration : table `order_confirmation_emails` (`stripe_checkout_session_id` PK, `status` pending|sending|sent|failed, `sent_at`, `last_error`, `updated_at`), RLS activé, aucune policy publique (serveur uniquement).
+- `src/lib/order-email.server.ts` : `sendOrderConfirmation(sessionId)` — insertion `on conflict do nothing` puis passage conditionnel `pending|failed → sending` (verrou atomique) ; vérifie que toutes les lignes ont un lien ; `sendTemplateEmail('order-confirmation', email, { idempotencyKey: 'order-confirmation-' + sessionId })` ; enregistre sent/failed.
+- Appelé à la fin de `fulfillSession`, dans `getOrderStatus` après le retry de provisionnement, et après `retryProvisioning`.
