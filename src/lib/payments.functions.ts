@@ -137,6 +137,10 @@ export const getOrderStatus = createServerFn({ method: "POST" })
         orders = refreshed.data ?? orders;
       }
 
+      // Sends only once per order (no-op when already sent or links missing).
+      const { sendOrderConfirmation } = await import("@/lib/order-email.server");
+      await sendOrderConfirmation(session.id);
+
       return {
         status: "paid",
         totalCents: orders.reduce((s, o) => s + o.amount_cents, 0),

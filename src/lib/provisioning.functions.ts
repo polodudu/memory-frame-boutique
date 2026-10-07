@@ -14,5 +14,14 @@ export const retryProvisioning = createServerFn({ method: "POST" })
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (!isAdmin) throw new Error("Forbidden");
     const { provisionOrderMemory } = await import("@/lib/connect-provisioning.server");
-    return provisionOrderMemory(data.orderId);
+    const result = await provisionOrderMemory(data.orderId);
+    if (result.ok) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: row } = await supabaseAdmin.from("orders").select("stripe_checkout_session_id").eq("id", data.orderId).single();
+      if (row?.stripe_checkout_session_id) {
+        const { sendOrderConfirmation } = await import("@/lib/order-email.server");
+        await sendOrderConfirmation(row.stripe_checkout_session_id);
+      }
+    }
+    return result;
   });
