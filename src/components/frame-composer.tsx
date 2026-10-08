@@ -5,7 +5,7 @@ import { ArrowRight, Check, ImagePlus, LockKeyhole, Play, ShoppingBag, Trash2, T
 import { HeroCinematic } from "@/components/hero-cinematic";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { formatPriceCents, text, type Storefront } from "@/lib/storefront";
+import { formatPriceCents, linePriceCents, text, type Storefront } from "@/lib/storefront";
 import { cn } from "@/lib/utils";
 import { getPreviewScene } from "@/config/frame-preview";
 import { getPhotoOrientation, type PhotoOrientation } from "@/lib/photo-orientation";
@@ -21,6 +21,9 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
   const models = data.models;
   const t = (key: string) => text(data.content, key);
   const [selectedId, setSelectedId] = useState<string | undefined>(models[0]?.id);
+  const sizes = data.sizes;
+  const [sizeId, setSizeId] = useState<string | undefined>(sizes[0]?.id);
+  const size = sizes.find(z => z.id === sizeId) ?? sizes[0];
   const [photoUrl, setPhotoUrl] = useState<string>();
   const [orientation, setOrientation] = useState<PhotoOrientation>("landscape");
   const [fileName, setFileName] = useState<string>();
@@ -40,6 +43,7 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
     if (!line) return;
     setEditing(line.lineId);
     if (models.some(m => m.id === line.modelId)) setSelectedId(line.modelId);
+    if (line.sizeId && sizes.some(z => z.id === line.sizeId)) setSizeId(line.sizeId);
     setOrientation(line.orientation);
     if (line.photoId) loadPhoto(line.photoId).then(blob => {
       if (!blob) return;
@@ -63,9 +67,9 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
     image.src = url;
   };
   const removePhoto = () => { uploadRequest.current += 1; setPhotoUrl(undefined); setPhotoFile(undefined); setStoredPhotoId(null); setOrientation("landscape"); setFileName(undefined); setError(undefined); };
-  const startNew = () => { removePhoto(); setEditing(undefined); setCartOpen(false); setSelectedId(models[0]?.id); navigate({ to: "/", search: {}, replace: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const startNew = () => { removePhoto(); setEditing(undefined); setCartOpen(false); setSelectedId(models[0]?.id); setSizeId(sizes[0]?.id); navigate({ to: "/", search: {}, replace: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
   if (!selected) return <div className="site-container purchase-layout"><p className="text-sm text-muted-foreground">Aucun modèle n’est disponible pour le moment.</p></div>;
-  const price = selected.priceCents;
+  const price = linePriceCents(selected, size);
   const selectModel = (id: string) => { setSelectedId(id); };
   const addToCart = async () => {
     if (saving) return;
@@ -73,10 +77,10 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
     try {
       // Each line owns its photo copy, so a new configuration never overwrites another line.
       const photoId = storedPhotoId && editing ? storedPhotoId : photoFile ? await storePhoto(photoFile) : null;
-      saveCartLine({ modelId: selected.id, modelName: selected.name, priceCentsSnapshot: price, currency: selected.currency, photoId, photoName: fileName ?? null, orientation }, editing);
+      saveCartLine({ modelId: selected.id, modelName: selected.name, sizeId: size?.id ?? null, sizeLabel: size?.label ?? null, priceCentsSnapshot: price, currency: selected.currency, photoId, photoName: fileName ?? null, orientation }, editing);
       if (editing) { navigate({ to: "/panier" }); return; }
       setStoredPhotoId(photoId);
-      setAdded({ modelName: selected.name, priceCents: price, photoUrl });
+      setAdded({ modelName: size ? `${selected.name} · ${size.label}` : selected.name, priceCents: price, photoUrl });
       setCartOpen(true);
     } catch { setError("Impossible d’ajouter ce cadre au panier. Réessayez."); }
     finally { setSaving(false); }
@@ -96,6 +100,12 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
             {models.map(model => <Button key={model.id} variant="outline" aria-label={`Choisir ${model.name}`} aria-pressed={selected.id === model.id} onClick={() => selectModel(model.id)} className={cn("purchase-model", selected.id === model.id && "purchase-model-selected")}>{selected.id === model.id && <Check aria-hidden="true" />}{model.name}</Button>)}
           </div>
         </div>
+        {sizes.length > 0 && <div className="purchase-model-control purchase-size-control min-w-0">
+          <p id="size-label" className="purchase-control-label">{t("size_label")}</p>
+          <div className="purchase-models purchase-sizes" role="group" aria-labelledby="size-label">
+            {sizes.map(z => <Button key={z.id} variant="outline" aria-label={`Choisir la taille ${z.label}`} aria-pressed={size?.id === z.id} onClick={() => setSizeId(z.id)} className={cn("purchase-model", size?.id === z.id && "purchase-model-selected")}>{size?.id === z.id && <Check aria-hidden="true" />}{z.label}</Button>)}
+          </div>
+        </div>}
         <div className="purchase-photo-control min-w-0">
           <p className="purchase-control-label">{t("photo_label")}</p>
           <input id="frame-photo" ref={inputRef} type="file" accept="image/jpeg,image/png" className="sr-only" onChange={event => { handleFile(event.target.files?.[0]); event.target.value = ""; }} />
@@ -113,7 +123,7 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
       <div className="purchase-selection">
         <p className="eyebrow">{t("selection_eyebrow")}</p>
         <h1 className="purchase-product-name">{t("product_name")}</h1>
-        <p className="purchase-selected-finish" aria-live="polite">{selected.name}</p>
+        <p className="purchase-selected-finish" aria-live="polite">{selected.name}{size ? ` · ${size.label}` : ""}</p>
         <p className="purchase-photo-status">{photoUrl ? "Votre photo personnalisée" : "Photo à personnaliser"}</p>
       </div>
       <div className="purchase-order">

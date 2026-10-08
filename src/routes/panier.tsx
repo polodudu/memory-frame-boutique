@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, LockKeyhole, Pencil, Plus, ShoppingBag, Trash2, 
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { removeCartLine, useCart, useHydrated, usePhotoUrl, type CartLine } from "@/lib/cart";
-import { formatPriceCents, storefrontQuery, text, type StoreModel } from "@/lib/storefront";
+import { formatPriceCents, linePriceCents, sizeFor, sizeOk, storefrontQuery, text, type StoreModel, type StoreSize } from "@/lib/storefront";
 import { CartLink } from "@/components/cart-link";
 import demoPhoto from "@/assets/memory-photo.jpg";
 
@@ -32,8 +32,10 @@ function CartPage() {
   const demo = data.media["demo_photo"]?.url ?? demoPhoto;
   // Display prices always come from the current product source, never the stored snapshot.
   const modelFor = (line: CartLine) => data.models.find(m => m.id === line.modelId);
-  const subtotal = lines.reduce((sum, line) => sum + (modelFor(line)?.priceCents ?? 0), 0);
-  const unavailable = lines.some(line => !modelFor(line));
+  const sizeOf = (line: CartLine) => sizeFor(data.sizes, line.sizeId);
+  const okLine = (line: CartLine) => !!modelFor(line) && sizeOk(data.sizes, line.sizeId);
+  const subtotal = lines.reduce((sum, line) => { const m = modelFor(line); return sum + (m && okLine(line) ? linePriceCents(m, sizeOf(line)) : 0); }, 0);
+  const unavailable = lines.some(line => !okLine(line));
 
   return <main className="purchase-page">
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
@@ -52,14 +54,14 @@ function CartPage() {
         <Button variant="premium" asChild><Link to="/">Créer mon Memory Frame<ArrowRight className="h-4 w-4" /></Link></Button>
       </div> : <div className="cart-layout">
         <ul className="cart-lines" aria-label="Cadres dans votre panier">
-          {lines.map((line, index) => <CartRow key={line.lineId} line={line} index={index + 1} model={modelFor(line)} demo={demo} productName={text(data.content, "product_name")} />)}
+          {lines.map((line, index) => <CartRow key={line.lineId} line={line} index={index + 1} model={okLine(line) ? modelFor(line) : undefined} size={sizeOf(line)} demo={demo} productName={text(data.content, "product_name")} />)}
           <li><Button variant="outline" className="cart-add-another" asChild><Link to="/" search={{}}><Plus className="h-4 w-4" />Créer un autre Memory Frame</Link></Button></li>
         </ul>
         <aside className="cart-summary" aria-label="Récapitulatif">
           <div className="cart-summary-row"><span>Sous-total</span><span className="tabular-nums">{formatPriceCents(subtotal)}</span></div>
           <div className="cart-summary-row text-muted-foreground"><span>Livraison</span><span>{text(data.content, "reassurance_delivery")}</span></div>
           <div className="cart-summary-total"><span>Total</span><span className="tabular-nums" data-testid="cart-total">{formatPriceCents(subtotal)}</span></div>
-          {unavailable && <p role="alert" className="text-xs text-destructive">Un modèle n’est plus disponible : modifiez ou supprimez la ligne concernée.</p>}
+          {unavailable && <p role="alert" className="text-xs text-destructive">Un modèle ou une taille n’est plus disponible : modifiez ou supprimez la ligne concernée.</p>}
           <Button variant="premium" size="lg" className="w-full" disabled={unavailable} onClick={() => navigate({ to: "/commande" })}>Passer commande<ArrowRight className="h-4 w-4" /></Button>
           <div className="purchase-reassurance"><span><Truck />{text(data.content, "reassurance_delivery")}</span><span><LockKeyhole />{text(data.content, "reassurance_privacy")}</span></div>
         </aside>
@@ -68,7 +70,7 @@ function CartPage() {
   </main>;
 }
 
-function CartRow({ line, index, model, demo, productName }: { line: CartLine; index: number; model?: StoreModel | undefined; demo: string; productName: string }) {
+function CartRow({ line, index, model, size, demo, productName }: { line: CartLine; index: number; model?: StoreModel | undefined; size?: StoreSize | undefined; demo: string; productName: string }) {
   const photo = usePhotoUrl(line.photoId);
   const navigate = useNavigate();
   return <li className="cart-line" data-testid="cart-line">
@@ -76,6 +78,7 @@ function CartRow({ line, index, model, demo, productName }: { line: CartLine; in
     <div className="min-w-0">
       <p className="text-xs text-muted-foreground">Cadre {index}</p>
       <p className="cart-line-name">{productName} · {model?.name ?? line.modelName}</p>
+      {(size?.label ?? line.sizeLabel) && <p className="text-xs text-muted-foreground">Taille {size?.label ?? line.sizeLabel}</p>}
       <p className="text-xs text-muted-foreground">{line.photoId ? "Votre photo personnalisée" : "Photo à personnaliser"}</p>
       <div className="cart-line-actions">
         <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/", search: { edit: line.lineId } })}><Pencil className="h-3.5 w-3.5" />Modifier</Button>
@@ -85,6 +88,6 @@ function CartRow({ line, index, model, demo, productName }: { line: CartLine; in
         </AlertDialog>
       </div>
     </div>
-    <p className="cart-line-price tabular-nums">{model ? formatPriceCents(model.priceCents, model.currency) : "Indisponible"}</p>
+    <p className="cart-line-price tabular-nums">{model ? formatPriceCents(linePriceCents(model, size), model.currency) : "Indisponible"}</p>
   </li>;
 }
