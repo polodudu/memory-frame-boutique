@@ -15,6 +15,13 @@
       "when": 1791409177396,
       "tag": "0001_order_confirmation_emails",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791495277763,
+      "tag": "0002_sales_page_sizes",
+      "breakpoints": true
     }
   ]
 }

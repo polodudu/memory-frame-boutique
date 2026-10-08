@@ -80,6 +80,45 @@ export type Database = {
         }
         Relationships: []
       }
+      frame_sizes: {
+        Row: {
+          active: boolean
+          created_at: string
+          height: number
+          id: string
+          label: string
+          sort_order: number
+          surcharge_cents: number
+          unit: string
+          updated_at: string
+          width: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          height: number
+          id?: string
+          label: string
+          sort_order?: number
+          surcharge_cents?: number
+          unit?: string
+          updated_at?: string
+          width: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          height?: number
+          id?: string
+          label?: string
+          sort_order?: number
+          surcharge_cents?: number
+          unit?: string
+          updated_at?: string
+          width?: number
+        }
+        Relationships: []
+      }
       media_assets: {
         Row: {
           alt: string
@@ -146,6 +185,7 @@ export type Database = {
           customer_name: string | null
           customer_phone: string | null
           frame_model_id: string | null
+          frame_size_id: string | null
           id: string
           memory_id: string | null
           memory_personalization_url: string | null
@@ -156,6 +196,7 @@ export type Database = {
           personalization_status: string
           photo_path: string | null
           shipping_address: string | null
+          size_label: string | null
           status: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id: string | null
           stripe_payment_intent_id: string | null
@@ -169,6 +210,7 @@ export type Database = {
           customer_name?: string | null
           customer_phone?: string | null
           frame_model_id?: string | null
+          frame_size_id?: string | null
           id?: string
           memory_id?: string | null
           memory_personalization_url?: string | null
@@ -179,6 +221,7 @@ export type Database = {
           personalization_status?: string
           photo_path?: string | null
           shipping_address?: string | null
+          size_label?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id?: string | null
           stripe_payment_intent_id?: string | null
@@ -192,6 +235,7 @@ export type Database = {
           customer_name?: string | null
           customer_phone?: string | null
           frame_model_id?: string | null
+          frame_size_id?: string | null
           id?: string
           memory_id?: string | null
           memory_personalization_url?: string | null
@@ -202,6 +246,7 @@ export type Database = {
           personalization_status?: string
           photo_path?: string | null
           shipping_address?: string | null
+          size_label?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           stripe_checkout_session_id?: string | null
           stripe_payment_intent_id?: string | null
@@ -216,6 +261,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      sales_sections: {
+        Row: {
+          active: boolean
+          created_at: string
+          eyebrow: string
+          id: string
+          items: Json
+          note: string
+          sort_order: number
+          subtitle: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          eyebrow?: string
+          id?: string
+          items?: Json
+          note?: string
+          sort_order?: number
+          subtitle?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          eyebrow?: string
+          id?: string
+          items?: Json
+          note?: string
+          sort_order?: number
+          subtitle?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       site_content: {
         Row: {
