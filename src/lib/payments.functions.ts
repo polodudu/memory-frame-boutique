@@ -13,21 +13,24 @@ const linesSchema = z.array(z.object({
 type CheckoutResult = { clientSecret: string } | { error: string };
 
 /**
- * Uploads one cart-line photo (FormData: file + checkoutId + lineId) to the
- * private order-photos bucket so paid orders keep their photo server-side.
+ * Uploads one cart-line photo to the private order-photos bucket so paid
+ * orders keep their photo server-side. Sent as base64 JSON (not multipart):
+ * the global function middleware breaks the multipart boundary of FormData.
  */
 export const uploadOrderPhoto = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => {
-    if (!(data instanceof FormData)) throw new Error("FormData attendu");
-    return data;
-  })
+  .inputValidator((data: unknown) => z.object({
+    checkoutId: z.string().regex(/^[a-zA-Z0-9_-]{8,64}$/),
+    lineId: z.string().regex(/^[a-zA-Z0-9_-]{8,64}$/),
+    contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", ""]),
+    base64: z.string().min(1).max(21 * 1024 * 1024),
+  }).parse(data))
   .handler(async ({ data }) => {
-    const file = data.get("file");
-    const checkoutId = String(data.get("checkoutId") ?? "");
-    const lineId = String(data.get("lineId") ?? "");
-    if (!(file instanceof Blob) || file.size === 0 || file.size > 15 * 1024 * 1024) throw new Error("Photo invalide");
-    if (!/^[a-zA-Z0-9_-]{8,64}$/.test(checkoutId) || !/^[a-zA-Z0-9_-]{8,64}$/.test(lineId)) throw new Error("Identifiant invalide");
-    const ext = file.type === "image/png" ? "png" : "jpg";
+    const bytes = Uint8Array.from(atob(data.base64), c => c.charCodeAt(0));
+    if (bytes.byteLength === 0 || bytes.byteLength > 15 * 1024 * 1024) throw new Error("Photo invalide");
+    const type = data.contentType || "image/jpeg";
+    const file = new Blob([bytes], { type });
+    const { checkoutId, lineId } = data;
+    const ext = type === "image/png" ? "png" : "jpg";
     const path = `${checkoutId}/${lineId}.${ext}`;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.storage.from("order-photos").upload(path, file, { contentType: file.type, upsert: true });

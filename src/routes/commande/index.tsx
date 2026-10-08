@@ -88,11 +88,12 @@ function CheckoutPage() {
         if (!line.photoId) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
         const blob = await loadPhoto(line.photoId);
         if (!blob) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
-        const form = new FormData();
-        form.append("checkoutId", checkoutId);
-        form.append("lineId", line.lineId);
-        form.append("file", blob, line.photoName ?? "photo.jpg");
-        const uploaded = await uploadPhoto({ data: form });
+        const buf = new Uint8Array(await blob.arrayBuffer());
+        let bin = "";
+        for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+        const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+        const contentType = (allowed.includes(blob.type) ? blob.type : "") as "image/jpeg";
+        const uploaded = await uploadPhoto({ data: { checkoutId, lineId: line.lineId, contentType, base64: btoa(bin) } });
         return { lineId: line.lineId, modelId: line.modelId, photoPath: uploaded.path };
       }));
       const res = await startCheckout({ data: {
