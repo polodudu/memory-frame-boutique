@@ -1,6 +1,6 @@
 import { provisionOrderMemory } from "@/lib/connect-provisioning.server";
 
-type OrderLine = { m: string; n: string; a: number; p: string | null };
+type OrderLine = { m: string; n: string; s?: string | null; sl?: string | null; a: number; p: string | null };
 
 /**
  * Creates the definitive orders for a paid checkout session.
@@ -41,6 +41,8 @@ export async function fulfillSession(session: {
     shipping_address: meta["shipping_address"] ?? null,
     frame_model_id: line.m,
     model_name: line.n,
+    frame_size_id: line.s ?? null,
+    size_label: line.sl ?? null,
     amount_cents: line.a,
     currency: (session.currency ?? "eur").toUpperCase(),
     photo_path: line.p,

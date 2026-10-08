@@ -7,6 +7,7 @@ const envSchema = z.enum(["sandbox", "live"]);
 const linesSchema = z.array(z.object({
   lineId: z.string().min(1).max(64),
   modelId: z.string().min(1).max(64),
+  sizeId: z.string().uuid().nullable().optional(),
   photoPath: z.string().max(200).nullable(),
 })).min(1).max(20);
 
@@ -56,7 +57,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
     try {
       const { getCheckoutPrice } = await import("@/lib/storefront.server");
       const priced = await Promise.all(data.lines.map(async line => {
-        try { return { ...line, ...(await getCheckoutPrice(line.modelId)) }; }
+        try { return { ...line, ...(await getCheckoutPrice(line.modelId, line.sizeId ?? null)) }; }
         catch { return null; }
       }));
       if (priced.some(l => !l)) return { error: "Un modèle de votre panier n’est plus disponible. Retournez au panier pour le modifier." };
@@ -66,14 +67,14 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
       const c = data.customer;
       const shippingAddress = [c.address1, c.address2, `${c.postalCode} ${c.city}`, c.country].filter(Boolean).join(", ");
       // Stripe metadata values are capped at 500 chars — keep payloads compact.
-      const linesMeta = JSON.stringify(items.map(l => ({ m: l.modelId, n: l.modelName, a: l.amountCents, p: l.photoPath })));
+      const linesMeta = JSON.stringify(items.map(l => ({ m: l.modelId, n: l.modelName, s: l.sizeId, sl: l.sizeLabel, a: l.amountCents, p: l.photoPath })));
       if (linesMeta.length > 490) return { error: "Votre panier contient trop de cadres pour une seule commande." };
 
       const session = await stripe.checkout.sessions.create({
         line_items: items.map(l => ({
           price_data: {
             currency: l.currency.toLowerCase(),
-            product_data: { name: `Memory Frame — ${l.modelName}`, tax_code: "txcd_99999999" },
+            product_data: { name: `Memory Frame — ${l.modelName}${l.sizeLabel ? ` · ${l.sizeLabel}` : ""}`, tax_code: "txcd_99999999" },
             unit_amount: l.amountCents,
           },
           quantity: 1,
@@ -100,7 +101,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
   });
 
 export type OrderStatusResult =
-  | { status: "paid"; totalCents: number; currency: string; email: string; frames: { orderNumber: string; modelName: string; amountCents: number; personalizationUrl: string | null }[] }
+  | { status: "paid"; totalCents: number; currency: string; email: string; frames: { orderNumber: string; modelName: string; sizeLabel: string | null; amountCents: number; personalizationUrl: string | null }[] }
   | { status: "open" | "processing" }
   | { error: string };
 
@@ -123,7 +124,7 @@ export const getOrderStatus = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       let { data: orders } = await supabaseAdmin
         .from("orders")
-        .select("id, order_number, model_name, amount_cents, currency, memory_id, memory_personalization_url")
+        .select("id, order_number, model_name, size_label, amount_cents, currency, memory_id, memory_personalization_url")
         .eq("stripe_checkout_session_id", session.id);
       if (!orders?.length) return { status: "processing" };
 
@@ -135,7 +136,7 @@ export const getOrderStatus = createServerFn({ method: "POST" })
         await Promise.all(pending.map(o => provisionOrderMemory(o.id).catch(() => ({ ok: false }))));
         const refreshed = await supabaseAdmin
           .from("orders")
-          .select("id, order_number, model_name, amount_cents, currency, memory_id, memory_personalization_url")
+          .select("id, order_number, model_name, size_label, amount_cents, currency, memory_id, memory_personalization_url")
           .eq("stripe_checkout_session_id", session.id);
         orders = refreshed.data ?? orders;
       }
@@ -152,6 +153,7 @@ export const getOrderStatus = createServerFn({ method: "POST" })
         frames: orders.map(o => ({
           orderNumber: o.order_number,
           modelName: o.model_name,
+          sizeLabel: o.size_label,
           amountCents: o.amount_cents,
           personalizationUrl: o.memory_personalization_url,
         })),

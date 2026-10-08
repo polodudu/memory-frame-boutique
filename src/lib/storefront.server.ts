@@ -28,8 +28,17 @@ export async function signMediaPaths(paths: string[]): Promise<Record<string, st
  * Future Stripe checkout: always resolve the charged amount from the database,
  * never from a browser-supplied price.
  */
-export async function getCheckoutPrice(modelId: string) {
-  const { data, error } = await createPublicClient().from("frame_models").select("id, name, price_cents, currency").eq("id", modelId).eq("active", true).maybeSingle();
+export async function getCheckoutPrice(modelId: string, sizeId: string | null = null) {
+  const db = createPublicClient();
+  const { data, error } = await db.from("frame_models").select("id, name, price_cents, currency").eq("id", modelId).eq("active", true).maybeSingle();
   if (error || !data) throw new Error("Modèle indisponible");
-  return { modelId: data.id, modelName: data.name, amountCents: data.price_cents, currency: data.currency };
+  // Final price = model price + size surcharge. When sizes exist a size is required.
+  const sizes = await db.from("frame_sizes").select("id, label, surcharge_cents").eq("active", true);
+  if (sizes.error) throw new Error("Tailles indisponibles");
+  let size: { id: string; label: string; surcharge_cents: number } | null = null;
+  if (sizes.data.length) {
+    size = sizes.data.find(s => s.id === sizeId) ?? null;
+    if (!size) throw new Error("Taille indisponible");
+  }
+  return { modelId: data.id, modelName: data.name, sizeId: size?.id ?? null, sizeLabel: size?.label ?? null, amountCents: data.price_cents + (size?.surcharge_cents ?? 0), currency: data.currency };
 }

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 
-type Frame = { modelName?: string; price?: string; personalizationUrl?: string }
+type Frame = { modelName?: string; size?: string; price?: string; personalizationUrl?: string }
 interface Props {
   orderNumber?: string
   customerName?: string
@@ -30,7 +30,7 @@ const OrderConfirmationEmail = ({ orderNumber, customerName, total, shippingAddr
         {frames.map((f, i) => (
           <Section key={i} style={frameCard}>
             <Text style={frameTitle}>Memory Frame — {f.modelName ?? 'Modèle'}</Text>
-            <Text style={muted}>{f.price ?? ''}</Text>
+            <Text style={muted}>{f.size ? `${f.size} · ` : ''}{f.price ?? ''}</Text>
             {f.personalizationUrl ? <Button href={f.personalizationUrl} style={button}>Personnaliser mon souvenir</Button> : null}
           </Section>
         ))}
@@ -52,7 +52,7 @@ export const template = {
     orderNumber: 'MF-1001', customerName: 'Camille', total: '178,00 €',
     shippingAddress: '12 rue des Lilas, 75011 Paris, France',
     frames: [
-      { modelName: 'Chêne naturel', price: '89,00 €', personalizationUrl: 'https://example.com/a' },
+      { modelName: 'Chêne naturel', size: '30 × 30 cm', price: '89,00 €', personalizationUrl: 'https://example.com/a' },
       { modelName: 'Noyer', price: '89,00 €', personalizationUrl: 'https://example.com/b' },
     ],
   },
