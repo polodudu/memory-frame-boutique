@@ -98,7 +98,7 @@ function ReturnPage() {
           {result.frames.map(f => (
             <div key={f.orderNumber} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3">
               <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground">{f.modelName}</p>
+                <p className="text-sm font-medium text-foreground">{f.modelName}{f.sizeLabel ? ` · ${f.sizeLabel}` : ""}</p>
                 <p className="text-xs text-muted-foreground">{f.orderNumber} · {formatPriceCents(f.amountCents, result.currency)}</p>
               </div>
               {f.personalizationUrl

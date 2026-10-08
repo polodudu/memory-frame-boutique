@@ -66,9 +66,9 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
       const stripe = createStripeClient(data.environment);
       const c = data.customer;
       const shippingAddress = [c.address1, c.address2, `${c.postalCode} ${c.city}`, c.country].filter(Boolean).join(", ");
-      // Stripe metadata values are capped at 500 chars — keep payloads compact.
-      const linesMeta = JSON.stringify(items.map(l => ({ m: l.modelId, n: l.modelName, s: l.sizeId, sl: l.sizeLabel, a: l.amountCents, p: l.photoPath })));
-      if (linesMeta.length > 490) return { error: "Votre panier contient trop de cadres pour une seule commande." };
+      // Stripe metadata values are capped at 500 chars: one compact key per line.
+      const lineMeta = Object.fromEntries(items.map((l, i) => [`line_${i}`, JSON.stringify({ m: l.modelId, n: l.modelName.slice(0, 80), s: l.sizeId, sl: l.sizeLabel?.slice(0, 60) ?? null, a: l.amountCents, p: l.photoPath })]));
+      if (Object.values(lineMeta).some(v => v.length > 490)) return { error: "Une ligne de votre panier n’a pas pu être préparée." };
 
       const session = await stripe.checkout.sessions.create({
         line_items: items.map(l => ({
@@ -91,7 +91,8 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
           customer_email: c.email.slice(0, 200),
           customer_phone: c.phone.slice(0, 40),
           shipping_address: shippingAddress.slice(0, 490),
-          lines_json: linesMeta,
+          line_count: String(items.length),
+          ...lineMeta,
         },
       });
       return { clientSecret: session.client_secret ?? "" };

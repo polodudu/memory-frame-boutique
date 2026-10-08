@@ -28,7 +28,12 @@ export async function fulfillSession(session: {
 
   const meta = session.metadata ?? {};
   let lines: OrderLine[] = [];
-  try { lines = JSON.parse(meta["lines_json"] ?? "[]"); } catch { lines = []; }
+  try {
+    const count = Number(meta["line_count"] ?? 0);
+    lines = count > 0
+      ? Array.from({ length: count }, (_, i) => JSON.parse(meta[`line_${i}`] ?? "null") as OrderLine).filter(Boolean)
+      : JSON.parse(meta["lines_json"] ?? "[]"); // sessions created before per-line metadata
+  } catch { lines = []; }
   if (!lines.length) {
     console.error("checkout session without lines_json", session.id);
     return;
