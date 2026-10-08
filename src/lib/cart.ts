@@ -10,6 +10,9 @@ export type CartLine = {
   lineId: string;
   modelId: string;
   modelName: string;
+  /** CMS frame size; null on lines created before sizes existed (must be re-chosen). */
+  sizeId?: string | null;
+  sizeLabel?: string | null;
   priceCentsSnapshot: number;
   currency: string;
   /** Key of the photo blob in browser storage; null = demo photo / to personalise later. */

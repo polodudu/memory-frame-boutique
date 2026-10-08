@@ -56,7 +56,7 @@ function CheckoutPage() {
   const quote = useServerFn(quoteCart);
   const startCheckout = useServerFn(createOrderCheckout);
   const uploadPhoto = useServerFn(uploadOrderPhoto);
-  const lineKeys = lines.map(l => ({ lineId: l.lineId, modelId: l.modelId }));
+  const lineKeys = lines.map(l => ({ lineId: l.lineId, modelId: l.modelId, sizeId: l.sizeId ?? null }));
 
   useEffect(() => { if (hydrated && !lines.length) navigate({ to: "/panier", replace: true }); }, [hydrated, lines.length, navigate]);
 
@@ -85,16 +85,16 @@ function CheckoutPage() {
       const checkoutId = crypto.randomUUID();
       // Upload each line's photo so a paid order keeps it server-side.
       const withPhotos = await Promise.all(lines.map(async line => {
-        if (!line.photoId) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
+        if (!line.photoId) return { lineId: line.lineId, modelId: line.modelId, sizeId: line.sizeId ?? null, photoPath: null as string | null };
         const blob = await loadPhoto(line.photoId);
-        if (!blob) return { lineId: line.lineId, modelId: line.modelId, photoPath: null as string | null };
+        if (!blob) return { lineId: line.lineId, modelId: line.modelId, sizeId: line.sizeId ?? null, photoPath: null as string | null };
         const buf = new Uint8Array(await blob.arrayBuffer());
         let bin = "";
         for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
         const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
         const contentType = (allowed.includes(blob.type) ? blob.type : "") as "image/jpeg";
         const uploaded = await uploadPhoto({ data: { checkoutId, lineId: line.lineId, contentType, base64: btoa(bin) } });
-        return { lineId: line.lineId, modelId: line.modelId, photoPath: uploaded.path };
+        return { lineId: line.lineId, modelId: line.modelId, sizeId: line.sizeId ?? null, photoPath: uploaded.path };
       }));
       const res = await startCheckout({ data: {
         customer,
@@ -172,12 +172,12 @@ function CheckoutPage() {
   </main>;
 }
 
-function SummaryLine({ line, index, demo, priced, loading }: { line: CartLine; index: number; demo: string; priced?: { available: boolean; amountCents?: number; modelName?: string } | undefined; loading: boolean }) {
+function SummaryLine({ line, index, demo, priced, loading }: { line: CartLine; index: number; demo: string; priced?: { available: boolean; amountCents?: number; modelName?: string; sizeLabel?: string | null } | undefined; loading: boolean }) {
   const photo = usePhotoUrl(line.photoId);
   const unavailable = priced && !priced.available;
   return <li className="checkout-line" data-testid="checkout-line">
     <img src={photo ?? demo} alt={`Photo du cadre ${index}`} className="checkout-thumb" />
-    <div className="min-w-0"><p className="text-xs text-muted-foreground">Cadre {index}</p><p className="truncate text-sm">{priced?.modelName ?? line.modelName}</p>{unavailable && <p className="checkout-error">Modèle indisponible</p>}</div>
+    <div className="min-w-0"><p className="text-xs text-muted-foreground">Cadre {index}</p><p className="truncate text-sm">{priced?.modelName ?? line.modelName}</p>{(priced?.sizeLabel ?? line.sizeLabel) && <p className="text-xs text-muted-foreground">Taille {priced?.sizeLabel ?? line.sizeLabel}</p>}{unavailable && <p className="checkout-error">Modèle ou taille indisponible</p>}</div>
     <p className="tabular-nums text-sm">{loading || !priced ? "…" : priced.available && priced.amountCents !== undefined ? formatPriceCents(priced.amountCents) : "—"}</p>
   </li>;
 }

@@ -21,6 +21,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCommandesRouteImport } from './routes/_authenticated/admin/commandes'
 import { Route as AuthenticatedAdminContenuRouteImport } from './routes/_authenticated/admin/contenu'
 import { Route as AuthenticatedAdminMediasRouteImport } from './routes/_authenticated/admin/medias'
+import { Route as AuthenticatedAdminPageDeVenteRouteImport } from './routes/_authenticated/admin/page-de-vente'
 import { Route as AuthenticatedAdminProduitsRouteImport } from './routes/_authenticated/admin/produits'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -87,6 +88,12 @@ const AuthenticatedAdminMediasRoute =
     path: '/medias',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminPageDeVenteRoute =
+  AuthenticatedAdminPageDeVenteRouteImport.update({
+    id: '/page-de-vente',
+    path: '/page-de-vente',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminProduitsRoute =
   AuthenticatedAdminProduitsRouteImport.update({
     id: '/produits',
@@ -117,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
+  '/admin/page-de-vente': typeof AuthenticatedAdminPageDeVenteRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -131,6 +139,7 @@ export interface FileRoutesByTo {
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/admin/medias': typeof AuthenticatedAdminMediasRoute
+  '/admin/page-de-vente': typeof AuthenticatedAdminPageDeVenteRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -149,6 +158,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/commandes': typeof AuthenticatedAdminCommandesRoute
   '/_authenticated/admin/contenu': typeof AuthenticatedAdminContenuRoute
   '/_authenticated/admin/medias': typeof AuthenticatedAdminMediasRoute
+  '/_authenticated/admin/page-de-vente': typeof AuthenticatedAdminPageDeVenteRoute
   '/_authenticated/admin/produits': typeof AuthenticatedAdminProduitsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
+    | '/admin/page-de-vente'
     | '/admin/produits'
     | '/admin/'
     | '/api/public/payments/webhook'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/admin/commandes'
     | '/admin/contenu'
     | '/admin/medias'
+    | '/admin/page-de-vente'
     | '/admin/produits'
     | '/admin'
     | '/api/public/payments/webhook'
@@ -198,6 +210,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/commandes'
     | '/_authenticated/admin/contenu'
     | '/_authenticated/admin/medias'
+    | '/_authenticated/admin/page-de-vente'
     | '/_authenticated/admin/produits'
     | '/_authenticated/admin/'
     | '/api/public/payments/webhook'
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMediasRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/page-de-vente': {
+      id: '/_authenticated/admin/page-de-vente'
+      path: '/page-de-vente'
+      fullPath: '/admin/page-de-vente'
+      preLoaderRoute: typeof AuthenticatedAdminPageDeVenteRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/produits': {
       id: '/_authenticated/admin/produits'
       path: '/produits'
@@ -328,6 +348,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminCommandesRoute: typeof AuthenticatedAdminCommandesRoute
   AuthenticatedAdminContenuRoute: typeof AuthenticatedAdminContenuRoute
   AuthenticatedAdminMediasRoute: typeof AuthenticatedAdminMediasRoute
+  AuthenticatedAdminPageDeVenteRoute: typeof AuthenticatedAdminPageDeVenteRoute
   AuthenticatedAdminProduitsRoute: typeof AuthenticatedAdminProduitsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
@@ -337,6 +358,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminCommandesRoute: AuthenticatedAdminCommandesRoute,
     AuthenticatedAdminContenuRoute: AuthenticatedAdminContenuRoute,
     AuthenticatedAdminMediasRoute: AuthenticatedAdminMediasRoute,
+    AuthenticatedAdminPageDeVenteRoute: AuthenticatedAdminPageDeVenteRoute,
     AuthenticatedAdminProduitsRoute: AuthenticatedAdminProduitsRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }

@@ -12,6 +12,8 @@ export const adminMediaQuery = queryOptions({ queryKey: ["admin", "media"], quer
   const signed = paths.length ? (await supabase.storage.from("shop-media").createSignedUrls(paths, 3600)).data ?? [] : [];
   return rows.map(r => ({ ...r, previewUrl: signed.find(s => s.path === r.storage_path)?.signedUrl ?? null }));
 } });
+export const adminSizesQuery = queryOptions({ queryKey: ["admin", "sizes"], queryFn: async () => must(await supabase.from("frame_sizes").select("*").order("sort_order")) });
+export const adminSectionsQuery = queryOptions({ queryKey: ["admin", "sections"], queryFn: async () => must(await supabase.from("sales_sections").select("*").order("sort_order")) });
 export const adminOrdersQuery = queryOptions({ queryKey: ["admin", "orders"], queryFn: async () => must(await supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(200)) });
 
 export const ORDER_STATUSES = [

@@ -3,6 +3,7 @@ import { CartLink } from "@/components/cart-link";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { storefrontQuery, text } from "@/lib/storefront";
 import { FrameComposer } from "@/components/frame-composer";
+import { SalesSections } from "@/components/sales-sections";
 import demoPhoto from "@/assets/memory-photo.jpg";
 
 export const Route = createFileRoute("/")({
@@ -31,6 +32,7 @@ function PurchasePage() {
       <div className="flex items-center gap-4"><span className="purchase-header-tagline text-xs text-muted-foreground">{text(data.content, "header_tagline")}</span><CartLink /></div>
     </header>
     <FrameComposer key={edit ?? "new"} defaultPhoto={demo} data={data} editLineId={edit} />
+    <SalesSections data={data} />
     <footer className="site-container purchase-footer grid grid-cols-[minmax(0,1fr)_auto] gap-3 text-xs text-muted-foreground">
       <span>© 2026 Memory Frame</span><span>{text(data.content, "footer_tagline")}</span>
     </footer>

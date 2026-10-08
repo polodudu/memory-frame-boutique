@@ -11,7 +11,7 @@ export async function sendOrderConfirmation(sessionId: string): Promise<void> {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: orders } = await supabaseAdmin
       .from("orders")
-      .select("order_number, customer_name, customer_email, shipping_address, model_name, amount_cents, currency, memory_personalization_url, status, created_at")
+      .select("order_number, customer_name, customer_email, shipping_address, model_name, size_label, amount_cents, currency, memory_personalization_url, status, created_at")
       .eq("stripe_checkout_session_id", sessionId)
       .order("created_at");
     if (!orders?.length || orders.some(o => o.status === "pending")) return;
@@ -39,7 +39,7 @@ export async function sendOrderConfirmation(sessionId: string): Promise<void> {
           customerName: orders[0]!.customer_name?.split(" ")[0] ?? undefined,
           total: formatPriceCents(orders.reduce((s, o) => s + o.amount_cents, 0), currency),
           shippingAddress: orders[0]!.shipping_address ?? undefined,
-          frames: orders.map(o => ({ modelName: o.model_name, price: formatPriceCents(o.amount_cents, currency), personalizationUrl: o.memory_personalization_url })),
+          frames: orders.map(o => ({ modelName: o.model_name, size: o.size_label ?? undefined, price: formatPriceCents(o.amount_cents, currency), personalizationUrl: o.memory_personalization_url })),
         },
       });
       await supabaseAdmin.from("order_confirmation_emails").update(res.sent

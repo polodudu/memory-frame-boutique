@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouter } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ExternalLink, FileText, Image, LayoutDashboard, LogOut, Package, ShoppingCart } from "lucide-react";
+import { ExternalLink, FileText, Image, LayoutDashboard, LayoutTemplate, LogOut, Package, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 const NAV = [
   { to: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { to: "/admin/produits", label: "Produits / Modèles", icon: Package },
+  { to: "/admin/page-de-vente", label: "Page de vente", icon: LayoutTemplate },
   { to: "/admin/contenu", label: "Contenu du site", icon: FileText },
   { to: "/admin/medias", label: "Médias", icon: Image },
   { to: "/admin/commandes", label: "Commandes", icon: ShoppingCart },

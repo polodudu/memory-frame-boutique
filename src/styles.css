@@ -352,3 +352,23 @@
 .checkout-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; }
 .checkout-thumb { width: 2.75rem; height: 2.75rem; border-radius: 0.2rem; object-fit: cover; box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent); }
 @media (min-width: 640px) { .checkout-grid { grid-template-columns: 1fr 1fr; } .checkout-wide { grid-column: 1 / -1; } .checkout-submit { width: auto; justify-self: start; } }
+
+/* Size choice (CMS-driven) — full row under model/photo, same button style */
+.purchase-size-control { grid-column: 1 / -1; order: 3; }
+.purchase-sizes { grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); }
+
+/* Sales sections + FAQ under the configurator */
+.sales-sections { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); padding-block: clamp(3rem, 8vw, 5.5rem); border-top: 1px solid var(--border); margin-top: 2rem; }
+.sales-section { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .sales-section { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 3rem; align-items: start; } }
+.sales-title { font-family: var(--font-serif, serif); font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; }
+.sales-subtitle { margin-top: 0.6rem; font-size: 0.92rem; color: var(--muted-foreground); max-width: 34ch; }
+.sales-items { display: grid; gap: 0; counter-reset: step; }
+.sales-item { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.9rem; border-bottom: 1px solid var(--border); counter-increment: step; }
+.sales-item:first-child { border-top: 1px solid var(--border); }
+.sales-item::before { content: counter(step, decimal-leading-zero); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); padding-top: 0.2rem; }
+.sales-item-title { font-size: 0.95rem; font-weight: 500; }
+.sales-item-text { margin-top: 0.2rem; font-size: 0.86rem; color: var(--muted-foreground); line-height: 1.55; }
+.sales-note { margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted-foreground); font-style: italic; }
+.sales-faq-q { font-size: 0.95rem; text-align: left; }
+.sales-faq-a { font-size: 0.88rem; color: var(--muted-foreground); line-height: 1.6; }
