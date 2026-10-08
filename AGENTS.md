@@ -20,10 +20,13 @@
 
 ## CMS
 - Shop models, prices, texts, FAQ, media slots and orders live in the database; the public page reads them only via the public `getStorefront` server function. Why: one source of truth editable from /admin.
-- Prices are stored as integer cents with database CHECK limits; checkout must resolve the amount server-side via `getCheckoutPrice(modelId)`, never trust a browser price. Why: Stripe-ready and tamper-proof.
+- Prices are stored as integer cents with database CHECK limits; checkout must resolve the amount server-side via `getCheckoutPrice(modelId, sizeId)` (model price + CMS size surcharge, mirrored in the browser only by `linePriceCents`), never trust a browser price. Why: Stripe-ready and tamper-proof.
 - Admin writes go through RLS gated by `has_role(auth.uid(),'admin')` in `user_roles`; the first signed-in account may claim admin only while none exists. Why: no public admin capability.
 - Animation scenes and frame rails stay bundled assets; models only pick one of the four existing visuals. Why: CMS can't break the validated cinematic preview.
 - Shop media sits in a private bucket and is served through short-lived signed URLs. Why: workspace blocks public buckets.
 - Cart lines are independent configurations (no quantity) stored in browser storage: metadata in localStorage, photo blobs in IndexedDB. Displayed prices come from the live storefront data and checkout re-quotes via `quoteCart`. Why: each line becomes its own order item later; browser prices are never trusted.
 - Checkout (/commande) keeps customer details in sessionStorage, validates them with one shared zod schema in browser and server, and `prepareCheckout` returns the server-validated payload (customer + re-quoted lines) for the future Stripe step; no order row is created before payment. Why: no unpaid orders, no trusted browser prices.
 - Order confirmation emails go through `sendOrderConfirmation(sessionId)` only, locked per checkout session in `order_confirmation_emails`, and send once every line has its personalization link. Why: one email per order despite webhook replays and refreshes.
+
+- Sales-page sections (`sales_sections`, items as a JSON array of title/text), FAQ and frame sizes (`frame_sizes`) are CMS rows read through `getStorefront`; components hold no copy. Why: editable from /admin/page-de-vente without code.
+- Stripe session metadata stores one `line_i` key per frame (plus `line_count`); fulfillment still accepts legacy `lines_json`. Why: 500-char metadata limit.
