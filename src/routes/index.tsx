@@ -28,9 +28,9 @@ function PurchasePage() {
   const { edit } = Route.useSearch();
   const demo = data.media["demo_photo"]?.url ?? demoPhoto;
   return <main className="purchase-page">
-    <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+    <header className="purchase-header site-container">
       <BrandLogo />
-      <div className="flex items-center gap-4"><CartLink /></div>
+      <div className="purchase-header-side purchase-header-end"><CartLink /></div>
     </header>
     <FrameComposer key={edit ?? "new"} defaultPhoto={demo} data={data} editLineId={edit} />
     <SalesSections data={data} />

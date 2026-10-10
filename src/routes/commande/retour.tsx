@@ -61,7 +61,7 @@ function ReturnPage() {
   const open = result && "status" in result && result.status === "open";
 
   return <main className="purchase-page">
-    <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+    <header className="purchase-header site-container">
       <BrandLogo />
     </header>
     <div className="site-container cart-page" style={{ maxWidth: "40rem" }}>

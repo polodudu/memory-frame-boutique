@@ -118,9 +118,9 @@ function CheckoutPage() {
 
   return <main className="purchase-page">
     <PaymentTestModeBanner />
-    <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+    <header className="purchase-header site-container">
       <BrandLogo />
-      <Link to="/panier" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour au panier</Link>
+      <div className="purchase-header-side purchase-header-end"><Link to="/panier" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour au panier</Link></div>
     </header>
     <div className="site-container cart-page">
       <div className="cart-head">
