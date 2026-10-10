@@ -12,7 +12,15 @@ import { Switch } from "@/components/ui/switch";
 import { adminModelsQuery, refreshCms, VISUALS } from "@/features/admin/data";
 import { formatPriceCents } from "@/lib/storefront";
 
-export const Route = createFileRoute("/_authenticated/admin/produits")({ component: ProductsPage });
+export const Route = createFileRoute("/_authenticated/admin/produits")({ head: () => ({ meta: [
+    { title: "Produits et modèles — HEMORIA" },
+    { name: "description", content: "Gestion des modèles et prix de la boutique HEMORIA." },
+    { property: "og:title", content: "Produits et modèles — HEMORIA" },
+    { property: "og:description", content: "Gestion des modèles et prix de la boutique HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: ProductsPage });
 
 type Model = Tables<"frame_models">;
 type Draft = { id?: string; name: string; price: string; visual: string; active: boolean; sort_order: string };

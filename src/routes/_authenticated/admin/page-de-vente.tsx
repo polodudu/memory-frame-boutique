@@ -16,7 +16,15 @@ import { adminSectionsQuery, adminSizesQuery, refreshCms } from "@/features/admi
 import { FaqEditor } from "@/features/admin/faq-editor";
 import { formatPriceCents } from "@/lib/storefront";
 
-export const Route = createFileRoute("/_authenticated/admin/page-de-vente")({ component: SalesPageAdmin });
+export const Route = createFileRoute("/_authenticated/admin/page-de-vente")({ head: () => ({ meta: [
+    { title: "Page de vente — HEMORIA" },
+    { name: "description", content: "Gestion des sections, questions et tailles HEMORIA." },
+    { property: "og:title", content: "Page de vente — HEMORIA" },
+    { property: "og:description", content: "Gestion des sections, questions et tailles HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: SalesPageAdmin });
 
 function SalesPageAdmin() {
   return <div className="max-w-4xl">

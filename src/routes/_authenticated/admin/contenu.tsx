@@ -9,7 +9,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { adminContentQuery, refreshCms } from "@/features/admin/data";
 
-export const Route = createFileRoute("/_authenticated/admin/contenu")({ component: ContentPage });
+export const Route = createFileRoute("/_authenticated/admin/contenu")({ head: () => ({ meta: [
+    { title: "Contenu du site — HEMORIA" },
+    { name: "description", content: "Gestion des textes de la boutique HEMORIA." },
+    { property: "og:title", content: "Contenu du site — HEMORIA" },
+    { property: "og:description", content: "Gestion des textes de la boutique HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: ContentPage });
 
 function ContentPage() {
   const { data = [] } = useQuery(adminContentQuery);

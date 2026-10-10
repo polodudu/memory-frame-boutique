@@ -9,7 +9,15 @@ import { adminOrdersQuery, ORDER_STATUSES } from "@/features/admin/data";
 import { retryProvisioning } from "@/lib/provisioning.functions";
 import { formatPriceCents } from "@/lib/storefront";
 
-export const Route = createFileRoute("/_authenticated/admin/commandes")({ component: OrdersPage });
+export const Route = createFileRoute("/_authenticated/admin/commandes")({ head: () => ({ meta: [
+    { title: "Commandes — HEMORIA" },
+    { name: "description", content: "Suivi des commandes et personnalisations HEMORIA." },
+    { property: "og:title", content: "Commandes — HEMORIA" },
+    { property: "og:description", content: "Suivi des commandes et personnalisations HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: OrdersPage });
 
 type Status = Database["public"]["Enums"]["order_status"];
 

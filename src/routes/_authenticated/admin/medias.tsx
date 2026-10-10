@@ -8,7 +8,15 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { adminMediaQuery, refreshCms, removeShopMedia, uploadShopMedia } from "@/features/admin/data";
 import demoPhoto from "@/assets/memory-photo.jpg";
 
-export const Route = createFileRoute("/_authenticated/admin/medias")({ component: MediaPage });
+export const Route = createFileRoute("/_authenticated/admin/medias")({ head: () => ({ meta: [
+    { title: "Médias — HEMORIA" },
+    { name: "description", content: "Gestion des photographies de la boutique HEMORIA." },
+    { property: "og:title", content: "Médias — HEMORIA" },
+    { property: "og:description", content: "Gestion des photographies de la boutique HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: MediaPage });
 
 const BUILT_IN: Record<string, string> = { demo_photo: demoPhoto };
 
