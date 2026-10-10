@@ -39,9 +39,9 @@ function CartPage() {
   const unavailable = lines.some(line => !okLine(line));
 
   return <main className="purchase-page">
-    <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+    <header className="purchase-header site-container">
       <BrandLogo />
-      <CartLink />
+      <div className="purchase-header-side purchase-header-end"><CartLink /></div>
     </header>
     <div className="site-container cart-page">
       <div className="cart-head">
