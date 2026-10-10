@@ -4,7 +4,15 @@ import { FileText, Image, Package, ShoppingCart } from "lucide-react";
 import { adminModelsQuery, adminOrdersQuery } from "@/features/admin/data";
 import { formatPriceCents } from "@/lib/storefront";
 
-export const Route = createFileRoute("/_authenticated/admin/")({ component: Dashboard });
+export const Route = createFileRoute("/_authenticated/admin/")({ head: () => ({ meta: [
+    { title: "Tableau de bord — HEMORIA" },
+    { name: "description", content: "Vue d’ensemble des produits et commandes HEMORIA." },
+    { property: "og:title", content: "Tableau de bord — HEMORIA" },
+    { property: "og:description", content: "Vue d’ensemble des produits et commandes HEMORIA." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }), component: Dashboard });
 
 function Dashboard() {
   const models = useQuery(adminModelsQuery);

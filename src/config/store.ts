@@ -44,7 +44,7 @@ export type FrameModel = {
 };
 
 export const STORE_CONFIG = {
-  brand: "Memory Frame",
+  brand: "HEMORIA",
   product: {
     inclusions: "Cadre, photo imprimée et accès à votre espace souvenir.",
     dimensions: null as string | null,
@@ -132,7 +132,7 @@ export const PRODUCT_MEDIA: {
 } = {
   image: {
     src: productImage,
-    alt: "Visuel illustratif d’un cadre Memory Frame et d’un smartphone dans un intérieur chaleureux",
+    alt: "Visuel illustratif d’un cadre HEMORIA et d’un smartphone dans un intérieur chaleureux",
     caption: "Visuel d’illustration — photographie du produit à venir.",
   },
   video: null,

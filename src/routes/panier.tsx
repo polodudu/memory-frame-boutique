@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, LockKeyhole, Pencil, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
@@ -10,10 +11,10 @@ import demoPhoto from "@/assets/memory-photo.jpg";
 
 export const Route = createFileRoute("/panier")({
   head: () => ({ meta: [
-    { title: "Votre panier — Memory Frame" },
-    { name: "description", content: "Retrouvez vos Memory Frame personnalisés : un cadre, une photo, un modèle par création." },
-    { property: "og:title", content: "Votre panier — Memory Frame" },
-    { property: "og:description", content: "Vos cadres Memory Frame personnalisés, prêts pour la commande." },
+    { title: "Votre panier — HEMORIA" },
+    { name: "description", content: "Retrouvez vos HEMORIA personnalisés : un cadre, une photo, un modèle par création." },
+    { property: "og:title", content: "Votre panier — HEMORIA" },
+    { property: "og:description", content: "Vos cadres HEMORIA personnalisés, prêts pour la commande." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },
@@ -39,23 +40,23 @@ function CartPage() {
 
   return <main className="purchase-page">
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-      <Link to="/" className="brand-mark min-w-0">Memory Frame<span className="purchase-brand-dot">.</span></Link>
+      <BrandLogo />
       <CartLink />
     </header>
     <div className="site-container cart-page">
       <div className="cart-head">
-        <div><p className="eyebrow">Votre panier</p><h1 className="cart-title">{hydrated && lines.length ? `${lines.length} Memory Frame${lines.length > 1 ? "s" : ""}` : "Votre panier"}</h1></div>
+        <div><p className="eyebrow">Votre panier</p><h1 className="cart-title">{hydrated && lines.length ? `${lines.length} cadre${lines.length > 1 ? "s" : ""} HEMORIA` : "Votre panier"}</h1></div>
         <Link to="/" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour à la création</Link>
       </div>
       {!hydrated ? <div className="cart-empty" aria-busy="true" /> : !lines.length ? <div className="cart-empty">
         <ShoppingBag className="h-6 w-6 text-accent" aria-hidden="true" />
         <p className="font-serif text-2xl">Votre panier est vide.</p>
-        <p className="text-sm text-muted-foreground">Choisissez un modèle, ajoutez votre photo : votre premier Memory Frame vous attend.</p>
-        <Button variant="premium" asChild><Link to="/">Créer mon Memory Frame<ArrowRight className="h-4 w-4" /></Link></Button>
+        <p className="text-sm text-muted-foreground">Choisissez un modèle, ajoutez votre photo : votre premier HEMORIA vous attend.</p>
+        <Button variant="premium" asChild><Link to="/">Créer mon HEMORIA<ArrowRight className="h-4 w-4" /></Link></Button>
       </div> : <div className="cart-layout">
         <ul className="cart-lines" aria-label="Cadres dans votre panier">
           {lines.map((line, index) => <CartRow key={line.lineId} line={line} index={index + 1} model={okLine(line) ? modelFor(line) : undefined} size={sizeOf(line)} demo={demo} productName={text(data.content, "product_name")} />)}
-          <li><Button variant="outline" className="cart-add-another" asChild><Link to="/" search={{}}><Plus className="h-4 w-4" />Créer un autre Memory Frame</Link></Button></li>
+          <li><Button variant="outline" className="cart-add-another" asChild><Link to="/" search={{}}><Plus className="h-4 w-4" />Créer un autre HEMORIA</Link></Button></li>
         </ul>
         <aside className="cart-summary" aria-label="Récapitulatif">
           <div className="cart-summary-row"><span>Sous-total</span><span className="tabular-nums">{formatPriceCents(subtotal)}</span></div>
@@ -84,7 +85,7 @@ function CartRow({ line, index, model, size, demo, productName }: { line: CartLi
         <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/", search: { edit: line.lineId } })}><Pencil className="h-3.5 w-3.5" />Modifier</Button>
         <AlertDialog>
           <AlertDialogTrigger asChild><Button variant="ghost" size="sm"><Trash2 className="h-3.5 w-3.5" />Supprimer</Button></AlertDialogTrigger>
-          <AlertDialogContent><AlertDialogTitle>Supprimer ce cadre ?</AlertDialogTitle><AlertDialogDescription>Ce Memory Frame et sa photo seront retirés de votre panier.</AlertDialogDescription><AlertDialogFooter><AlertDialogCancel>Annuler</AlertDialogCancel><AlertDialogAction onClick={() => removeCartLine(line.lineId)}>Supprimer</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+          <AlertDialogContent><AlertDialogTitle>Supprimer ce cadre ?</AlertDialogTitle><AlertDialogDescription>Ce HEMORIA et sa photo seront retirés de votre panier.</AlertDialogDescription><AlertDialogFooter><AlertDialogCancel>Annuler</AlertDialogCancel><AlertDialogAction onClick={() => removeCartLine(line.lineId)}>Supprimer</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
         </AlertDialog>
       </div>
     </div>

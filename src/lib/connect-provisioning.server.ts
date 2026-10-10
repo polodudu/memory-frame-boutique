@@ -56,7 +56,7 @@ export async function provisionOrderMemory(orderId: string): Promise<{ ok: boole
     externalOrderItemId: o.id,
     modelId: o.frame_model_id,
     modelName: o.model_name,
-    title: `Memory Frame ${o.model_name}${o.customer_name ? ` — ${o.customer_name}` : ""}`,
+    title: `HEMORIA ${o.model_name}${o.customer_name ? ` — ${o.customer_name}` : ""}`,
     initialPhotoReference: o.photo_path,
   });
   const timestamp = Math.floor(Date.now() / 1000).toString();

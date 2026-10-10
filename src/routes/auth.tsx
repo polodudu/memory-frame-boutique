@@ -9,10 +9,10 @@ import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
-    { title: "Connexion — Memory Frame Admin" },
-    { name: "description", content: "Connexion à l’espace d’administration de la boutique Memory Frame." },
-    { property: "og:title", content: "Connexion — Memory Frame Admin" },
-    { property: "og:description", content: "Espace réservé à l’administration de la boutique Memory Frame." },
+    { title: "Connexion — HEMORIA Admin" },
+    { name: "description", content: "Connexion à l’espace d’administration de la boutique HEMORIA." },
+    { property: "og:title", content: "Connexion — HEMORIA Admin" },
+    { property: "og:description", content: "Espace réservé à l’administration de la boutique HEMORIA." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

@@ -8,10 +8,10 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [
-    { title: "Administration — Memory Frame" },
-    { name: "description", content: "Gestion des modèles, contenus, médias et commandes de la boutique Memory Frame." },
-    { property: "og:title", content: "Administration — Memory Frame" },
-    { property: "og:description", content: "Espace d’administration de la boutique Memory Frame." },
+    { title: "Administration — HEMORIA" },
+    { name: "description", content: "Gestion des modèles, contenus, médias et commandes de la boutique HEMORIA." },
+    { property: "og:title", content: "Administration — HEMORIA" },
+    { property: "og:description", content: "Espace d’administration de la boutique HEMORIA." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },
@@ -69,7 +69,7 @@ function AdminLayout() {
 
   return <div className="admin-shell grid min-h-screen bg-muted/40 md:grid-cols-[230px_minmax(0,1fr)]">
     <aside className="border-b border-border bg-background p-4 md:border-b-0 md:border-r">
-      <p className="px-2 font-serif text-lg">Memory Frame</p>
+      <p className="px-2 font-serif text-lg">HEMORIA</p>
       <p className="px-2 text-xs text-muted-foreground">Administration</p>
       <nav className="mt-6 grid gap-1">
         {NAV.map(item => <Link key={item.to} to={item.to} activeOptions={{ exact: "exact" in item }} className="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground" activeProps={{ className: "bg-muted text-foreground font-medium" }}><item.icon className="h-4 w-4" />{item.label}</Link>)}

@@ -30,3 +30,4 @@
 
 - Sales-page sections (`sales_sections`, items as a JSON array of title/text), FAQ and frame sizes (`frame_sizes`) are CMS rows read through `getStorefront`; components hold no copy. Why: editable from /admin/page-de-vente without code.
 - Stripe session metadata stores one `line_i` key per frame (plus `line_count`); fulfillment still accepts legacy `lines_json`. Why: 500-char metadata limit.
+- Keep presentation identity in `src/config/brand.ts` and reuse `BrandLogo` for storefront headers; brand updates must never rename storage keys, integration endpoints, secrets or order IDs. Why: visual branding stays independent from purchasing and NFC links.

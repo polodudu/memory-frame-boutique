@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Appliquer HEMORIA, le slogan exact et le logo fourni sans changer les identifiants ni les intégrations
+- [x] Vérifier logo, favicon et parcours panier/commande sur ordinateur et mobile
+
 - [x] Reculer encore le cadre de 8 % dans l’aperçu et vérifier ordinateur/mobile, animation inchangée
 
 

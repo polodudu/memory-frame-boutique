@@ -74,7 +74,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
         line_items: items.map(l => ({
           price_data: {
             currency: l.currency.toLowerCase(),
-            product_data: { name: `Memory Frame — ${l.modelName}${l.sizeLabel ? ` · ${l.sizeLabel}` : ""}`, tax_code: "txcd_99999999" },
+            product_data: { name: `HEMORIA — ${l.modelName}${l.sizeLabel ? ` · ${l.sizeLabel}` : ""}`, tax_code: "txcd_99999999" },
             unit_amount: l.amountCents,
           },
           quantity: 1,
@@ -84,7 +84,7 @@ export const createOrderCheckout = createServerFn({ method: "POST" })
         return_url: data.returnUrl,
         customer_email: c.email,
         automatic_tax: { enabled: true },
-        payment_intent_data: { description: "Memory Frame personnalisé" },
+        payment_intent_data: { description: "Cadre HEMORIA personnalisé" },
         metadata: {
           checkout_id: data.checkoutId,
           customer_name: `${c.firstName} ${c.lastName}`.slice(0, 200),
