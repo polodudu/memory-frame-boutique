@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -18,10 +19,10 @@ import demoPhoto from "@/assets/memory-photo.jpg";
 
 export const Route = createFileRoute("/commande/")({
   head: () => ({ meta: [
-    { title: "Finaliser ma commande — Memory Frame" },
-    { name: "description", content: "Renseignez vos coordonnées de livraison pour finaliser votre commande Memory Frame." },
-    { property: "og:title", content: "Finaliser ma commande — Memory Frame" },
-    { property: "og:description", content: "Coordonnées de livraison et récapitulatif de vos Memory Frame." },
+    { title: "Finaliser ma commande — HEMORIA" },
+    { name: "description", content: "Renseignez vos coordonnées de livraison pour finaliser votre commande HEMORIA." },
+    { property: "og:title", content: "Finaliser ma commande — HEMORIA" },
+    { property: "og:description", content: "Coordonnées de livraison et récapitulatif de vos HEMORIA." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },
@@ -118,7 +119,7 @@ function CheckoutPage() {
   return <main className="purchase-page">
     <PaymentTestModeBanner />
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-      <Link to="/" className="brand-mark min-w-0">Memory Frame<span className="purchase-brand-dot">.</span></Link>
+      <BrandLogo />
       <Link to="/panier" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour au panier</Link>
     </header>
     <div className="site-container cart-page">

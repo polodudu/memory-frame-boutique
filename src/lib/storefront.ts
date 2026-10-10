@@ -19,19 +19,19 @@ export type Storefront = {
 
 /** Fallback copy only used if a CMS key is missing; mirrors the seeded CMS values. */
 export const CONTENT_DEFAULTS: Record<string, string> = {
-  header_tagline: "Une photo. Toute une histoire.",
+  header_tagline: "Votre souvenir au bout des doigts",
   delivery_badge: "Livraison en 3-5 jours ouvrés",
   experience_button: "Voir l’expérience",
   model_label: "Modèle du cadre",
   photo_label: "Votre photo",
   selection_eyebrow: "Votre sélection",
-  product_name: "Memory Frame",
+  product_name: "HEMORIA",
   reassurance_delivery: "3-5 jours ouvrés",
   reassurance_privacy: "Photo privée",
   price_note: "Personnalisation incluse",
   add_to_cart: "Ajouter au panier",
   availability: "Commandes prochainement disponibles.",
-  footer_tagline: "Vos souvenirs, autrement.",
+  footer_tagline: "Votre souvenir au bout des doigts",
   size_label: "Taille du cadre",
   faq_title: "Questions fréquentes",
   faq_eyebrow: "Vos questions",

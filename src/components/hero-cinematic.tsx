@@ -35,8 +35,8 @@ export function HeroCinematic({ scene = heroScene, photoUrl = demoCouple, playRe
       <FrameScene
         scene={scene}
         photoUrl={photoUrl}
-        photoAlt="Photo intégrée dans votre Memory Frame"
-        sceneAlt="Cadre Memory Frame en chêne posé sur une console dans un salon lumineux"
+        photoAlt="Photo intégrée dans votre HEMORIA"
+        sceneAlt="Cadre HEMORIA en chêne posé sur une console dans un salon lumineux"
         priority
         className="hero-cinematic-scene"
       >

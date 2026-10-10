@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -12,10 +13,10 @@ export const Route = createFileRoute("/commande/retour")({
     ...(typeof search["session_id"] === "string" ? { session_id: search["session_id"] } : {}),
   }),
   head: () => ({ meta: [
-    { title: "Confirmation de commande — Memory Frame" },
-    { name: "description", content: "Confirmation de votre commande Memory Frame." },
-    { property: "og:title", content: "Confirmation de commande — Memory Frame" },
-    { property: "og:description", content: "Confirmation de votre commande Memory Frame." },
+    { title: "Confirmation de commande — HEMORIA" },
+    { name: "description", content: "Confirmation de votre commande HEMORIA." },
+    { property: "og:title", content: "Confirmation de commande — HEMORIA" },
+    { property: "og:description", content: "Confirmation de votre commande HEMORIA." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },
@@ -61,7 +62,7 @@ function ReturnPage() {
 
   return <main className="purchase-page">
     <header className="purchase-header site-container grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-      <Link to="/" className="brand-mark min-w-0">Memory Frame<span className="purchase-brand-dot">.</span></Link>
+      <BrandLogo />
     </header>
     <div className="site-container cart-page" style={{ maxWidth: "40rem" }}>
       {!sessionId && <>

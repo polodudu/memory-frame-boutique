@@ -138,10 +138,10 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
     <Dialog open={cartOpen} onOpenChange={setCartOpen}>
       <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-md">
         <DialogTitle className="font-serif text-3xl">Ajouté à votre panier.</DialogTitle>
-        <DialogDescription>Chaque Memory Frame est unique : créez-en un autre avec une nouvelle photo, il sera ajouté séparément.</DialogDescription>
+        <DialogDescription>Chaque HEMORIA est unique : créez-en un autre avec une nouvelle photo, il sera ajouté séparément.</DialogDescription>
         {added && <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-y border-border py-4"><img src={added.photoUrl || defaultPhoto} alt="Photo de votre cadre" className="h-16 w-12 rounded-sm object-cover" /><div className="min-w-0"><p className="text-sm">{t("product_name")}</p><p className="text-xs text-muted-foreground">{added.modelName} · {formatPriceCents(added.priceCents)}</p><p className="mt-1 text-xs text-muted-foreground">{added.photoUrl ? "Votre photo personnalisée" : "Photo à personnaliser"}</p></div></div>}
         <div className="grid gap-2 sm:grid-cols-2">
-          <Button variant="outline" onClick={startNew}>Créer un autre Memory Frame</Button>
+          <Button variant="outline" onClick={startNew}>Créer un autre HEMORIA</Button>
           <Button variant="premium" asChild><Link to="/panier">Voir mon panier ({cartLines.length})</Link></Button>
         </div>
       </DialogContent>

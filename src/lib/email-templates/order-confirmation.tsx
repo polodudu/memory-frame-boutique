@@ -18,6 +18,7 @@ const OrderConfirmationEmail = ({ orderNumber, customerName, total, shippingAddr
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>HEMORIA</Text>
+        <Text style={muted}>Votre souvenir au bout des doigts</Text>
         <Heading style={h1}>Merci{customerName ? `, ${customerName}` : ''}.</Heading>
         <Text style={text}>Votre paiement a bien été reçu et votre commande est confirmée.</Text>
         <Section style={card}>
@@ -26,10 +27,10 @@ const OrderConfirmationEmail = ({ orderNumber, customerName, total, shippingAddr
           <Text style={label}>Montant total</Text>
           <Text style={value}>{total ?? '—'}</Text>
         </Section>
-        <Text style={text}>Chaque Memory Frame possède son propre espace de personnalisation : vous pouvez dès maintenant y ajouter photo, message et souvenirs.</Text>
+        <Text style={text}>Chaque HEMORIA possède son propre espace de personnalisation : vous pouvez dès maintenant y ajouter photo, message et souvenirs.</Text>
         {frames.map((f, i) => (
           <Section key={i} style={frameCard}>
-            <Text style={frameTitle}>Memory Frame — {f.modelName ?? 'Modèle'}</Text>
+            <Text style={frameTitle}>HEMORIA — {f.modelName ?? 'Modèle'}</Text>
             <Text style={muted}>{f.size ? `${f.size} · ` : ''}{f.price ?? ''}</Text>
             {f.personalizationUrl ? <Button href={f.personalizationUrl} style={button}>Personnaliser mon souvenir</Button> : null}
           </Section>
@@ -58,16 +59,16 @@ export const template = {
   },
 } satisfies TemplateEntry
 
-const main = { backgroundColor: '#ffffff', fontFamily: 'Georgia, "Times New Roman", serif', color: '#2b2724' }
+const main = { backgroundColor: '#ffffff', fontFamily: 'Georgia, "Times New Roman", serif', color: '#242424' }
 const container = { maxWidth: '560px', margin: '0 auto', padding: '32px 24px' }
-const brand = { fontSize: '13px', letterSpacing: '0.3em', color: '#8a6a45', margin: '0 0 24px' }
+const brand = { fontSize: '13px', letterSpacing: '0.3em', color: '#8b7856', margin: '0 0 24px' }
 const h1 = { fontSize: '26px', fontWeight: 400, margin: '0 0 12px' }
 const text = { fontSize: '15px', lineHeight: '24px', fontFamily: 'Arial, sans-serif', margin: '0 0 16px' }
 const muted = { ...text, color: '#7a716a', fontSize: '14px' }
-const card = { backgroundColor: '#f7f2ea', borderRadius: '10px', padding: '16px 20px', margin: '8px 0 20px' }
-const label = { fontSize: '12px', textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#8a6a45', fontFamily: 'Arial, sans-serif', margin: '0 0 4px' }
+const card = { backgroundColor: '#faf8f2', borderRadius: '10px', padding: '16px 20px', margin: '8px 0 20px' }
+const label = { fontSize: '12px', textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#8b7856', fontFamily: 'Arial, sans-serif', margin: '0 0 4px' }
 const value = { fontSize: '17px', fontFamily: 'Arial, sans-serif', margin: '0 0 12px' }
 const frameCard = { border: '1px solid #e6dccd', borderRadius: '10px', padding: '16px 20px', margin: '0 0 12px' }
 const frameTitle = { fontSize: '16px', fontFamily: 'Arial, sans-serif', fontWeight: 600, margin: '0 0 2px' }
-const button = { backgroundColor: '#2b2724', color: '#fbf7f0', borderRadius: '999px', padding: '12px 22px', fontSize: '14px', fontFamily: 'Arial, sans-serif', textDecoration: 'none' }
-const hr = { borderColor: '#e6dccd', margin: '24px 0' }
+const button = { backgroundColor: '#242424', color: '#fbf7f0', borderRadius: '999px', padding: '12px 22px', fontSize: '14px', fontFamily: 'Arial, sans-serif', textDecoration: 'none' }
+const hr = { borderColor: '#e4ddce', margin: '24px 0' }

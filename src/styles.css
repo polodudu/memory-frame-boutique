@@ -47,25 +47,25 @@
 :root {
   --radius: 0.375rem;
   --background: oklch(0.988 0.008 78);
-  --foreground: oklch(0.225 0.008 70);
+  --foreground: oklch(0.225 0.002 85);
   --card: oklch(0.995 0.004 78);
   --card-foreground: oklch(0.225 0.008 70);
   --popover: oklch(0.995 0.004 78);
   --popover-foreground: oklch(0.225 0.008 70);
-  --primary: oklch(0.225 0.008 70);
+  --primary: oklch(0.225 0.002 85);
   --primary-foreground: oklch(0.973 0.014 79);
   --secondary: oklch(0.922 0.026 78);
   --secondary-foreground: oklch(0.30 0.02 70);
   --muted: oklch(0.955 0.013 78);
   --muted-foreground: oklch(0.48 0.018 67);
-  --accent: oklch(0.62 0.055 70);
-  --accent-light: oklch(0.75 0.07 75);
+  --accent: oklch(0.59 0.045 85);
+  --accent-light: oklch(0.82 0.05 85);
   --accent-foreground: oklch(0.985 0.008 78);
   --destructive: oklch(0.55 0.19 25);
   --destructive-foreground: oklch(0.985 0.008 78);
   --border: oklch(0.84 0.025 74);
   --input: oklch(0.84 0.025 74);
-  --ring: oklch(0.62 0.055 70);
+  --ring: oklch(0.59 0.045 85);
   --cream: oklch(0.973 0.014 79);
   --mat-warm: oklch(0.93 0.025 78);
   --mat-cool: oklch(0.94 0.008 80);
@@ -372,3 +372,18 @@
 .sales-note { margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted-foreground); font-style: italic; }
 .sales-faq-q { font-size: 0.95rem; text-align: left; }
 .sales-faq-a { font-size: 0.88rem; color: var(--muted-foreground); line-height: 1.6; }
+
+/* HEMORIA identity: supplied artwork, independent of preview geometry. */
+.purchase-header { width: 100%; height: 96px; padding-inline: max(1rem, calc((100% - 1280px) / 2)); background: var(--primary); color: var(--primary-foreground); border-color: var(--accent); }
+.hemoria-brand { display: flex; align-items: center; gap: 1.5rem; min-width: 0; width: fit-content; color: var(--primary-foreground); }
+.hemoria-brand picture { display: block; flex-shrink: 0; }
+.hemoria-logo { display: block; width: 120px; height: 73px; object-fit: contain; }
+.hemoria-slogan { font-family: var(--font-serif); font-size: 1rem; line-height: 1.25; letter-spacing: 0; }
+.purchase-header .cart-back, .purchase-header .cart-link { color: var(--primary-foreground); }
+@media (max-width: 639px) {
+  .purchase-header { height: 72px; gap: 0.75rem; }
+  .hemoria-brand { gap: 0.65rem; }
+  .hemoria-logo { width: 36px; height: 40px; }
+  .hemoria-slogan { max-width: 145px; font-size: 0.875rem; }
+  .purchase-header .cart-back { max-width: 105px; font-size: 0.7rem; }
+}
