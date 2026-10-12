@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Ajouter le menu latéral accessible et les destinations réelles sans modifier les achats
-- [ ] Vérifier navigation, fermeture, logo et panier sur mobile et ordinateur
+- [x] Ajouter le menu latéral accessible et les destinations réelles sans modifier les achats
+- [x] Vérifier navigation, fermeture, logo et panier sur mobile et ordinateur
+- [ ] Compléter les pages contact, retours, CGV et confidentialité — bloqué : coordonnées et documents officiels à fournir par le propriétaire
 
 - [x] Appliquer HEMORIA, le slogan exact et le logo fourni sans changer les identifiants ni les intégrations
 - [x] Vérifier logo, favicon et parcours panier/commande sur ordinateur et mobile

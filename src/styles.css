@@ -379,6 +379,22 @@
 .hemoria-logo { display: block; width: 48px; height: 45px; object-fit: contain; }
 .purchase-header-side { grid-column: 1; min-width: 0; display: flex; align-items: center; gap: 1rem; }
 .purchase-header-end { grid-column: 3; justify-self: end; }
+.shop-menu-trigger { width: 44px; height: 44px; color: var(--foreground); border-radius: var(--radius); }
+.shop-menu-trigger:hover, .shop-menu-trigger:active { background: var(--secondary); color: var(--foreground); }
+.shop-menu-trigger svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.shop-menu-panel { width: min(88vw, 390px); max-width: 390px; height: 100dvh; overflow-y: auto; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); background: var(--cream); color: var(--foreground); border-color: var(--border); }
+.shop-menu-brand { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding-right: 3rem; margin-bottom: 2rem; }
+.shop-menu-brand img { object-fit: contain; flex-shrink: 0; }
+.shop-menu-nav { display: grid; }
+.shop-menu-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: 0.85rem 0.5rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; line-height: 1.5; transition: background-color 180ms ease, color 180ms ease; }
+.shop-menu-link span { min-width: 0; }
+.shop-menu-link svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+.shop-menu-link:hover, .shop-menu-link:active, .shop-menu-link[data-status="active"] { background: var(--secondary); color: var(--foreground); }
+.shop-menu-link[data-status="active"] { box-shadow: inset 2px 0 var(--accent); }
+.information-content { padding-block: 2.5rem 4rem; }
+.information-content > p { max-width: 70ch; }
+.information-content .sales-sections { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .shop-menu-panel { animation: none !important; } }
 @media (max-width: 767px) {
   .purchase-header { height: 72px; gap: 0.5rem; }
   .hemoria-logo { width: 40px; height: 37px; }

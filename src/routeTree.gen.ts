@@ -13,7 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommandeRouteImport } from './routes/commande'
+import { Route as CommentCaMarcheRouteImport } from './routes/comment-ca-marche'
+import { Route as ConditionsGeneralesDeVenteRouteImport } from './routes/conditions-generales-de-vente'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as LivraisonEtRetoursRouteImport } from './routes/livraison-et-retours'
 import { Route as PanierRouteImport } from './routes/panier'
+import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as CommandeIndexRouteImport } from './routes/commande/index'
 import { Route as CommandeRetourRouteImport } from './routes/commande/retour'
@@ -45,11 +51,43 @@ const CommandeRoute = CommandeRouteImport.update({
   path: '/commande',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommentCaMarcheRoute = CommentCaMarcheRouteImport.update({
+  id: '/comment-ca-marche',
+  path: '/comment-ca-marche',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsGeneralesDeVenteRoute =
+  ConditionsGeneralesDeVenteRouteImport.update({
+    id: '/conditions-generales-de-vente',
+    path: '/conditions-generales-de-vente',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivraisonEtRetoursRoute = LivraisonEtRetoursRouteImport.update({
+  id: '/livraison-et-retours',
+  path: '/livraison-et-retours',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PanierRoute = PanierRouteImport.update({
   id: '/panier',
   path: '/panier',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PolitiqueDeConfidentialiteRoute =
+  PolitiqueDeConfidentialiteRouteImport.update({
+    id: '/politique-de-confidentialite',
+    path: '/politique-de-confidentialite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -117,7 +155,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/commande': typeof CommandeRouteWithChildren
+  '/comment-ca-marche': typeof CommentCaMarcheRoute
+  '/conditions-generales-de-vente': typeof ConditionsGeneralesDeVenteRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/livraison-et-retours': typeof LivraisonEtRetoursRoute
   '/panier': typeof PanierRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/commande/retour': typeof CommandeRetourRoute
   '/commande/': typeof CommandeIndexRoute
@@ -133,7 +177,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comment-ca-marche': typeof CommentCaMarcheRoute
+  '/conditions-generales-de-vente': typeof ConditionsGeneralesDeVenteRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/livraison-et-retours': typeof LivraisonEtRetoursRoute
   '/panier': typeof PanierRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/commande/retour': typeof CommandeRetourRoute
   '/commande': typeof CommandeIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesRoute
@@ -151,7 +201,13 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/commande': typeof CommandeRouteWithChildren
+  '/comment-ca-marche': typeof CommentCaMarcheRoute
+  '/conditions-generales-de-vente': typeof ConditionsGeneralesDeVenteRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/livraison-et-retours': typeof LivraisonEtRetoursRoute
   '/panier': typeof PanierRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/commande/retour': typeof CommandeRetourRoute
   '/commande/': typeof CommandeIndexRoute
@@ -170,7 +226,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/commande'
+    | '/comment-ca-marche'
+    | '/conditions-generales-de-vente'
+    | '/contact'
+    | '/faq'
+    | '/livraison-et-retours'
     | '/panier'
+    | '/politique-de-confidentialite'
     | '/admin'
     | '/commande/retour'
     | '/commande/'
@@ -186,7 +248,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/comment-ca-marche'
+    | '/conditions-generales-de-vente'
+    | '/contact'
+    | '/faq'
+    | '/livraison-et-retours'
     | '/panier'
+    | '/politique-de-confidentialite'
     | '/commande/retour'
     | '/commande'
     | '/admin/commandes'
@@ -203,7 +271,13 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/commande'
+    | '/comment-ca-marche'
+    | '/conditions-generales-de-vente'
+    | '/contact'
+    | '/faq'
+    | '/livraison-et-retours'
     | '/panier'
+    | '/politique-de-confidentialite'
     | '/_authenticated/admin'
     | '/commande/retour'
     | '/commande/'
@@ -222,7 +296,13 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CommandeRoute: typeof CommandeRouteWithChildren
+  CommentCaMarcheRoute: typeof CommentCaMarcheRoute
+  ConditionsGeneralesDeVenteRoute: typeof ConditionsGeneralesDeVenteRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  LivraisonEtRetoursRoute: typeof LivraisonEtRetoursRoute
   PanierRoute: typeof PanierRoute
+  PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -257,11 +337,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommandeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comment-ca-marche': {
+      id: '/comment-ca-marche'
+      path: '/comment-ca-marche'
+      fullPath: '/comment-ca-marche'
+      preLoaderRoute: typeof CommentCaMarcheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions-generales-de-vente': {
+      id: '/conditions-generales-de-vente'
+      path: '/conditions-generales-de-vente'
+      fullPath: '/conditions-generales-de-vente'
+      preLoaderRoute: typeof ConditionsGeneralesDeVenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/livraison-et-retours': {
+      id: '/livraison-et-retours'
+      path: '/livraison-et-retours'
+      fullPath: '/livraison-et-retours'
+      preLoaderRoute: typeof LivraisonEtRetoursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/panier': {
       id: '/panier'
       path: '/panier'
       fullPath: '/panier'
       preLoaderRoute: typeof PanierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politique-de-confidentialite': {
+      id: '/politique-de-confidentialite'
+      path: '/politique-de-confidentialite'
+      fullPath: '/politique-de-confidentialite'
+      preLoaderRoute: typeof PolitiqueDeConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -398,7 +520,13 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CommandeRoute: CommandeRouteWithChildren,
+  CommentCaMarcheRoute: CommentCaMarcheRoute,
+  ConditionsGeneralesDeVenteRoute: ConditionsGeneralesDeVenteRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  LivraisonEtRetoursRoute: LivraisonEtRetoursRoute,
   PanierRoute: PanierRoute,
+  PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

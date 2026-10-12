@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { ShopMenu } from "@/components/shop-menu";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, LockKeyhole, Pencil, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
@@ -40,6 +41,7 @@ function CartPage() {
 
   return <main className="purchase-page">
     <header className="purchase-header site-container">
+      <div className="purchase-header-side"><ShopMenu /></div>
       <BrandLogo />
       <div className="purchase-header-side purchase-header-end"><CartLink /></div>
     </header>
