@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { ShopMenu } from "@/components/shop-menu";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -62,6 +63,7 @@ function ReturnPage() {
 
   return <main className="purchase-page">
     <header className="purchase-header site-container">
+      <div className="purchase-header-side"><ShopMenu /></div>
       <BrandLogo />
     </header>
     <div className="site-container cart-page" style={{ maxWidth: "40rem" }}>

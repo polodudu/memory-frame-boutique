@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { ShopMenu } from "@/components/shop-menu";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -119,6 +120,7 @@ function CheckoutPage() {
   return <main className="purchase-page">
     <PaymentTestModeBanner />
     <header className="purchase-header site-container">
+      <div className="purchase-header-side"><ShopMenu /></div>
       <BrandLogo />
       <div className="purchase-header-side purchase-header-end"><Link to="/panier" className="cart-back"><ArrowLeft className="h-3.5 w-3.5" />Retour au panier</Link></div>
     </header>

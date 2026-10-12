@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { ShopMenu } from "@/components/shop-menu";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CartLink } from "@/components/cart-link";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -29,6 +30,7 @@ function PurchasePage() {
   const demo = data.media["demo_photo"]?.url ?? demoPhoto;
   return <main className="purchase-page">
     <header className="purchase-header site-container">
+      <div className="purchase-header-side"><ShopMenu /></div>
       <BrandLogo />
       <div className="purchase-header-side purchase-header-end"><CartLink /></div>
     </header>
