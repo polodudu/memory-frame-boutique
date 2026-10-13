@@ -29,6 +29,13 @@
       "when": 1791909453510,
       "tag": "0003_allow_full_terms_page_content",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791914283042,
+      "tag": "0004_allow_long_information_pages",
+      "breakpoints": true
     }
   ]
 }
