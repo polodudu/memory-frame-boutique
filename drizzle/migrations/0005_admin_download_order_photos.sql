@@ -1,0 +1,1 @@
+CREATE POLICY "Admins read ordered original photos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'order-photos' AND public.has_role(auth.uid(), 'admin'::public.app_role) AND EXISTS (SELECT 1 FROM public.orders o WHERE o.photo_path = storage.objects.name));

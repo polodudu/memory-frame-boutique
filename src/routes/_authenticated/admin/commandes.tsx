@@ -8,6 +8,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { adminOrdersQuery, ORDER_STATUSES } from "@/features/admin/data";
 import { retryProvisioning } from "@/lib/provisioning.functions";
 import { formatPriceCents } from "@/lib/storefront";
+import { OrderPhotoDownload } from "@/features/admin/order-photo-download";
 
 export const Route = createFileRoute("/_authenticated/admin/commandes")({ head: () => ({ meta: [
     { title: "Commandes — HEMORIA" },
@@ -73,7 +74,7 @@ function OrdersPage() {
             <td className="px-4 py-2 font-medium">{o.order_number}</td>
             <td className="px-4 py-2">{new Date(o.created_at).toLocaleDateString("fr-FR")}</td>
             <td className="px-4 py-2">{o.customer_name ?? "—"}<br /><span className="text-xs text-muted-foreground">{o.customer_email ?? ""}</span></td>
-            <td className="px-4 py-2">{o.model_name}{o.size_label ? <><br /><span className="text-xs text-muted-foreground">{o.size_label}</span></> : null}{o.photo_path ? <><br /><span className="text-xs text-muted-foreground">Photo reçue</span></> : null}</td>
+            <td className="px-4 py-2">{o.model_name}{o.size_label ? <><br /><span className="text-xs text-muted-foreground">{o.size_label}</span></> : null}{o.photo_path ? <><br /><span className="text-xs text-muted-foreground">Photo reçue</span><br /><OrderPhotoDownload order={o} /></> : null}</td>
             <td className="px-4 py-2 tabular-nums">{formatPriceCents(o.amount_cents, o.currency)}</td>
             <td className="px-4 py-2"><select aria-label="Statut" className="h-8 rounded-md border border-input bg-background px-2 text-sm" value={o.status} onChange={e => setStatus(o.id, e.target.value as Status)}>{ORDER_STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></td>
             <td className="px-4 py-2">
