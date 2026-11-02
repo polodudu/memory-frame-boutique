@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Ajouter le téléchargement sécurisé de la photo originale depuis les commandes administrateur et le vérifier
+
 - [x] Ajouter le menu latéral accessible et les destinations réelles sans modifier les achats
 - [x] Vérifier navigation, fermeture, logo et panier sur mobile et ordinateur
 - [ ] Compléter les pages contact, retours, CGV et confidentialité — bloqué : coordonnées et documents officiels à fournir par le propriétaire
