@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function AnnouncementBar({ message }: { message?: string }) {
+export function AnnouncementBar({ message }: { message: string | undefined }) {
   const [paused, setPaused] = useState(false);
   const announcement = message?.trim();
   if (!announcement) return null;

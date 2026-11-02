@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Ajouter le bandeau défilant assorti à la boutique et son texte modifiable dans l’administration
-- [ ] Vérifier l’enregistrement du texte et l’affichage du bandeau sans modifier le parcours d’achat
+- [x] Ajouter le bandeau défilant assorti à la boutique et son texte modifiable dans l’administration
+- [x] Vérifier le texte enregistré, le défilement, la pause et l’affichage mobile/ordinateur sans modifier les achats
+- [ ] Vérifier une modification du bandeau depuis une session administrateur — bloqué : connexion à l’administration dans la preview nécessaire
 
 - [x] Ajouter le téléchargement sécurisé de la photo originale depuis les commandes administrateur et le vérifier
 
