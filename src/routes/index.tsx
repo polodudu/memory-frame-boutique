@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/brand-logo";
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { ShopMenu } from "@/components/shop-menu";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CartLink } from "@/components/cart-link";
@@ -29,6 +30,7 @@ function PurchasePage() {
   const { edit } = Route.useSearch();
   const demo = data.media["demo_photo"]?.url ?? demoPhoto;
   return <main className="purchase-page">
+    <AnnouncementBar message={data.content["announcement_text"]} />
     <header className="purchase-header site-container">
       <div className="purchase-header-side"><ShopMenu /></div>
       <BrandLogo />

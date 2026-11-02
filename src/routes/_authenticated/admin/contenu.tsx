@@ -31,7 +31,9 @@ function ContentPage() {
   const save = async () => {
     setSaving(true);
     for (const row of changed) {
-      const { error } = await supabase.from("site_content").update({ value: values[row.key]! }).eq("key", row.key);
+      const value = values[row.key];
+      if (value === undefined) continue;
+      const { error } = await supabase.from("site_content").update({ value }).eq("key", row.key);
       if (error) { setSaving(false); { toast.error(`${row.label} : ${error.message}`); return; } }
     }
     setSaving(false);
@@ -44,7 +46,7 @@ function ContentPage() {
     <p className="mt-1 text-sm text-muted-foreground">Les changements sont publiés sur la boutique dès l’enregistrement.</p>
     <div className="mt-6 grid gap-4 rounded-lg border border-border bg-background p-4">
       {data.map(row => <div key={row.key} className="grid gap-1.5"><Label htmlFor={`c-${row.key}`}>{row.label}</Label>
-        {(values[row.key] ?? "").length > 80 ? <Textarea id={`c-${row.key}`} value={values[row.key] ?? ""} onChange={e => setValues(v => ({ ...v, [row.key]: e.target.value }))} /> : <Input id={`c-${row.key}`} value={values[row.key] ?? ""} onChange={e => setValues(v => ({ ...v, [row.key]: e.target.value }))} />}
+        {(row.key === "announcement_text" || (values[row.key] ?? "").length > 80) ? <Textarea id={`c-${row.key}`} value={values[row.key] ?? ""} onChange={e => setValues(v => ({ ...v, [row.key]: e.target.value }))} /> : <Input id={`c-${row.key}`} value={values[row.key] ?? ""} onChange={e => setValues(v => ({ ...v, [row.key]: e.target.value }))} />}
       </div>)}
       <div className="flex justify-end gap-2 border-t border-border pt-4"><Button variant="ghost" disabled={!changed.length} onClick={reset}>Annuler</Button><Button disabled={!changed.length || saving} onClick={save}>Enregistrer et publier{changed.length ? ` (${changed.length})` : ""}</Button></div>
     </div>

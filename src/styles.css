@@ -90,6 +90,25 @@
 }
 
 @utility site-container { width: min(100% - 2rem, 1280px); margin-inline: auto; }
+/* CMS announcement; independent of the cinematic and purchase controls. */
+.announcement-bar { display: flex; align-items: center; height: 36px; overflow: hidden; background: var(--secondary); color: var(--foreground); border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent); }
+.announcement-window { flex: 1; min-width: 0; overflow: hidden; }
+.announcement-track { display: flex; width: max-content; animation: announcement-scroll 36s linear infinite; }
+.announcement-group { display: flex; flex: 0 0 auto; align-items: center; }
+.announcement-item { display: inline-flex; align-items: center; gap: 3rem; padding-inline: 1.5rem; white-space: nowrap; font-size: 0.75rem; font-weight: 500; letter-spacing: 0; }
+.announcement-separator { color: var(--accent); font-size: 0.65rem; }
+.announcement-toggle { flex: 0 0 36px; height: 36px; width: 36px; border-radius: 0; color: var(--foreground); background: var(--secondary); }
+.announcement-toggle:hover { background: var(--muted); color: var(--foreground); }
+.announcement-toggle svg { height: 12px; width: 12px; }
+.announcement-bar:hover .announcement-track, .announcement-bar:focus-within .announcement-track, .announcement-bar[data-paused="true"] .announcement-track { animation-play-state: paused; }
+@keyframes announcement-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar { height: auto; min-height: 36px; padding-block: 0.5rem; }
+  .announcement-track { animation: none; width: 100%; }
+  .announcement-group { width: 100%; justify-content: center; }
+  .announcement-group + .announcement-group, .announcement-item + .announcement-item, .announcement-separator, .announcement-toggle { display: none; }
+  .announcement-item { white-space: normal; text-align: center; line-height: 1.5; overflow-wrap: anywhere; }
+}
 @utility section-space { padding-block: clamp(5rem, 10vw, 9rem); }
 @utility section-title { font-family: var(--font-serif); font-size: clamp(2.65rem, 5.5vw, 5.2rem); line-height: 0.98; font-weight: 400; }
 @utility text-hero { font-size: clamp(4rem, 8vw, 7.7rem); }
