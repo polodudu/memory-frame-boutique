@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Ajouter le bandeau défilant assorti à la boutique et son texte modifiable dans l’administration
+- [ ] Vérifier l’enregistrement du texte et l’affichage du bandeau sans modifier le parcours d’achat
+
 - [x] Ajouter le téléchargement sécurisé de la photo originale depuis les commandes administrateur et le vérifier
 
 - [x] Ajouter le menu latéral accessible et les destinations réelles sans modifier les achats
