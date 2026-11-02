@@ -36,6 +36,13 @@
       "when": 1791914283042,
       "tag": "0004_allow_long_information_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793651087012,
+      "tag": "0005_admin_download_order_photos",
+      "breakpoints": true
     }
   ]
 }
