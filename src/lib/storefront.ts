@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import type { FrameFinish } from "@/config/store";
 import { getStorefront } from "@/lib/storefront.functions";
 
-export type StoreModel = { id: string; name: string; priceCents: number; currency: string; visual: FrameFinish; imageUrl: string | null };
+export type StoreModel = { id: string; name: string; priceCents: number; referencePriceCents?: number | null; currency: string; visual: FrameFinish; imageUrl: string | null };
 export type StoreSize = { id: string; label: string; width: number; height: number; unit: string; surchargeCents: number };
 export type StoreSectionItem = { title: string; text: string };
 export type StoreSection = { id: string; eyebrow: string; title: string; subtitle: string; items: StoreSectionItem[]; note: string };

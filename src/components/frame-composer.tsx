@@ -6,6 +6,7 @@ import { HeroCinematic } from "@/components/hero-cinematic";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatPriceCents, linePriceCents, text, type Storefront } from "@/lib/storefront";
+import { referenceOffer } from "@/lib/reference-price";
 import { cn } from "@/lib/utils";
 import { getPreviewScene } from "@/config/frame-preview";
 import { getPhotoOrientation, type PhotoOrientation } from "@/lib/photo-orientation";
@@ -70,6 +71,7 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
   const startNew = () => { removePhoto(); setEditing(undefined); setCartOpen(false); setSelectedId(models[0]?.id); setSizeId(sizes[0]?.id); navigate({ to: "/", search: {}, replace: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
   if (!selected) return <div className="site-container purchase-layout"><p className="text-sm text-muted-foreground">Aucun modèle n’est disponible pour le moment.</p></div>;
   const price = linePriceCents(selected, size);
+  const offer = referenceOffer(selected, size);
   const selectModel = (id: string) => { setSelectedId(id); };
   const addToCart = async () => {
     if (saving) return;
@@ -129,7 +131,10 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
       <div className="purchase-order">
         <div className="purchase-reassurance"><span><Truck />{t("reassurance_delivery")}</span><span><LockKeyhole />{t("reassurance_privacy")}</span></div>
         <div className="purchase-buy-bar" aria-label="Résumé de votre sélection">
-          <div className="min-w-0"><p className="text-xs text-muted-foreground">{t("price_note")}</p><p className="purchase-price" data-testid="total-price" aria-live="polite">{formatPriceCents(price, selected.currency)}</p></div>
+          <div className="min-w-0"><p className="text-xs text-muted-foreground">{t("price_note")}</p><div className="purchase-price-group" aria-live="polite">
+            {offer && <div className="purchase-reference-row"><span className="sr-only">Prix de référence :</span><s className="purchase-reference-price">{formatPriceCents(offer.referenceCents, selected.currency)}</s>{offer.percent > 0 && <span className="purchase-discount" aria-label={`Réduction de ${offer.percent} %`}>−{offer.percent} %</span>}</div>}
+            <p className="purchase-price" data-testid="total-price"><span className="sr-only">Prix de vente :</span>{formatPriceCents(price, selected.currency)}</p>
+          </div></div>
           <Button variant="premium" size="lg" onClick={addToCart} disabled={saving}><ShoppingBag className="h-4 w-4" />{editing ? "Mettre à jour le panier" : t("add_to_cart")}<ArrowRight className="purchase-buy-arrow h-4 w-4" /></Button>
         </div>
         <p className="purchase-availability">{t("availability")} Aucun paiement aujourd’hui.</p>

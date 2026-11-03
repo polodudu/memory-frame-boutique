@@ -19,6 +19,7 @@
 - Compose orientation-aware previews from one fixed room, photographed transparent frame rails, and a full-bleed photo; keep geometry in configuration and leave HeroCinematic choreography untouched so orientation never resets the animation.
 
 ## CMS
+- Optional model reference prices are presentation-only: `referenceOffer` adds the same size surcharge to both prices and floors the discount percentage; checkout still uses only `price_cents`. Why: crossed-out offers must never alter charged amounts or overstate savings.
 - The storefront announcement reads `announcement_text` from existing CMS content and hides when blank; its animation remains independent from the cinematic. Why: admins can change offers without changing checkout rules or validated purchase controls.
 - Shop models, prices, texts, FAQ, media slots and orders live in the database; the public page reads them only via the public `getStorefront` server function. Why: one source of truth editable from /admin.
 - Prices are stored as integer cents with database CHECK limits; checkout must resolve the amount server-side via `getCheckoutPrice(modelId, sizeId)` (model price + CMS size surcharge, mirrored in the browser only by `linePriceCents`), never trust a browser price. Why: Stripe-ready and tamper-proof.

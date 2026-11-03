@@ -1,0 +1,3 @@
+ALTER TABLE public.frame_models ADD COLUMN reference_price_cents integer;
+ALTER TABLE public.frame_models ADD CONSTRAINT frame_models_reference_price_check CHECK (reference_price_cents IS NULL OR (reference_price_cents > price_cents AND reference_price_cents <= 1000000));
+COMMENT ON COLUMN public.frame_models.reference_price_cents IS 'Optional merchant-provided reference price for crossed-out display only; checkout uses price_cents. Must exceed selling price. Merchant must comply with applicable reference-price rules.';

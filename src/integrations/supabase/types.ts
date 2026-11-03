@@ -50,6 +50,7 @@ export type Database = {
           image_path: string | null
           name: string
           price_cents: number
+          reference_price_cents: number | null
           sort_order: number
           updated_at: string
           visual: string
@@ -62,6 +63,7 @@ export type Database = {
           image_path?: string | null
           name: string
           price_cents: number
+          reference_price_cents?: number | null
           sort_order?: number
           updated_at?: string
           visual: string
@@ -74,6 +76,7 @@ export type Database = {
           image_path?: string | null
           name?: string
           price_cents?: number
+          reference_price_cents?: number | null
           sort_order?: number
           updated_at?: string
           visual?: string

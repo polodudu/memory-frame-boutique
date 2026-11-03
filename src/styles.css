@@ -280,6 +280,10 @@
 .purchase-reassurance svg { width: 14px; height: 14px; color: var(--accent); stroke-width: 1.5; }
 .purchase-buy-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 .purchase-price { font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; margin-top: 0.25rem; }
+.purchase-price-group { min-width: 0; }
+.purchase-reference-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin-top: 0.3rem; }
+.purchase-reference-price { font-size: 0.8rem; color: var(--muted-foreground); white-space: nowrap; }
+.purchase-discount { display: inline-flex; align-items: center; padding: 0.15rem 0.35rem; border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent); border-radius: var(--radius-sm); background: color-mix(in oklab, var(--accent-light) 12%, var(--cream)); color: var(--accent); font-size: 0.65rem; font-weight: 500; line-height: 1.25; white-space: nowrap; }
 .purchase-buy-bar > button { padding-inline: 1rem; font-size: 0.78rem; }
 .purchase-availability { font-size: 0.6rem; line-height: 1.5; color: var(--muted-foreground); margin-top: 0.75rem; }
 .purchase-footer { border-top: 1px solid color-mix(in oklab, var(--border) 55%, transparent); padding-block: 0.8rem; }
