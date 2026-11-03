@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Ajouter un prix de référence facultatif par modèle dans l’administration et le prix barré avec pourcentage dans la barre d’achat uniquement
+- [ ] Vérifier l’enregistrement admin, le calcul avec les tailles et l’affichage ordinateur/mobile sans changer les prix payés
+
 - [x] Ajouter le bandeau défilant assorti à la boutique et son texte modifiable dans l’administration
 - [x] Vérifier le texte enregistré, le défilement, la pause et l’affichage mobile/ordinateur sans modifier les achats
 - [ ] Vérifier une modification du bandeau depuis une session administrateur — bloqué : connexion à l’administration dans la preview nécessaire
