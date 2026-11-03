@@ -423,3 +423,7 @@
   .hemoria-logo { width: 40px; height: 37px; }
   .purchase-header .cart-back { max-width: 110px; font-size: 0.7rem; }
 }
+@media (max-width: 767px) {
+  .purchase-page .purchase-layout { row-gap: 0; padding-bottom: 0; }
+  .purchase-page .sales-sections { margin-top: 0; border-top: 0; padding-top: 2rem; }
+}
