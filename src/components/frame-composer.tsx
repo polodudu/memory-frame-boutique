@@ -119,7 +119,6 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
         </div>
       </div>
       {error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}
-      <div className="purchase-preview-notes"><span>Mise en scène illustrative{!photoUrl && " · photo de démonstration"}.</span><span><LockKeyhole aria-hidden="true" />Photo temporaire, non enregistrée.</span></div>
     </section>
     <section className="purchase-panel min-w-0" aria-label="Votre sélection">
       <div className="purchase-selection">
@@ -137,7 +136,6 @@ export function FrameComposer({ defaultPhoto, data, editLineId }: { defaultPhoto
           </div></div>
           <Button variant="premium" size="lg" onClick={addToCart} disabled={saving}><ShoppingBag className="h-4 w-4" />{editing ? "Mettre à jour le panier" : t("add_to_cart")}<ArrowRight className="purchase-buy-arrow h-4 w-4" /></Button>
         </div>
-        <p className="purchase-availability">{t("availability")} Aucun paiement aujourd’hui.</p>
       </div>
     </section>
     <Dialog open={cartOpen} onOpenChange={setCartOpen}>
