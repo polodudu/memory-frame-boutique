@@ -314,8 +314,6 @@
   .purchase-reassurance { display: none; }
   .purchase-buy-bar { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; padding: 0.65rem max(1rem, env(safe-area-inset-right)) calc(0.65rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: color-mix(in oklab, var(--cream) 96%, transparent); box-shadow: var(--shadow-soft); backdrop-filter: blur(14px); }
   .purchase-availability { margin-top: 0; }
-  .purchase-layout { row-gap: 0; padding-bottom: 0; }
-  .purchase-page .sales-sections { margin-top: 0; border-top: 0; padding-top: 2rem; }
   .purchase-controls { grid-template-columns: minmax(0,1fr) auto; gap: 0.5rem; }
   .purchase-models { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.2rem; }
   .purchase-model { height: 32px; font-size: 0.68rem; }
@@ -424,4 +422,8 @@
   .purchase-header { height: 72px; gap: 0.5rem; }
   .hemoria-logo { width: 40px; height: 37px; }
   .purchase-header .cart-back { max-width: 110px; font-size: 0.7rem; }
+}
+@media (max-width: 767px) {
+  .purchase-page .purchase-layout { row-gap: 0; padding-bottom: 0; }
+  .purchase-page .sales-sections { margin-top: 0; border-top: 0; padding-top: 2rem; }
 }
