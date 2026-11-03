@@ -43,6 +43,13 @@
       "when": 1793651087012,
       "tag": "0005_admin_download_order_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793714441371,
+      "tag": "0006_add_model_reference_price",
+      "breakpoints": true
     }
   ]
 }
